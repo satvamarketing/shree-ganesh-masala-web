@@ -1,0 +1,680 @@
+{
+ "_source": "Client's '3D IMAGES' folder, received 2026-10-22 (not committed; 148 MB). Keys are file paths inside it.",
+ "_legend": "Keys are file paths inside the client's folder. photo: use for these catalogue titles (every pack size, unless sizes narrows it). new: a product to add. hold: waiting on the client. skip: not used. brand: correct the brand on these products. crop: net (front face of an unfolded box) or flat (front panel of a flat design).",
+ "images": {
+  "BATAKA PAUVA & MAMARA/Shriganesh Mamra packaging 01.jpg": {
+   "photo": [
+    "Basmati Mamra"
+   ]
+  },
+  "BATAKA PAUVA & MAMARA/Shriganesh Mamra packaging 02.jpg": {
+   "skip": "back of the mamra pack"
+  },
+  "BATAKA PAUVA & MAMARA/WhatsApp Image 2022-11-24 at 5.27.46 PM.jpeg": {
+   "hold": "Bataka Poha 500g: which of Pauva Medium, Pauva Thin, Dagdi Pauva, Corn Pauva, Hajikhani Poha, or a new product?"
+  },
+  "BHAKHARI/Ginger Garlic.jpg": {
+   "new": {
+    "title": "Bhakhri Ginger Garlic",
+    "brand": "Shree Ganesh",
+    "department": "snacks"
+   }
+  },
+  "BHAKHARI/Jav Bhakhari.jpg": {
+   "new": {
+    "title": "Bhakhri Jav",
+    "brand": "Shree Ganesh",
+    "department": "snacks"
+   }
+  },
+  "BHAKHARI/Jeera Bhakhari.jpg": {
+   "photo": [
+    "Bhakhri Jeera"
+   ],
+   "brand": "Shree Ganesh"
+  },
+  "BHAKHARI/Koki bites.jpg": {
+   "new": {
+    "title": "Bhakhri Koki Bites",
+    "brand": "Shree Ganesh",
+    "department": "snacks"
+   }
+  },
+  "BHAKHARI/Mari Bhakhari.jpg": {
+   "photo": [
+    "Bhakhri Mari"
+   ],
+   "brand": "Shree Ganesh"
+  },
+  "BHAKHARI/Masala Bhakhari.jpg": {
+   "photo": [
+    "Bhakhri Masala"
+   ],
+   "brand": "Shree Ganesh"
+  },
+  "BHAKHARI/Methi Bhakhari.jpg": {
+   "photo": [
+    "Bhakhri Methi"
+   ],
+   "brand": "Shree Ganesh"
+  },
+  "BHAKHARI/Panipuri.jpg": {
+   "photo": [
+    "Bhakhri Panipuri"
+   ],
+   "brand": "Shree Ganesh"
+  },
+  "BHAKHARI/Plain Bhakhari (1).jpg": {
+   "new": {
+    "title": "Bhakhri Plain",
+    "brand": "Shree Ganesh",
+    "department": "snacks"
+   }
+  },
+  "BHAKHARI/Ragi Bhakhari.jpg": {
+   "new": {
+    "title": "Bhakhri Ragi",
+    "brand": "Shree Ganesh",
+    "department": "snacks"
+   }
+  },
+  "BHAKHARI/farali.jpg": {
+   "new": {
+    "title": "Bhakhri Farali",
+    "brand": "Shree Ganesh",
+    "department": "snacks"
+   }
+  },
+  "BHAKHARI/pizza.jpg": {
+   "new": {
+    "title": "Bhakhri Pizza",
+    "brand": "Shree Ganesh",
+    "department": "snacks"
+   }
+  },
+  "COOKIES & TOAST/Almond Cookies.jpg": {
+   "photo": [
+    "Almond Cookies"
+   ],
+   "brand": "Amdavadi"
+  },
+  "COOKIES & TOAST/Cashew Cookies.jpg": {
+   "photo": [
+    "Cashew Cookies"
+   ],
+   "brand": "Amdavadi"
+  },
+  "COOKIES & TOAST/Chocolate Vanila.jpg": {
+   "photo": [
+    "Choco Vanila Cookies"
+   ],
+   "brand": "Amdavadi"
+  },
+  "COOKIES & TOAST/Toast Rusk 300g USA.jpg": {
+   "new": {
+    "title": "Toast Rusk",
+    "size": "300g",
+    "brand": "Shree Ganesh",
+    "department": "bakery-and-biscuits",
+    "crop": "flat"
+   },
+   "note": "one Shree Ganesh box with tick-boxes for five toast flavours"
+  },
+  "COOKIES & TOAST/WhatsApp Image 2024-09-11 at 12.39.18 PM (1).jpeg": {
+   "photo": [
+    "Toast Butter"
+   ],
+   "brand": "Amdavadi",
+   "crop": "net"
+  },
+  "COOKIES & TOAST/WhatsApp Image 2024-09-11 at 12.39.18 PM.jpeg": {
+   "photo": [
+    "Toast Milk"
+   ],
+   "brand": "Amdavadi",
+   "crop": "net",
+   "note": "box reads Milk Toast (Elaichi); the catalogue also has a separate Toast Elaichi"
+  },
+  "COOKIES & TOAST/WhatsApp Image 2024-09-11 at 12.39.19 PM (1).jpeg": {
+   "photo": [
+    "Toast Sooji"
+   ],
+   "brand": "Amdavadi",
+   "crop": "net"
+  },
+  "COOKIES & TOAST/WhatsApp Image 2024-09-11 at 12.39.19 PM.jpeg": {
+   "photo": [
+    "Toast Fruity"
+   ],
+   "brand": "Amdavadi",
+   "crop": "net"
+  },
+  "COOKIES & TOAST/butter-rusk.png": {
+   "new": {
+    "title": "Butter Rusk",
+    "brand": "Shree Ganesh",
+    "department": "bakery-and-biscuits"
+   }
+  },
+  "COOKIES & TOAST/jira-rusk.png": {
+   "new": {
+    "title": "Jira Rusk",
+    "brand": "Shree Ganesh",
+    "department": "bakery-and-biscuits"
+   }
+  },
+  "CREAM ROLL/Creamroll Sticker2.jpg": {
+   "skip": "cream roll label artwork; current photos are better"
+  },
+  "CREAM ROLL/Creamroll Sticker3.jpg": {
+   "skip": "cream roll label artwork; current photos are better"
+  },
+  "CREAM ROLL/Creamroll Sticker4.jpg": {
+   "skip": "cream roll label artwork; current photos are better"
+  },
+  "CREAM ROLL/Creamroll Sticker5.jpg": {
+   "skip": "cream roll label artwork; current photos are better"
+  },
+  "HERBS & SPICES/Amla-Powder.jpg": {
+   "photo": [
+    "Amla Powder"
+   ]
+  },
+  "HERBS & SPICES/aritha-powder.jpg": {
+   "photo": [
+    "Aritha Powder"
+   ]
+  },
+  "HERBS & SPICES/ashwagandha.jpg": {
+   "photo": [
+    "Ashwagandha powder"
+   ]
+  },
+  "HERBS & SPICES/brahmi-powder.jpg": {
+   "new": {
+    "title": "Brahmi Powder",
+    "brand": "Herbs & Spices",
+    "department": "health-and-hygiene"
+   }
+  },
+  "HERBS & SPICES/gokharu-powder.jpg": {
+   "photo": [
+    "Gokhru powder"
+   ]
+  },
+  "HERBS & SPICES/haritaki-harde.jpg": {
+   "photo": [
+    "Harde Powder"
+   ],
+   "brand": "Herbs & Spices"
+  },
+  "HERBS & SPICES/jamnubij.jpg": {
+   "new": {
+    "title": "Jambubij Powder",
+    "brand": "Herbs & Spices",
+    "department": "health-and-hygiene"
+   }
+  },
+  "HERBS & SPICES/jethimadha.jpg": {
+   "photo": [
+    "Jethimadh powder"
+   ],
+   "brand": "Herbs & Spices"
+  },
+  "HERBS & SPICES/karela-powder.jpg": {
+   "photo": [
+    "Karela powder"
+   ]
+  },
+  "HERBS & SPICES/mint-powder.jpg": {
+   "new": {
+    "title": "Mint Powder",
+    "brand": "Herbs & Spices",
+    "department": "health-and-hygiene"
+   }
+  },
+  "HERBS & SPICES/neem-powder.jpg": {
+   "photo": [
+    "Neem powder"
+   ]
+  },
+  "HERBS & SPICES/shatavari-churn.jpg": {
+   "new": {
+    "title": "Shatavari Powder",
+    "brand": "Herbs & Spices",
+    "department": "health-and-hygiene"
+   }
+  },
+  "HERBS & SPICES/shikakai-powder.jpg": {
+   "photo": [
+    "Shikakai Powder"
+   ]
+  },
+  "HERBS & SPICES/shiva-himej.jpg": {
+   "new": {
+    "title": "Shiva Himej Powder",
+    "brand": "Herbs & Spices",
+    "department": "health-and-hygiene"
+   }
+  },
+  "HERBS & SPICES/sitopaladi-powder.jpg": {
+   "photo": [
+    "Sitopladi Churna"
+   ]
+  },
+  "HERBS & SPICES/trifala.jpg": {
+   "photo": [
+    "Triphla Powder"
+   ]
+  },
+  "HING/view1.png": {
+   "skip": "extra hing view"
+  },
+  "HING/view2.png": {
+   "skip": "extra hing view"
+  },
+  "HING/view3.png": {
+   "photo": [
+    "Hing"
+   ]
+  },
+  "INSTANT MIX/Bhajiya mix 3d.jpg": {
+   "photo": [
+    "Ganesh Bhajiya Mix"
+   ],
+   "note": "box; the only Bhajiya pouch is the 1kg"
+  },
+  "INSTANT MIX/Dhosa Mix.jpg": {
+   "skip": "box; a 400g pouch exists"
+  },
+  "INSTANT MIX/Gulab Jamun.jpg": {
+   "skip": "box; a 400g pouch exists"
+  },
+  "INSTANT MIX/Handwa 3D.jpg": {
+   "skip": "box; a 400g pouch exists"
+  },
+  "INSTANT MIX/Khaman Mix 3D.jpg": {
+   "skip": "box; a 400g pouch exists"
+  },
+  "INSTANT MIX/Menduvada.jpg": {
+   "new": {
+    "title": "Ganesh Meduvada Mix",
+    "brand": "Shree Ganesh",
+    "department": "instant-food"
+   }
+  },
+  "INSTANT MIX/Rabadi mix.jpg": {
+   "new": {
+    "title": "Ganesh Rabadi Mix",
+    "brand": "Shree Ganesh",
+    "department": "instant-food"
+   }
+  },
+  "INSTANT MIX/Rava Dhosa 3D.jpg": {
+   "photo": [
+    "Ganesh Rava Dosa Mix"
+   ]
+  },
+  "INSTANT MIX/Rava Idli 3D.jpg": {
+   "photo": [
+    "Ganesh Rava idli Mix"
+   ]
+  },
+  "INSTANT MIX/WhatsApp Image 2025-07-31 at 12.00.59 PM.jpeg": {
+   "photo": [
+    "Ganesh Dahiwada Mix"
+   ]
+  },
+  "INSTANT MIX/WhatsApp Image 2025-07-31 at 12.01.04 PM.jpeg": {
+   "photo": [
+    "Ganesh Dalwada Mix"
+   ]
+  },
+  "INSTANT MIX/WhatsApp Image 2025-07-31 at 12.01.09 PM.jpeg": {
+   "photo": [
+    "Ganesh Dhokla Mix"
+   ]
+  },
+  "INSTANT MIX/WhatsApp Image 2025-07-31 at 12.01.23 PM (1).jpeg": {
+   "photo": [
+    "Ganesh Khaman Mix"
+   ]
+  },
+  "INSTANT MIX/WhatsApp Image 2025-07-31 at 12.01.23 PM.jpeg": {
+   "photo": [
+    "Ganesh Dosa Mix"
+   ]
+  },
+  "INSTANT MIX/WhatsApp Image 2025-07-31 at 12.01.24 PM (1).jpeg": {
+   "photo": [
+    "Ganesh Handva Mix"
+   ]
+  },
+  "INSTANT MIX/WhatsApp Image 2025-07-31 at 12.01.24 PM (2).jpeg": {
+   "photo": [
+    "Gan Gulab Jamun Mix"
+   ]
+  },
+  "INSTANT MIX/WhatsApp Image 2025-07-31 at 12.01.24 PM.jpeg": {
+   "photo": [
+    "Ganesh Idli Mix"
+   ]
+  },
+  "INSTANT MIX/WhatsApp Image 2025-07-31 at 12.02.13 PM (2).jpeg": {
+   "hold": "1kg pouch (Bhajiya Mix / Gota Mix): add 1kg sizes?"
+  },
+  "INSTANT MIX/WhatsApp Image 2025-07-31 at 12.02.13 PM (3).jpeg": {
+   "new": {
+    "title": "Ganesh Moong Bhajiya Mix",
+    "size": "1kg",
+    "brand": "Shree Ganesh",
+    "department": "instant-food"
+   }
+  },
+  "INSTANT MIX/WhatsApp Image 2025-07-31 at 12.02.15 PM (1).jpeg": {
+   "hold": "1kg pouch: add 1kg sizes?"
+  },
+  "INSTANT MIX/WhatsApp Image 2025-07-31 at 12.02.15 PM (2).jpeg": {
+   "hold": "1kg pouch: add 1kg sizes?"
+  },
+  "INSTANT MIX/WhatsApp Image 2025-07-31 at 12.02.15 PM (3).jpeg": {
+   "hold": "1kg pouch: add 1kg sizes?"
+  },
+  "INSTANT MIX/WhatsApp Image 2025-07-31 at 12.02.15 PM (4).jpeg": {
+   "hold": "1kg pouch: add 1kg sizes?"
+  },
+  "INSTANT MIX/WhatsApp Image 2025-07-31 at 12.02.15 PM (5).jpeg": {
+   "hold": "1kg pouch (Dakor Gota): add 1kg sizes?"
+  },
+  "INSTANT MIX/WhatsApp Image 2025-07-31 at 12.02.15 PM (6).jpeg": {
+   "hold": "1kg pouch: add 1kg sizes?"
+  },
+  "INSTANT MIX/WhatsApp Image 2025-07-31 at 12.02.15 PM.jpeg": {
+   "hold": "1kg pouch: add 1kg sizes?"
+  },
+  "KHAKHARA/Achari Khakhara.jpg": {
+   "skip": "khakhra print artwork; current photos are of real packs"
+  },
+  "KHAKHARA/Chatpat Khakhara.jpg": {
+   "skip": "khakhra print artwork"
+  },
+  "KHAKHARA/Chilli Coriander Khakhara.jpg": {
+   "skip": "khakhra print artwork"
+  },
+  "KHAKHARA/Cholafali Khakhara.jpg": {
+   "skip": "khakhra print artwork"
+  },
+  "KHAKHARA/Garlic Chutny Khakhara.jpg": {
+   "skip": "khakhra print artwork"
+  },
+  "KHAKHARA/Jeera Khakhara.jpg": {
+   "skip": "khakhra print artwork"
+  },
+  "KHAKHARA/Mathiya Khakhara-01.jpg": {
+   "skip": "khakhra print artwork"
+  },
+  "KHAKHARA/Methi Khakhara.jpg": {
+   "skip": "khakhra print artwork"
+  },
+  "KHAKHARA/Palin Khakhara.jpg": {
+   "skip": "khakhra print artwork"
+  },
+  "KHAKHARA/Pani Puri Khakhara.jpg": {
+   "skip": "khakhra print artwork"
+  },
+  "KHAKHARA/Peanut Daliya.jpg": {
+   "skip": "khakhra print artwork"
+  },
+  "KHAKHARA/masala khakhara.jpg": {
+   "skip": "khakhra print artwork"
+  },
+  "KHAKHARA/panipuri khakhara.jpg": {
+   "photo": [
+    "Khakhra Panipuri"
+   ]
+  },
+  "KHAKHARA/plain khakhara.jpg": {
+   "photo": [
+    "Khakhra Plain"
+   ]
+  },
+  "KHARI/Masala (1).jpg": {
+   "photo": [
+    "Khari Biscuits Masala"
+   ],
+   "brand": "Shree Ganesh"
+  },
+  "KHARI/Methi (1).jpg": {
+   "photo": [
+    "Khari Biscuit Methi"
+   ],
+   "brand": "Shree Ganesh"
+  },
+  "KHARI/jeera (1).jpg": {
+   "photo": [
+    "Khari Biscuits Jeera"
+   ],
+   "brand": "Shree Ganesh"
+  },
+  "KHARI/plain (2).jpg": {
+   "photo": [
+    "Khari Biscuits Plain"
+   ],
+   "brand": "Shree Ganesh"
+  },
+  "MANGO PULP/Shree Ganesh Alphanso Mango Pulp_01.jpg": {
+   "photo": [
+    "Mango Pulp Alphanso"
+   ]
+  },
+  "MANGO PULP/Shree Ganesh Alphanso Mango Pulp_02.jpg": {
+   "skip": "back of can"
+  },
+  "MANGO PULP/Shree Ganesh Kesar Mango Pulp_01.jpg": {
+   "photo": [
+    "Mango Pulp Kesar"
+   ]
+  },
+  "MANGO PULP/Shree Ganesh Kesar Mango Pulp_02.jpg": {
+   "skip": "back of can"
+  },
+  "MUKHWAS/Culcatti Pan Mukhwas.jpg": {
+   "photo": [
+    "Amdavadi Calcutti Pan mukhvas"
+   ]
+  },
+  "MUKHWAS/Digestiv Mukhawas.jpg": {
+   "photo": [
+    "Amdavadi Digestive"
+   ]
+  },
+  "MUKHWAS/Ginger Sticks.jpg": {
+   "photo": [
+    "Amdavadi Ginger Stick"
+   ]
+  },
+  "MUKHWAS/Jaipuri Mukhawas.jpg": {
+   "photo": [
+    "Amdavadi Jaipuri Mukhvas"
+   ]
+  },
+  "NAMKEEN/AFRICAN CHEVDA.jpeg": {
+   "new": {
+    "title": "Amdavadi African Chevda",
+    "brand": "Amdavadi",
+    "department": "snacks"
+   }
+  },
+  "NAMKEEN/FARALI CHAVDO HOT.jpg": {
+   "photo": [
+    "Amdavadi Farali Chevda"
+   ]
+  },
+  "NAMKEEN/Khatta Mitha Mix.jpg": {
+   "photo": [
+    "Amdavadi Khatta Mitha Mix"
+   ]
+  },
+  "NAMKEEN/NADIYADI MIX.jpg": {
+   "photo": [
+    "Amdavadi Nadiyadi Mix"
+   ]
+  },
+  "NAMKEEN/Nylon Ratlami Sev.jpg": {
+   "photo": [
+    "Amdavadi Nylon Ratlami Sev"
+   ]
+  },
+  "NAMKEEN/Nylon Sev.jpg": {
+   "photo": [
+    "Amdavadi Nylon Sev"
+   ]
+  },
+  "NAMKEEN/Sing Bhujiya.jpg": {
+   "photo": [
+    "Amdavadi Sing Bhujia"
+   ]
+  },
+  "NAMKEEN/Surti Mix.jpg": {
+   "photo": [
+    "Amdavadi Surti Mix"
+   ]
+  },
+  "NAMKEEN/Usal Gathiya.jpg": {
+   "photo": [
+    "Amdavadi Usal Gathia"
+   ]
+  },
+  "PICKLE/chana-methi-pickle.jpg": {
+   "photo": [
+    "Ganesh Chana Methi Pickle"
+   ],
+   "sizes": [
+    "400g"
+   ]
+  },
+  "PICKLE/dabla-pickle.jpg": {
+   "photo": [
+    "Ganesh Dabla Pickle"
+   ]
+  },
+  "PICKLE/garlic-pickle.jpg": {
+   "photo": [
+    "Ganesh Garlic Pickle"
+   ]
+  },
+  "PICKLE/gorkeri.jpg": {
+   "photo": [
+    "Ganesh Gorkeri Pickle"
+   ],
+   "sizes": [
+    "450g"
+   ]
+  },
+  "PICKLE/mango-pickle.jpg": {
+   "photo": [
+    "Ganesh Mango Pickle"
+   ],
+   "sizes": [
+    "400g"
+   ]
+  },
+  "PICKLE/mixed-pickle.jpg": {
+   "photo": [
+    "Ganesh Mix Pickle"
+   ],
+   "sizes": [
+    "400g"
+   ]
+  },
+  "PICKLE/stuffed-gunda-pickle.jpg": {
+   "photo": [
+    "Ganesh Gunda Pickle"
+   ]
+  },
+  "WHEAT FLOUR/3D Kasuri Methi.jpg": {
+   "photo": [
+    "Kasoori methi Box"
+   ]
+  },
+  "WHEAT FLOUR/Besan 3D.jpg": {
+   "photo": [
+    "Besan"
+   ],
+   "brand": "Shree Ganesh"
+  },
+  "WHEAT FLOUR/Chilli Powder.jpg": {
+   "photo": [
+    "Chilli Powder Kashmiri"
+   ]
+  },
+  "WHEAT FLOUR/Cumin Seeds.jpg": {
+   "photo": [
+    "Cumin Seeds"
+   ]
+  },
+  "WHEAT FLOUR/Extra Hot Chilli powder.jpg": {
+   "hold": "Teja Chilli Powder HOT 500g (file named Extra Hot): Chilli Powder Hot, or Ex Hot / Extra Hot?"
+  },
+  "WHEAT FLOUR/Fada.jpg": {
+   "photo": [
+    "Fada"
+   ]
+  },
+  "WHEAT FLOUR/Premium Chilly Powder 500g.jpg": {
+   "new": {
+    "title": "Premium Chilli Powder",
+    "size": "500g",
+    "brand": "Shree Ganesh",
+    "department": "herbs-and-spices"
+   }
+  },
+  "WHEAT FLOUR/Rava.jpg": {
+   "photo": [
+    "Semolina Fine"
+   ]
+  },
+  "WHEAT FLOUR/Sooji.jpg": {
+   "hold": "Sooji 500g: is it Semolina Coarse?"
+  },
+  "WHEAT FLOUR/Turmeric Powder.jpg": {
+   "photo": [
+    "Turmeric Powder"
+   ]
+  },
+  "WHEAT FLOUR/ahmdavadi_sharbati atta 5KG.jpg": {
+   "new": {
+    "title": "Amdavadi Sharbati Gold Atta",
+    "size": "5kg",
+    "brand": "Amdavadi",
+    "department": "flours"
+   }
+  },
+  "WHEAT FLOUR/chilli powder 500g pouch.png": {
+   "new": {
+    "title": "Agmark Chilli Powder",
+    "size": "500g",
+    "brand": "Shree Ganesh",
+    "department": "herbs-and-spices"
+   }
+  },
+  "WHEAT FLOUR/shree ganesh_sharbati atta 5KG.jpg": {
+   "photo": [
+    "Ganesh Sharbati Gold Atta"
+   ]
+  },
+  "WHEAT FLOUR/turmeric powder.jpeg": {
+   "new": {
+    "title": "Agmark Turmeric Powder",
+    "size": "500g",
+    "brand": "Shree Ganesh",
+    "department": "herbs-and-spices"
+   }
+  },
+  "WHEAT FLOUR/wheat-atta.png": {
+   "photo": [
+    "Ganesh Wheat Flour"
+   ]
+  }
+ }
+}

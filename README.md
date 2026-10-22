@@ -28,6 +28,15 @@ house, the dabba, trade school, the rhythm, the aisle) are gone.
 - The Australian Owned and HACCP badges are removed; the strip keeps the
   unlicensed "100% Australian Owned & Operated" badge.
 - Address is Shed 3/32 Success St; hours are 10am to 3:30pm, weekends closed.
+- The client's own product photos (Oct 2026) are applied over the Shopify
+  import, never written into it: run
+  `node scripts/build-client-photos.mjs "<their folder>"`. The mapping in
+  `assets-src/client-photos-2026-10.json` says what each file is (a photo,
+  a new product, or unused); the script writes `public/catalog-client/` and
+  the generated `src/data/catalog-overrides.ts` (photos, brand fixes read off
+  the packs, added products), which `src/data/catalog.ts` applies. An override
+  for a product that no longer exists fails the build. Department counts are
+  computed from the final list, not taken from the import.
 
 Built from `Shree Ganesh Trade v7`
 (`design/shree-ganesh-trade-v7.reference.html`), with the catalog and imagery

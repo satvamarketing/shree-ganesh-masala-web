@@ -8,8 +8,7 @@ import { SearchBox } from "@/components/catalog/search-box";
 import { ProductCard } from "@/components/product-card";
 import { Button, Eyebrow } from "@/components/ui";
 import { brands } from "@/data/brands";
-import { products } from "@/data/catalog";
-import { departments } from "@/data/departments";
+import { departments, products } from "@/data/catalog";
 import { enquireHref } from "@/data/site";
 import { brandFilterOptions, IMPORTED, queryProducts } from "@/lib/catalog-query";
 

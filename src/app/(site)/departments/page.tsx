@@ -3,8 +3,7 @@ import Image from "next/image";
 import { DepartmentCard } from "@/components/department-card";
 import { NewsletterForm } from "@/components/forms/newsletter-form";
 import { Button, Eyebrow } from "@/components/ui";
-import { departments } from "@/data/departments";
-import { products } from "@/data/catalog";
+import { departments, products } from "@/data/catalog";
 
 export const metadata: Metadata = {
   title: "All Departments",

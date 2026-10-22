@@ -57,6 +57,16 @@ their licences no longer need confirming. The strip keeps only the "100%
 Australian Owned & Operated" badge, which was built for this site and needs no
 licence.
 
+## 4b. Product photos — first batch received
+
+The client's "3D IMAGES" folder (Oct 2026) gave 65 products a new or sharper
+photo, 8 their first, and added 23 products. 243 products still have no photo
+(86 of them house brand): `docs/photo-request/` lists them, with the file name
+to save each photo as. Waiting on the client: which pauva product the Bataka
+Poha is, whether Sooji is Semolina Coarse, which chilli powder "Teja HOT" is,
+whether the 1kg instant-mix pouches are sold, whether "Milk Toast (Elaichi)"
+is also Toast Elaichi, and carton quantities for the 23 new products.
+
 ## 5. Catalogue brand labels
 
 The Shopify store tags some third-party lines as Shree Ganesh, so the site does

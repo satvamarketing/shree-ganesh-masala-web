@@ -13,8 +13,7 @@ import { ContactBlock } from "@/components/sections/contact-block";
 import { WhatWeDo } from "@/components/sections/what-we-do";
 import { Button, Display } from "@/components/ui";
 import { brands } from "@/data/brands";
-import { products } from "@/data/catalog";
-import { departments } from "@/data/departments";
+import { departments, products } from "@/data/catalog";
 import { images } from "@/data/images";
 import { productEnquiryHref, site } from "@/data/site";
 import {

@@ -32,12 +32,17 @@ const { default: products } = await import("../src/data/catalog.json", {
 const { departments } = await import("../src/data/departments.ts");
 const { brands } = await import("../src/data/brands.ts");
 const { images } = await import("../src/data/images.ts");
+const { clientOverrides } = await import("../src/data/catalog-overrides.ts");
 
 for (const d of departments) await check(d.image, `department "${d.slug}"`);
 for (const b of brands) await check(b.logo, `brand "${b.slug}"`);
 for (const [key, slot] of Object.entries(images))
   await check(slot.src, `image "${key}"`);
 for (const p of products) await check(p.image, `product "${p.handle}"`);
+// The client's photos, applied over the import (src/data/catalog-overrides.ts).
+for (const [handle, src] of Object.entries(clientOverrides.images))
+  await check(src, `client photo for "${handle}"`);
+for (const a of clientOverrides.added) await check(a.image, `added product "${a.title}"`);
 
 if (problems.length > 0) {
   console.error(`✗ ${problems.length} missing asset(s):`);
@@ -53,7 +58,7 @@ const needsReal = Object.entries(images)
 const noLogo = brands.filter((b) => !b.logo).map((b) => b.slug);
 
 console.log(
-  `✓ all assets resolve — ${products.length} products, ` +
+  `✓ all assets resolve — ${products.length} imported + ${clientOverrides.added.length} added products, ` +
     `${departments.length} departments, ${brands.length} brands.`,
 );
 console.log(`  ${needsReal.length} image slot(s) awaiting a real asset: ${needsReal.join(", ")}`);

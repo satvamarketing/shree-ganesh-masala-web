@@ -5,8 +5,7 @@ import { notFound } from "next/navigation";
 import { ProductJsonLd } from "@/components/json-ld";
 import { ProductCard, packLine } from "@/components/product-card";
 import { Button, WordmarkFallback } from "@/components/ui";
-import { products, productByHandle } from "@/data/catalog";
-import { departments } from "@/data/departments";
+import { departments, products, productByHandle } from "@/data/catalog";
 import { productEnquiryHref, site } from "@/data/site";
 
 export function generateStaticParams() {
