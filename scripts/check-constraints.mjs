@@ -140,10 +140,16 @@ function text(body) {
   report("catalog absent from client bundle", leaked.length === 0, leaked.join(", "));
 }
 
-// 6. No remote image hosts — every asset ships locally.
+// 6. The only remote image host is Cloudinary, for admin photo uploads
+// (spec: Photos). Every other image ships locally.
 {
   const config = await readFile("next.config.ts", "utf8");
-  report("no remote image patterns configured", !config.includes("remotePatterns"));
+  const hosts = [...config.matchAll(/hostname:\s*"([^"]+)"/g)].map((m) => m[1]);
+  report(
+    "only Cloudinary allowed as a remote image host",
+    hosts.length === 1 && hosts[0] === "res.cloudinary.com",
+    hosts.join(", ") || "none",
+  );
 }
 
 // 7. Unmatched URLs get the branded 404, not Next's default.

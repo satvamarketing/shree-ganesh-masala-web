@@ -3,9 +3,11 @@
 import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { CATALOG_TAG } from "@/lib/catalog-data";
+import { isAllowedImageUrl } from "@/lib/image-url";
 import { readProductForm } from "@/lib/product-input";
-import { createProduct, deleteProduct, updateProduct } from "@/lib/product-store";
+import { createProduct, deleteProduct, setProductImage, updateProduct } from "@/lib/product-store";
 import { requireStaff } from "@/lib/staff";
+import { cloudinaryCloudName, type UploadTarget, uploadTarget } from "@/lib/uploads";
 
 import type { ProductFormValues } from "./product-form";
 
@@ -68,4 +70,30 @@ export async function deleteProductAction(handle: string): Promise<void> {
   await deleteProduct(handle);
   updateTag(CATALOG_TAG);
   revalidatePath("/admin/products");
+}
+
+/**
+ * Where the browser should send a product photo (Cloudinary or local). An
+ * explanation rather than a throw when uploads are not set up: production
+ * hides thrown messages, and staff need to know why.
+ */
+export async function productPhotoTargetAction(): Promise<UploadTarget | { error: string }> {
+  await requireStaff();
+  return (
+    uploadTarget("products") ?? {
+      error: "Photo uploads are not set up yet. The Cloudinary account needs connecting; ask your developer.",
+    }
+  );
+}
+
+/** Stores (or, with null, removes) a product's photo once it is uploaded. */
+export async function setProductPhotoAction(handle: string, url: string | null): Promise<{ error?: string }> {
+  await requireStaff();
+  if (url !== null && !isAllowedImageUrl(url, cloudinaryCloudName())) {
+    return { error: "That photo address is not one this site uses." };
+  }
+  await setProductImage(handle, url);
+  updateTag(CATALOG_TAG);
+  revalidatePath("/admin/products");
+  return {};
 }

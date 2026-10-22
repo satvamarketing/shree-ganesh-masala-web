@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
   // src/lib/catalog-data.ts). Spec: Freshness.
   cacheComponents: true,
   images: {
+    // Admin photo uploads (lib/uploads.ts). The only remote host allowed;
+    // check:constraints fails if any other appears.
+    remotePatterns: [{ protocol: "https", hostname: "res.cloudinary.com", pathname: "/**" }],
     // All catalog, brand and department imagery ships locally in /public,
     // written there by scripts/import-shopify.mjs. No remote patterns: the
     // site must keep working after the Shopify store is retired.

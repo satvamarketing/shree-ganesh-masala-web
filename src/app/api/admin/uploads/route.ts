@@ -1,0 +1,46 @@
+import { mkdir, writeFile } from "node:fs/promises";
+import path from "node:path";
+import sharp from "sharp";
+import { auth } from "@/lib/auth";
+import { slugify } from "@/lib/catalog-seed";
+import { LOCAL_UPLOAD_DIR, localUploadsAllowed } from "@/lib/uploads";
+
+const MAX_BYTES = 15 * 1024 * 1024;
+
+/**
+ * Local photo uploads for development (see lib/uploads.ts). Staff only,
+ * refused in production, images only. Stored resized to 1000px WebP.
+ */
+export async function POST(request: Request) {
+  if (!localUploadsAllowed()) {
+    return Response.json({ error: "Local uploads are for development only." }, { status: 403 });
+  }
+  const session = await auth.api.getSession({ headers: request.headers });
+  if (!session) return Response.json({ error: "Sign in first." }, { status: 401 });
+
+  const form = await request.formData();
+  const file = form.get("file");
+  if (!(file instanceof File) || !file.type.startsWith("image/")) {
+    return Response.json({ error: "Choose a photo." }, { status: 400 });
+  }
+  if (file.size > MAX_BYTES) return Response.json({ error: "That photo is over 15 MB." }, { status: 400 });
+
+  let webp: Buffer;
+  try {
+    webp = await sharp(Buffer.from(await file.arrayBuffer()))
+      .rotate()
+      .resize(1000, 1000, { fit: "inside", withoutEnlargement: true })
+      .flatten({ background: "#ffffff" })
+      .webp({ quality: 82 })
+      .toBuffer();
+  } catch {
+    return Response.json({ error: "That photo could not be read. Try a JPEG or PNG." }, { status: 400 });
+  }
+
+  const folder = slugify(String(form.get("folder") ?? "products")) || "products";
+  const base = slugify(file.name.replace(/\.[^.]+$/, "")) || "photo";
+  const name = `${folder}-${base}-${Date.now()}.webp`;
+  await mkdir(LOCAL_UPLOAD_DIR, { recursive: true });
+  await writeFile(path.join(LOCAL_UPLOAD_DIR, name), webp);
+  return Response.json({ url: `/api/uploads/${name}` });
+}
