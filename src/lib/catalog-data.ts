@@ -8,9 +8,9 @@ import { prisma } from "@/lib/db";
 /**
  * The public site's reads of the catalogue (spec: Freshness).
  *
- * Every read is cached indefinitely under one tag, CATALOG_TAG. An admin save
- * that changes the catalogue calls updateTag(CATALOG_TAG), so the next visitor
- * sees the change within seconds; nothing is rebuilt. The shapes returned
+ * Every read is cached under one tag, CATALOG_TAG. An admin save that changes
+ * the catalogue calls updateTag(CATALOG_TAG), so the next visitor sees the
+ * change within seconds; nothing is rebuilt. The shapes returned
  * match what the site used before the database, so pages and the tested
  * search and filter logic did not change.
  *
@@ -18,8 +18,16 @@ import { prisma } from "@/lib/db";
  */
 export const CATALOG_TAG = "catalog";
 
+/**
+ * Cached until staff change something, and refreshed a minute after a visit
+ * as a backstop. Next.js 16.2's page cache stamps a page when it finishes
+ * rendering, so a page that began rendering just before a save and finished
+ * just after it counts as newer than the save and keeps the old content
+ * (reproduced: three quick row moves left the home page one move behind
+ * until the next save). The backstop bounds that to about a minute.
+ */
 function cached() {
-  cacheLife("max");
+  cacheLife({ stale: 60, revalidate: 60, expire: 60 * 60 * 24 * 30 });
   cacheTag(CATALOG_TAG);
 }
 
@@ -90,6 +98,7 @@ export async function getHouseBrands(): Promise<Brand[]> {
 }
 
 export type SpecialityRow = {
+  id: string;
   title: string;
   blurb: string;
   /** Where "View all" goes. */
@@ -114,6 +123,7 @@ export async function getSpecialities(): Promise<SpecialityRow[]> {
     },
   });
   return rows.map((r) => ({
+    id: r.id,
     title: r.title,
     blurb: r.blurb,
     department: r.department?.slug ?? null,

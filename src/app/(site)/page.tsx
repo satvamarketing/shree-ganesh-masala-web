@@ -123,7 +123,7 @@ export default async function HomePage() {
               // min-w-0: a grid item will not shrink below its content by
               // default, so without it the swipe row's full width would
               // stretch this column, and with it the whole page, sideways.
-              <Reveal key={row.title} className="min-w-0">
+              <Reveal key={row.id} className="min-w-0">
                 <div className="mb-[clamp(18px,2vw,24px)] flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-b border-line pb-4">
                   <div>
                     <h3 className="font-serif text-[clamp(24px,2.4vw,32px)] leading-[1.15] font-normal text-ink">
@@ -237,9 +237,9 @@ export default async function HomePage() {
 }
 
 /**
- * Stands in for a speciality row whose products are not in the catalogue yet:
- * the ghee and cold pressed oils, and the Amdavadi frozen snacks, which the
- * client is supplying. It disappears by itself once matching lines exist.
+ * Stands in for a speciality row with no products yet (today the ghee and
+ * cold pressed oils, and the Amdavadi frozen snacks). It disappears once
+ * staff add products to the row in the admin.
  */
 function ComingSoon({ title }: { title: string }) {
   return (

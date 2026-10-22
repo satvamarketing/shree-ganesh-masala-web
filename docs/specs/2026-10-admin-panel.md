@@ -157,6 +157,7 @@ client-photo override script are retired.
 
 **Freshness**
 - Next.js 16 cache components are on. Public pages read through cached functions tagged by entity (the catalogue is one tag, `catalog`; text and settings get their own in milestone 4). Each admin save calls `updateTag` for the tags it touched, so changes show within seconds without rebuilding the site.
+- As a backstop, cached public reads also refresh a minute after a visit. Next.js 16.2's page cache stamps a page when it finishes rendering, so a page that started rendering just before a save and finished just after keeps the old content; without the backstop that lasted until the next save (reproduced during milestone 2 with quick row moves). With it, the worst case is about a minute.
 - Anything that depends on the request (the products page's search and filters, the admin's session) renders inside Suspense; everything else is prerendered.
 
 **Prices**
