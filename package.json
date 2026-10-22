@@ -17,7 +17,7 @@
     "db:migrate": "prisma migrate dev",
     "db:seed": "prisma db seed",
     "db:studio": "prisma studio",
-    "staff:add": "tsx scripts/add-staff.ts"
+    "staff:add": "tsx --env-file-if-exists=.env.local scripts/add-staff.ts"
   },
   "dependencies": {
     "@prisma/adapter-pg": "7.10.1",
