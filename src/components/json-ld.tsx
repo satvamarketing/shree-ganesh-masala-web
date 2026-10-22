@@ -66,7 +66,7 @@ export function OrganizationJsonLd() {
                   "Thursday",
                   "Friday",
                 ],
-                opens: "09:30",
+                opens: "10:00",
                 closes: "15:30",
               },
             ],

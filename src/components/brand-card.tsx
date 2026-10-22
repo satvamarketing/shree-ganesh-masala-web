@@ -17,7 +17,7 @@ function LogoWell({
       style={{
         height,
         background: brand.bg,
-        padding: padded && brand.slug !== "dhiraj" ? 24 : 0,
+        padding: padded ? 24 : 0,
       }}
     >
       {brand.logo ? (
@@ -31,14 +31,10 @@ function LogoWell({
           fill
           sizes="(max-width: 640px) 50vw, 240px"
           className="object-contain"
-          style={{ padding: padded && brand.slug !== "dhiraj" ? 24 : 0 }}
+          style={{ padding: padded ? 24 : 0 }}
         />
       ) : (
-        <span
-          className={`px-4 text-center font-serif text-[22px] leading-tight ${
-            brand.slug === "dhiraj" ? "text-cream" : "text-ink"
-          }`}
-        >
+        <span className="px-4 text-center font-serif text-[22px] leading-tight text-ink">
           {brand.name}
         </span>
       )}

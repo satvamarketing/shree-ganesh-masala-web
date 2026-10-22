@@ -48,7 +48,7 @@ export function Footer() {
               <Logo height={44} />
             </div>
             <p className="max-w-[300px] text-sm leading-relaxed">
-              Shree Ganesh Masala since {site.foundedYear}. Our brands:{" "}
+              Herbs &amp; spices since {site.foundedYear}. Our brands:{" "}
               {brandList}.
             </p>
           </div>
@@ -104,7 +104,11 @@ export function Footer() {
               >
                 {site.email}
               </a>
-              <span>{site.hours}</span>
+              <span>
+                {site.hours}
+                <br />
+                {site.hoursNote}
+              </span>
             </div>
           </div>
         </div>

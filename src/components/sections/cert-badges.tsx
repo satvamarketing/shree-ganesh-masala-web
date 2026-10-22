@@ -4,18 +4,13 @@ import { Display } from "@/components/ui";
 import { images } from "@/data/images";
 
 /**
- * The certification strip, in v7's language.
- *
- * Two of these are licensed certification trade marks and may only be published
- * while the corresponding licence is current:
- *   - Australian Owned (ausowned.com.au) issues a per-licensee AO ID number.
- *   - HACCP International's mark requires written consent and a licence.
- * See ASSETS-NEEDED.md §4. Removing a badge is one line: drop its entry below.
+ * The trust strip. Client round 3 removed the two licensed certification marks
+ * (Australian Owned, HACCP International), leaving the "100% Australian Owned &
+ * Operated" badge, which needs no licence. The heading names what it shows,
+ * since "Certifications" over a single badge read thin.
  */
 const BADGES = [
   { slot: images.badgeAustralianOwnedOperated, caption: "Owned & operated" },
-  { slot: images.badgeAustralianOwned, caption: "Australian Owned certified" },
-  { slot: images.badgeHaccp, caption: "HACCP certified" },
 ] as const;
 
 export function CertBadges() {
@@ -25,10 +20,8 @@ export function CertBadges() {
     <section className="border-y border-line bg-white">
       <div className="shell grid items-center gap-[clamp(24px,4vw,48px)] py-[clamp(44px,5.5vw,68px)] lg:grid-cols-2">
         <Reveal>
-          {/* Client round 2: no copy beyond the badges themselves, which the
-              client supplied. See ASSETS-NEEDED.md §4 for their licences. */}
           <Display size="section" className="text-ink">
-            Certifications
+            Australian Owned &amp; Operated
           </Display>
         </Reveal>
 

@@ -25,7 +25,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 const SLIDES = [
   {
     src: "/banners/masala-lineup.webp",
-    alt: "Shree Ganesh masala packets: Kashmiri chilli, chilli, turmeric, coriander and coriander-cumin powders, with whole spices",
+    alt: "Shree Ganesh spice packets: Kashmiri chilli, chilli, turmeric, coriander and coriander-cumin powders, with whole spices",
     href: "/range?department=herbs-and-spices",
     label: "Herbs & Spices",
   },

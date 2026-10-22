@@ -18,7 +18,7 @@ The design MCP caps a single file read at 256 KiB, so
 `uploads/pasted-1785528957810-0.png` arrived truncated mid-wordmark and the brand
 tile fell back to a typographic wordmark. The client supplied the file directly
 on 13 Aug 2026; it is in as `public/brands/herbs-and-spices.webp`, with a
-transparent background, and all six brand tiles now carry a real logo.
+transparent background, and every brand tile now carries a real logo.
 
 The same cap also truncated `uploads/badge-australian-owned.png` and all four
 `Screenshot 2026-08-01 …png` files. The badge was re-sourced instead — see §4.
@@ -31,11 +31,8 @@ white wordmark and monument (they are knocked out of the red shield, so a plain
 colour key would have deleted them), its ™, Vipul's arched tagline, tick, swoosh
 and both lines of small copy, and Henaa's motif.
 
-**Dhiraj is the exception, and it needs the brand owner.** Its dark olive panel is
-load-bearing: the wordmark is knocked out of it in white, so removing the panel
-would leave white type on a cream tile, i.e. nothing visible. Putting Dhiraj on a
-light ground needs a different artwork from the brand owner. As it stands the dark
-panel reads as a deliberate lockup, so this is a nice-to-have.
+Dhiraj was removed from the site entirely in client round 3, along with its
+five products, so its logo is no longer needed.
 
 ## 2. Photography
 
@@ -53,36 +50,12 @@ Sweets banner, which carries that brand's logo.
 - **Henaa** — what the range actually covers, to firm up the brand blurb.
 - **ABN** — for the footer (`site.abn` in `src/data/site.ts`).
 
-## 4. Certification badges — licences to confirm
+## 4. Certification badges — resolved
 
-All three trust marks render in the certification strip on the home and About
-pages (`src/components/sections/cert-badges.tsx`), sourced as:
-
-| Badge | Source | Status |
-| --- | --- | --- |
-| 100% Australian Owned & Operated | Built for this site, in the brand palette | Generic marketing badge — no certifier, no licence needed |
-| Australian Owned | Official artwork from `ausowned.com.au` | **Licensed certification trade mark** |
-| HACCP International | Official artwork from `haccp-international.com` | **Licensed certification trade mark** |
-
-**Two of these are licensed marks, and both certifiers restrict their use.**
-Please confirm before this goes live:
-
-- **Australian Owned** — [ausowned.com.au](https://ausowned.com.au/certification/)
-  issues each licensee a unique **AO ID number**, and the official artwork
-  carries it. The key file in the design project shows `#00000` where that
-  number belongs. Send me your AO ID and I will use the numbered artwork; if
-  the licence has lapsed, say so and I will pull the badge.
-- **HACCP International** — the mark is the property of HACCP Australia Pty Ltd
-  and, per their published
-  [trade mark rules](https://haccp-international.com/wp-content/uploads/2017/11/Rules-of-use-of-Certification-marks.pdf),
-  "may not be used in any form without the consent and licence" of the owner.
-  Confirm the certificate is current and in Shree Ganesh's name.
-
-Removing either badge is a one-line change — delete its entry from `BADGES` in
-`cert-badges.tsx`.
-
-The certification strip's heading also says "Food-safety certified." If the
-HACCP certificate is not current, that line comes out along with the badge.
+Client round 3 removed the Australian Owned and HACCP International marks, so
+their licences no longer need confirming. The strip keeps only the "100%
+Australian Owned & Operated" badge, which was built for this site and needs no
+licence.
 
 ## 5. Catalogue brand labels
 

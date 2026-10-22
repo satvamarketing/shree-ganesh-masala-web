@@ -43,27 +43,23 @@ function text(body) {
     .replace(/\s+/g, " ");
 }
 
-// 1. The three certification badges render on the pages that carry the strip.
-//
-// This previously asserted the opposite — that "HACCP" appeared nowhere —
-// because the claim was unverified. The client has since supplied the marks
-// and directed that all three be shown, so the check now guards that they
-// actually render rather than that they are absent. The licence conditions
-// attached to two of them are tracked in ASSETS-NEEDED.md §4.
+// 1. The certification strip shows the one badge the client keeps, and the two
+// licensed marks it dropped in round 3 (Australian Owned, HACCP International)
+// appear nowhere. Those two needed current licences in Shree Ganesh's name, so
+// guarding their absence matters as much as guarding the badge that stays.
 {
   const { images } = await import("../src/data/images.ts");
-  const badges = [
-    images.badgeAustralianOwnedOperated,
-    images.badgeAustralianOwned,
-    images.badgeHaccp,
-  ];
-  report("all three badge slots have a source", badges.every((b) => b.src !== ""));
+  const kept = images.badgeAustralianOwnedOperated;
+  report("the kept badge has a source", kept.src !== "");
 
   for (const page of ["/", "/about"]) {
     const body = html.get(page);
-    const missing = badges.filter((b) => !body.includes(b.src.replace(/\//g, "%2F")) && !body.includes(b.src));
-    report(`badges present on ${page}`, missing.length === 0, `${missing.length} missing`);
+    const shown = body.includes(kept.src.replace(/\//g, "%2F")) || body.includes(kept.src);
+    report(`owned & operated badge present on ${page}`, shown);
   }
+
+  const dropped = PAGES.filter((p) => /haccp|australian-owned\.webp|Australian Owned certified/i.test(html.get(p)));
+  report("dropped certification marks absent", dropped.length === 0, dropped.join(", "));
 }
 
 // 2. No em dashes in rendered copy — a house style rule for this site.
@@ -130,7 +126,7 @@ function text(body) {
   }
 }
 
-// 5. The 1174-product catalog must never reach the browser.
+// 5. The product catalog must never reach the browser.
 {
   let leaked = [];
   try {

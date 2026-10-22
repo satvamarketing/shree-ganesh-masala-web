@@ -2,10 +2,10 @@ export const site = {
   name: "Shree Ganesh",
   legalName: "Shree Ganesh Australia",
   description:
-    "Shree Ganesh: masalas, spices, pickles, sweets and instant mixes since 1969. Wholesale pricing for everyone, with fast, free local delivery on orders over $500. Acacia Ridge, Brisbane.",
+    "Shree Ganesh: herbs and spices, all types of flours, snacks, sweets, pickles, ghee and cold pressed oil, since 1969. Wholesale pricing for everyone, with fast, free local delivery on orders over $500. Acacia Ridge, Brisbane.",
   foundedYear: 1969,
   address: {
-    street: "Unit 3/32 Success St",
+    street: "Shed 3/32 Success St",
     suburb: "Acacia Ridge",
     state: "QLD",
     postcode: "4110",
@@ -14,8 +14,10 @@ export const site = {
   phone: "0490 729 900",
   phoneHref: "tel:+61490729900",
   email: "info@shreeganesh.com.au",
-  hours: "Mon–Fri 9:30am – 3:30pm",
+  // Round 3: 10am to 3:30pm, weekends closed (client's figures).
+  hours: "Mon–Fri 10am – 3:30pm",
   hoursNote: "Closed weekends",
+  hoursLong: "Monday to Friday: 10am to 3:30pm. Weekends closed.",
   freeDeliveryThreshold: 500,
   deliveryArea: "Brisbane metro",
   // Empty until the client supplies real handles. The live Shopify site links

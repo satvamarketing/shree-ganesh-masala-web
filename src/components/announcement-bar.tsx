@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Amphora, Cookie, Sprout } from "lucide-react";
+import { Amphora, Cookie, Droplet, Sprout } from "lucide-react";
 import { useEffect, useState } from "react";
 
 /**
@@ -11,7 +11,9 @@ import { useEffect, useState } from "react";
  * Shopify site. That site does not scroll a marquee: it shows one message at a
  * time in brand red, changing every 3 seconds, each with a small icon. These
  * are its three messages, verbatim, with its seedling, cookie and jar icons
- * (lucide has no jar, so the amphora stands in). Each links to its department.
+ * (lucide has no jar, so the amphora stands in). Round 3 added a fourth, for the
+ * ghee and cold pressed oils the client wants highlighted. Each links to its
+ * department.
  *
  * Messages sit stacked in one grid cell, so the bar is exactly one line tall
  * whichever is showing. Hidden ones are `inert` so keyboard focus only lands on
@@ -33,6 +35,12 @@ const MESSAGES = [
     label: "Shree Ganesh Pickles & Chutneys",
     href: "/range?department=pickles",
     Icon: Amphora,
+  },
+  // Added in client round 3, to highlight the ghee and cold pressed oils.
+  {
+    label: "Pure Ghee & Cold Pressed Oil",
+    href: "/range?department=oils-and-ghee",
+    Icon: Droplet,
   },
 ] as const;
 

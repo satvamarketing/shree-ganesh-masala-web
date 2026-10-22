@@ -6,7 +6,7 @@ export const departments: Department[] = [
     "name": "Bakery & Biscuits",
     "slug": "bakery-and-biscuits",
     "image": "/departments/bakery-and-biscuits.webp",
-    "count": 42
+    "count": 37
   },
   {
     "name": "Chocolates & Candies",

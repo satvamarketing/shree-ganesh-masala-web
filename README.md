@@ -1,8 +1,7 @@
 # Shree Ganesh
 
 Trade website for Shree Ganesh — a wholesale distributor of Indian pantry
-goods, manufacturing six house brands in Ahmedabad and distributing from a
-warehouse in Acacia Ridge, Brisbane.
+goods with five house brands, distributing from Acacia Ridge, Brisbane.
 
 **This is deliberately not e-commerce.** There is no cart, no checkout and no
 prices. Every buying intent routes to an enquiry on the contact page ("Enquire
@@ -16,6 +15,19 @@ focused on who Shree Ganesh is, what it does and what it makes, with all copy
 taken from the original shreeganesh.com.au and tightened. The top strip and the
 home page's banner slider are the original site's, and v7's chapters (the
 house, the dabba, trade school, the rhythm, the aisle) are gone.
+
+**Client round 3 (Oct 2026):**
+- "Spices, not masalas": the general wording says spices. The 1969 product name
+  "Shree Ganesh Masala" and "the ready masala market" stay, as history.
+- The home page's product rows are now "Our Specialities": seven swipeable rows
+  of up to 12, in the client's order (`showcase` in `src/data/story.ts`). The
+  ghee and cold pressed oil row and the Amdavadi frozen snacks row show a
+  "coming soon" card until those products are in the catalogue, then fill
+  themselves.
+- Dhiraj is dropped entirely. The importer skips it (`DROPPED_BRANDS`).
+- The Australian Owned and HACCP badges are removed; the strip keeps the
+  unlicensed "100% Australian Owned & Operated" badge.
+- Address is Shed 3/32 Success St; hours are 10am to 3:30pm, weekends closed.
 
 Built from `Shree Ganesh Trade v7`
 (`design/shree-ganesh-trade-v7.reference.html`), with the catalog and imagery
@@ -69,8 +81,8 @@ development:
 | --- | --- | --- |
 | `/` | Static | Banner slider, benefits, who we are, what we do, five product rows, departments, brands, why choose us, contact block |
 | `/about` | Static | Welcome and founder story, vision, what we do, why choose us, brands |
-| `/range` | Dynamic | Full 1174-product catalog, filtered from `searchParams` |
-| `/range/[handle]` | SSG | One page per product, 1174 of them |
+| `/range` | Dynamic | Full 1169-product catalog, filtered from `searchParams` |
+| `/range/[handle]` | SSG | One page per product, 1169 of them |
 | `/departments` | Static | Index of all 30 stocked departments |
 | `/contact` | Static | Enquiry form + map; `?subject=` prefills a product enquiry |
 
@@ -121,19 +133,15 @@ rather than guessing.
 Recorded in full in `docs/superpowers/specs/2026-08-01-shree-ganesh-retail-design.md` §8.
 The two worth flagging here:
 
-- **The certification strip carries three trust marks**, added at the client's
-  direction: a "100% Australian Owned & Operated" badge built for this site,
-  plus the official **Australian Owned** and **HACCP International** marks. The
-  latter two are *licensed certification trade marks* — Australian Owned issues
-  a per-licensee AO ID number that belongs on the artwork, and HACCP
-  International's mark requires written consent. Both licences must be current
-  and in Shree Ganesh's name before this goes live; see `ASSETS-NEEDED.md` §4.
-  Removing a badge is one line in `src/components/sections/cert-badges.tsx`.
+- **The trust strip carries one badge**: "100% Australian Owned & Operated",
+  built for this site and needing no licence. The official Australian Owned and
+  HACCP International marks were shown in round 2 and removed in round 3 at the
+  client's direction; `check:constraints` fails if either reappears.
 - **Showcase rows pick their products explicitly.** The importer marks some
   third-party lines as house brand (Century masalas, Aji No Moto, Tata Salt), so
   each home-page row in `src/data/story.ts` sets a `prefer` pattern naming the
   genuine lines it leads with. See `src/lib/showcase.ts`.
-- **The catalog was kept.** v7 drops the product range entirely, but 1174
+- **The catalog was kept.** v7 drops the product range entirely, but 1169
   indexable product pages are the site's strongest search surface for a
   distributor, so `/range`, `/departments` and the product pages stay, in the
   same palette and linked from the nav.

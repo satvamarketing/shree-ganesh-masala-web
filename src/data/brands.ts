@@ -23,7 +23,7 @@ export const brands: Brand[] = [
     logo: "/brands/shree-ganesh.webp",
     bg: "#FFF8EE",
     blurb:
-      "Masalas, spices, pickles, instant mixes, khakhra and sweets.",
+      "Spices, flours, pickles, khakhra, sweets and instant mixes.",
   },
   {
     name: "Amdavadi",
@@ -39,16 +39,6 @@ export const brands: Brand[] = [
     logo: "/brands/herbs-and-spices.webp",
     bg: "#FFF8EE",
     blurb: "Herbal powders: amla, ashwagandha, neem, shikakai, triphala and more.",
-  },
-  {
-    name: "Dhiraj",
-    slug: "dhiraj",
-    logo: "/brands/dhiraj.webp",
-    bg: "#414735",
-    // Corrected: the design described Dhiraj as "flours, dals and rice", but
-    // all five Dhiraj lines in the real catalog are cookies. See spec §8.2.
-    blurb:
-      "Cookies: cashew, chocolate, coconut, Surti jeera butter and nankhati.",
   },
   {
     name: "Vipul Dudhiya",

@@ -49,11 +49,6 @@ const OUT_DIR = "public/brands";
  *
  * NOT LISTED, deliberately:
  *
- *   dhiraj — its dark olive panel is load-bearing. The wordmark is knocked out
- *   of it in white, so removing the panel would leave white type on a cream tile,
- *   i.e. an invisible logo. Getting Dhiraj onto a light ground needs a different
- *   artwork from the brand owner, not a cutout.
- *
  *   shree-ganesh, herbs-and-spices — already transparent.
  */
 const TARGETS = [

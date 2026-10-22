@@ -5,6 +5,7 @@ import { BadgeCheck, Tag, Truck } from "lucide-react";
 import { BrandTile } from "@/components/brand-tile";
 import { DepartmentCard } from "@/components/department-card";
 import { ProductCard } from "@/components/product-card";
+import { ProductRail } from "@/components/product-rail";
 import { Reveal } from "@/components/reveal";
 import { BannerSlider } from "@/components/sections/banner-slider";
 import { CertBadges } from "@/components/sections/cert-badges";
@@ -15,12 +16,18 @@ import { brands } from "@/data/brands";
 import { products } from "@/data/catalog";
 import { departments } from "@/data/departments";
 import { images } from "@/data/images";
-import { site } from "@/data/site";
-import { benefits, showcase, welcome, whyChooseUs } from "@/data/story";
+import { productEnquiryHref, site } from "@/data/site";
+import {
+  benefits,
+  showcase,
+  SHOWCASE_ROW_LIMIT,
+  welcome,
+  whyChooseUs,
+} from "@/data/story";
 import { pickShowcase } from "@/lib/showcase";
 
 export const metadata: Metadata = {
-  title: "Shree Ganesh Masala Since 1969",
+  title: "Herbs & Spices Since 1969",
   description: site.description,
   alternates: { canonical: "/" },
 };
@@ -34,7 +41,10 @@ const TOP_DEPARTMENTS = [...departments]
 
 const SHOWCASE_ROWS = showcase.map((row) => ({
   ...row,
-  items: pickShowcase(products, row.department, row.prefer),
+  items: pickShowcase(products, row.department, row.prefer, {
+    limit: SHOWCASE_ROW_LIMIT,
+    brand: "brand" in row ? row.brand : undefined,
+  }),
 }));
 
 /**
@@ -49,7 +59,7 @@ export default function HomePage() {
   return (
     <>
       <h1 className="sr-only-label">
-        {site.name}: masalas, spices and instant mixes since{" "}
+        {site.name}: herbs and spices, flours, snacks, sweets and pickles since{" "}
         {site.foundedYear}
       </h1>
 
@@ -118,13 +128,16 @@ export default function HomePage() {
         <div className="shell py-[clamp(48px,5vw,80px)]">
           <Reveal>
             <Display className="mb-[clamp(36px,4vw,56px)] text-ink">
-              Our Products
+              Our Specialities
             </Display>
           </Reveal>
 
           <div className="grid gap-[clamp(44px,5vw,68px)]">
-            {SHOWCASE_ROWS.filter((row) => row.items.length > 0).map((row) => (
-              <Reveal key={row.department}>
+            {SHOWCASE_ROWS.map((row) => (
+              // min-w-0: a grid item will not shrink below its content by
+              // default, so without it the swipe row's full width would
+              // stretch this column, and with it the whole page, sideways.
+              <Reveal key={row.title} className="min-w-0">
                 <div className="mb-[clamp(18px,2vw,24px)] flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-b border-line pb-4">
                   <div>
                     <h3 className="font-serif text-[clamp(24px,2.4vw,32px)] leading-[1.15] font-normal text-ink">
@@ -134,16 +147,21 @@ export default function HomePage() {
                   </div>
                   <Link
                     href={`/range?department=${row.department}`}
+                    aria-label={`View all ${row.title}`}
                     className="text-[14.5px] font-bold whitespace-nowrap text-red hover:text-red-dark"
                   >
-                    View all {row.title.toLowerCase()} →
+                    View all →
                   </Link>
                 </div>
-                <div className="grid gap-5 [grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))]">
-                  {row.items.map((product) => (
-                    <ProductCard key={product.handle} product={product} />
-                  ))}
-                </div>
+                {row.items.length > 0 ? (
+                  <ProductRail label={`${row.title} products`}>
+                    {row.items.map((product) => (
+                      <ProductCard key={product.handle} product={product} />
+                    ))}
+                  </ProductRail>
+                ) : (
+                  <ComingSoon title={row.title} />
+                )}
               </Reveal>
             ))}
           </div>
@@ -227,5 +245,26 @@ export default function HomePage() {
       <CertBadges />
       <ContactBlock />
     </>
+  );
+}
+
+/**
+ * Stands in for a speciality row whose products are not in the catalogue yet:
+ * the ghee and cold pressed oils, and the Amdavadi frozen snacks, which the
+ * client is supplying. It disappears by itself once matching lines exist.
+ */
+function ComingSoon({ title }: { title: string }) {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-5 rounded-[20px] border border-dashed border-line-deep bg-sand px-[clamp(22px,3vw,36px)] py-[clamp(22px,2.6vw,30px)]">
+      <div>
+        <div className="mb-1.5 text-[11.5px] font-extrabold tracking-[2px] text-red uppercase">
+          Coming soon
+        </div>
+        <p className="text-[16px] text-ink">Ask us about {title}.</p>
+      </div>
+      <Button href={productEnquiryHref(title)} variant="red">
+        Enquire now
+      </Button>
+    </div>
   );
 }

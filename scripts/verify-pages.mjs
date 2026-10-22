@@ -78,9 +78,32 @@ for (const path of PAGES) {
     // below the point it had already scrolled past.
     for (let pass = 0; pass < 6; pass++) {
       await page.evaluate(async () => {
+        // Instant, not the page's smooth scrolling: a smooth scroll is still
+        // animating when the next step starts, so the page lags behind where
+        // the script thinks it is and the bottom is never actually reached.
+        const go = (y) => window.scrollTo({ top: y, behavior: "instant" });
+
+        // Swipe every horizontal row end to end first, the way a visitor
+        // would, so cards further along a row load their photos. Rows first,
+        // then the vertical pass: that pass must finish at the bottom, or the
+        // last sections never come into view.
+        const rows = [...document.querySelectorAll("body *")].filter((el) => {
+          const cs = getComputedStyle(el);
+          return (cs.overflowX === "auto" || cs.overflowX === "scroll") &&
+            el.scrollWidth > el.clientWidth + 1;
+        });
+        for (const row of rows) {
+          row.scrollIntoView({ block: "center", behavior: "instant" });
+          for (let x = 0; x <= row.scrollWidth; x += Math.max(200, row.clientWidth * 0.8)) {
+            row.scrollTo({ left: x, behavior: "instant" });
+            await new Promise((r) => setTimeout(r, 70));
+          }
+          row.scrollTo({ left: 0, behavior: "instant" });
+        }
+
         const step = Math.round(window.innerHeight * 0.8);
         for (let y = 0; y <= document.body.scrollHeight; y += step) {
-          window.scrollTo(0, y);
+          go(y);
           await new Promise((r) => setTimeout(r, 70));
         }
       });

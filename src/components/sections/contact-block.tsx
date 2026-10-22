@@ -26,7 +26,7 @@ export function ContactBlock() {
     {
       Icon: Clock,
       label: "Trading hours",
-      value: "Monday to Friday: 9:30am to 3:30pm. Saturday and Sunday: Closed.",
+      value: site.hoursLong,
     },
   ];
 

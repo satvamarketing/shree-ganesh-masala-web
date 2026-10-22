@@ -63,6 +63,53 @@ describe("pickShowcase", () => {
     ]);
   });
 
+  it("leads in the order of the patterns when given a list", () => {
+    const picked = pickShowcase(
+      [
+        product({ title: "Bajri Flour" }),
+        product({ title: "Besan" }),
+        product({ title: "Corn Starch" }),
+        product({ title: "Ganesh Sharbati Gold Atta" }),
+        product({ title: "Rice Flour" }),
+      ],
+      "snacks",
+      [/Sharbati Gold Atta/, /^Besan$/, /^Rice Flour$/],
+    );
+    expect(picked.map((p) => p.title)).toEqual([
+      "Ganesh Sharbati Gold Atta",
+      "Besan",
+      "Rice Flour",
+      "Bajri Flour",
+    ]);
+  });
+
+  it("shows only the named brand, and nothing when that brand has no lines", () => {
+    const frozen = [
+      product({ title: "Frozen Samosa", brand: "Shree Ganesh", departments: ["frozen-foods"] }),
+      product({ title: "Frozen Lilva Kachori", brand: "Vipul Dudhiya", departments: ["frozen-foods"] }),
+    ];
+    expect(pickShowcase(frozen, "frozen-foods", null, { brand: "Amdavadi" })).toEqual([]);
+
+    const withAmdavadi = [
+      ...frozen,
+      product({ title: "Amdavadi Frozen Patra", brand: "Amdavadi", departments: ["frozen-foods"] }),
+    ];
+    expect(
+      pickShowcase(withAmdavadi, "frozen-foods", null, { brand: "Amdavadi" }).map((p) => p.title),
+    ).toEqual(["Amdavadi Frozen Patra"]);
+  });
+
+  it("fills a longer row when asked for more products", () => {
+    const titles = "ABCDEFGHIJKLMNO".split("");
+    const picked = pickShowcase(
+      titles.map((title) => product({ title })),
+      "snacks",
+      null,
+      { limit: 12 },
+    );
+    expect(picked.map((p) => p.title)).toEqual("ABCDEFGHIJKL".split(""));
+  });
+
   it("keeps catalogue order when there is no preference", () => {
     const picked = pickShowcase(
       ["E", "D", "C", "B", "A"].map((title) => product({ title })),

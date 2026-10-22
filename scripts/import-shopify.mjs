@@ -33,16 +33,22 @@ const HOUSE_BRAND_MATCHES = [
   "Dhiraj",
 ];
 
-/** The six house brands, canonical spelling. A product is a house-brand line
+/** The five house brands, canonical spelling. A product is a house-brand line
  *  if and only if its resolved brand is one of these — see brandOf. */
 const HOUSE_BRANDS = [
   "Shree Ganesh",
   "Amdavadi",
   "Herbs & Spices",
-  "Dhiraj",
   "Vipul Dudhiya",
   "Henaa",
 ];
+
+/**
+ * Brands left off the site entirely, at the client's request. Still listed in
+ * HOUSE_BRAND_MATCHES so their lines resolve to the brand and are recognised
+ * here, rather than slipping through as "Imported". Round 3 dropped Dhiraj.
+ */
+const DROPPED_BRANDS = ["Dhiraj"];
 
 /**
  * The store serves a branded "Image Available On Request" graphic for products
@@ -233,7 +239,11 @@ async function main() {
   const membership = await fetchCollectionMembership(collections);
 
   console.log("Fetching products…");
-  const raw = await fetchAllProducts();
+  const fetched = await fetchAllProducts();
+  const raw = fetched.filter((p) => !DROPPED_BRANDS.includes(brandOf(p)));
+  if (raw.length < fetched.length) {
+    console.log(`  skipped ${fetched.length - raw.length} lines from dropped brands`);
+  }
 
   console.log(`Downloading images for ${raw.length} products…`);
   const imagePaths = await mapPool(raw, IMAGE_CONCURRENCY, async (p, i) => {

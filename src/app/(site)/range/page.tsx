@@ -16,7 +16,7 @@ import { brandFilterOptions, IMPORTED, queryProducts } from "@/lib/catalog-query
 export const metadata: Metadata = {
   title: "Our Products",
   description:
-    `Every product we stock across ${departments.length} departments: Shree Ganesh masalas, spices, pickles, sweets and instant mixes, and more. Wholesale pricing for everyone.`,
+    `Every product we stock across ${departments.length} departments: Shree Ganesh spices, flours, pickles, snacks and sweets, and more. Wholesale pricing for everyone.`,
   // Filtered views canonicalise to the base page so they do not compete in the
   // index with one another.
   alternates: { canonical: "/range" },
