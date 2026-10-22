@@ -5,6 +5,12 @@ const nextConfig: NextConfig = {
   // with tags, and an admin save refreshes just those tags (see
   // src/lib/catalog-data.ts). Spec: Freshness.
   cacheComponents: true,
+  experimental: {
+    // The Excel import uploads a whole product sheet through a Server
+    // Action; today's is ~150 KB, so 4 MB leaves room as prices and
+    // descriptions grow. The default is 1 MB.
+    serverActions: { bodySizeLimit: "4mb" },
+  },
   images: {
     // Admin photo uploads (lib/uploads.ts). The only remote host allowed;
     // check:constraints fails if any other appears.

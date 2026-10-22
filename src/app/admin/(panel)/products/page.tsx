@@ -38,7 +38,14 @@ export default async function ProductsPage({ searchParams }: { searchParams: Sea
 
   return (
     <>
-      <PageTitle action={<ButtonLink href="/admin/products/new" variant="primary">Add product</ButtonLink>}>
+      <PageTitle
+        action={
+          <div className="flex flex-wrap gap-2">
+            <ButtonLink href="/admin/products/import">Bulk edit with Excel</ButtonLink>
+            <ButtonLink href="/admin/products/new" variant="primary">Add product</ButtonLink>
+          </div>
+        }
+      >
         Products
       </PageTitle>
       {deleted ? <div className="mb-4"><Notice tone="success">Deleted {deleted}.</Notice></div> : null}
