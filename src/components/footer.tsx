@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { FacebookIcon, InstagramIcon } from "@/components/icons";
 import { Logo } from "@/components/logo";
-import { brands } from "@/data/brands";
+import { cacheLife } from "next/cache";
+import { getHouseBrands } from "@/lib/catalog-data";
 import { site } from "@/data/site";
 
 const COMPANY = [
@@ -26,7 +27,15 @@ function ColumnHeading({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function Footer() {
+/** The year, read from the clock at most daily (cache components forbid reading it during prerender). */
+async function currentYear(): Promise<number> {
+  "use cache";
+  cacheLife("days");
+  return new Date().getFullYear();
+}
+
+export async function Footer() {
+  const [brands, year] = await Promise.all([getHouseBrands(), currentYear()]);
   // Only render a social icon when a real handle exists. The live site links
   // to facebook.com/shopify, an unreplaced default — see spec §8.4.
   const socials = [
@@ -115,7 +124,7 @@ export function Footer() {
 
         <div className="flex flex-wrap items-center justify-between gap-5 pt-6 text-[13px]">
           <span>
-            © {new Date().getFullYear()} {site.legalName}. All rights reserved.
+            © {year} {site.legalName}. All rights reserved.
             {site.abn ? ` ABN ${site.abn}.` : ""}
           </span>
           <div className="flex items-center gap-4">

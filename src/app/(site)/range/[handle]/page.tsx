@@ -5,11 +5,12 @@ import { notFound } from "next/navigation";
 import { ProductJsonLd } from "@/components/json-ld";
 import { ProductCard, packLine } from "@/components/product-card";
 import { Button, WordmarkFallback } from "@/components/ui";
-import { departments, products, productByHandle } from "@/data/catalog";
 import { productEnquiryHref, site } from "@/data/site";
+import { getDepartments, getProduct, getProducts } from "@/lib/catalog-data";
 
-export function generateStaticParams() {
-  return products.map((p) => ({ handle: p.handle }));
+/** Every product page is prerendered; one added later is built on first visit. */
+export async function generateStaticParams() {
+  return (await getProducts()).map((p) => ({ handle: p.handle }));
 }
 
 export async function generateMetadata({
@@ -18,7 +19,7 @@ export async function generateMetadata({
   params: Promise<{ handle: string }>;
 }): Promise<Metadata> {
   const { handle } = await params;
-  const product = productByHandle(handle);
+  const product = await getProduct(handle);
   if (!product) return {};
 
   const pack = packLine(product);
@@ -31,18 +32,20 @@ export async function generateMetadata({
   };
 }
 
-function departmentName(slug: string): string {
-  return departments.find((d) => d.slug === slug)?.name ?? slug;
-}
-
 export default async function ProductPage({
   params,
 }: {
   params: Promise<{ handle: string }>;
 }) {
   const { handle } = await params;
-  const product = productByHandle(handle);
+  const [product, products, departments] = await Promise.all([
+    getProduct(handle),
+    getProducts(),
+    getDepartments(),
+  ]);
   if (!product) notFound();
+  const departmentName = (slug: string) =>
+    departments.find((d) => d.slug === slug)?.name ?? slug;
 
   const related = products
     .filter(

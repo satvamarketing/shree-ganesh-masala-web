@@ -11,3 +11,8 @@ node_modules/
 
 .verify/
 .vercel
+
+# Prisma client output, regenerated on install.
+/src/generated/prisma
+# Never commit secrets: local values live in .env.local.
+.env

@@ -6,9 +6,9 @@ import { CertBadges } from "@/components/sections/cert-badges";
 import { ContactBlock } from "@/components/sections/contact-block";
 import { WhatWeDo } from "@/components/sections/what-we-do";
 import { Display, Eyebrow } from "@/components/ui";
-import { brands } from "@/data/brands";
 import { images } from "@/data/images";
 import { aboutFounder, vision, whyChooseUs } from "@/data/story";
+import { getHouseBrands } from "@/lib/catalog-data";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -22,7 +22,8 @@ export const metadata: Metadata = {
  * title, the welcome and founder story beside a photograph, what we do, then
  * vision, why choose us and the brands. Copy is the original site's, tightened.
  */
-export default function AboutPage() {
+export default async function AboutPage() {
+  const brands = await getHouseBrands();
   // The founder portrait when the client supplies it; the spice photograph
   // until then, never an empty panel.
   const photo = images.founder.src ? images.founder : images.spiceSpoons;

@@ -1,0 +1,158 @@
+// Shree Ganesh database. See docs/specs/2026-10-admin-panel.md.
+//
+// Milestone 1 holds the catalogue: brands, departments, products and the home
+// page's speciality rows. Site text, business details, banners, the top bar,
+// enquiries and subscribers arrive in later milestones, with their editors.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Every brand a product carries. The client's own brands (house brands) have
+/// a logo, description and order; third-party brands only need a name.
+model Brand {
+  id             String    @id @default(cuid())
+  name           String    @unique
+  slug           String    @unique
+  isHouseBrand   Boolean   @default(false)
+  logoUrl        String?
+  /// Background of the logo well on brand tiles.
+  logoBackground String    @default("#FFF8EE")
+  blurb          String    @default("")
+  position       Int       @default(0)
+  products       Product[]
+}
+
+model Department {
+  id           String          @id @default(cuid())
+  name         String          @unique
+  slug         String          @unique
+  imageUrl     String
+  position     Int             @default(0)
+  products     Product[]
+  specialities SpecialityRow[]
+}
+
+model Product {
+  id               String           @id @default(cuid())
+  /// The public address (/range/<handle>). Never changes, even on rename.
+  handle           String           @unique
+  title            String
+  /// The title with its pack size, as the supplier writes it.
+  rawTitle         String
+  brandId          String
+  brand            Brand            @relation(fields: [brandId], references: [id])
+  departments      Department[]
+  size             String?
+  unitsPerCarton   Int?
+  description      String           @default("")
+  imageUrl         String?
+  /// Prices in cents, both optional. Neither set shows "Enquire for price".
+  unitPriceCents   Int?
+  cartonPriceCents Int?
+  /// Hidden products stay in the database but leave the public site.
+  hidden           Boolean          @default(false)
+  specialities     SpecialityItem[]
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  @@index([title])
+}
+
+/// A row of the home page's "Our Specialities". A row with no products shows
+/// "Coming soon, enquire now".
+model SpecialityRow {
+  id           String           @id @default(cuid())
+  title        String
+  blurb        String           @default("")
+  /// Where the row's "View all" link goes.
+  departmentId String?
+  department   Department?      @relation(fields: [departmentId], references: [id])
+  position     Int              @default(0)
+  items        SpecialityItem[]
+}
+
+model SpecialityItem {
+  rowId     String
+  row       SpecialityRow @relation(fields: [rowId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product       @relation(fields: [productId], references: [id], onDelete: Cascade)
+  position  Int
+
+  @@id([rowId, productId])
+}
+
+// ---------------------------------------------------------------------------
+// Staff logins (Better Auth 1.7). Field-for-field what better-auth/db's
+// getSchema() requires for this configuration: email + password, sessions in
+// the database, and rate limiting stored in the database. Do not rename.
+// ---------------------------------------------------------------------------
+
+model User {
+  id            String    @id
+  name          String
+  email         String    @unique
+  emailVerified Boolean   @default(false)
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  sessions      Session[]
+  accounts      Account[]
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  /// Scrypt hash, written and checked by Better Auth only.
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+}
+
+model RateLimit {
+  id          String @id
+  key         String @unique
+  count       Int
+  lastRequest BigInt
+}

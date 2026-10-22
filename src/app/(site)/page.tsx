@@ -12,18 +12,10 @@ import { CertBadges } from "@/components/sections/cert-badges";
 import { ContactBlock } from "@/components/sections/contact-block";
 import { WhatWeDo } from "@/components/sections/what-we-do";
 import { Button, Display } from "@/components/ui";
-import { brands } from "@/data/brands";
-import { departments, products } from "@/data/catalog";
 import { images } from "@/data/images";
 import { productEnquiryHref, site } from "@/data/site";
-import {
-  benefits,
-  showcase,
-  SHOWCASE_ROW_LIMIT,
-  welcome,
-  whyChooseUs,
-} from "@/data/story";
-import { pickShowcase } from "@/lib/showcase";
+import { benefits, welcome, whyChooseUs } from "@/data/story";
+import { getDepartments, getHouseBrands, getSpecialities } from "@/lib/catalog-data";
 
 export const metadata: Metadata = {
   title: "Herbs & Spices Since 1969",
@@ -33,18 +25,6 @@ export const metadata: Metadata = {
 
 const BENEFIT_ICONS = [Truck, BadgeCheck, Tag] as const;
 
-/** The eight biggest aisles, for the "shop by department" grid. */
-const TOP_DEPARTMENTS = [...departments]
-  .sort((a, b) => b.count - a.count)
-  .slice(0, 8);
-
-const SHOWCASE_ROWS = showcase.map((row) => ({
-  ...row,
-  items: pickShowcase(products, row.department, row.prefer, {
-    limit: SHOWCASE_ROW_LIMIT,
-    brand: "brand" in row ? row.brand : undefined,
-  }),
-}));
 
 /**
  * The home page, restructured in client round 2 after Sagoon Group: banner
@@ -52,8 +32,15 @@ const SHOWCASE_ROWS = showcase.map((row) => ({
  * v7's five-chapter narrative, the trade-account band and everything built
  * around trade accounts are gone.
  */
-export default function HomePage() {
+export default async function HomePage() {
   const photo = images.spiceSpoons;
+  const [departments, brands, specialities] = await Promise.all([
+    getDepartments(),
+    getHouseBrands(),
+    getSpecialities(),
+  ]);
+  /** The eight biggest aisles, for the "shop by department" grid. */
+  const topDepartments = [...departments].sort((a, b) => b.count - a.count).slice(0, 8);
 
   return (
     <>
@@ -132,7 +119,7 @@ export default function HomePage() {
           </Reveal>
 
           <div className="grid gap-[clamp(44px,5vw,68px)]">
-            {SHOWCASE_ROWS.map((row) => (
+            {specialities.map((row) => (
               // min-w-0: a grid item will not shrink below its content by
               // default, so without it the swipe row's full width would
               // stretch this column, and with it the whole page, sideways.
@@ -144,13 +131,15 @@ export default function HomePage() {
                     </h3>
                     <p className="mt-1.5 text-[15px] text-muted">{row.blurb}</p>
                   </div>
-                  <Link
-                    href={`/range?department=${row.department}`}
-                    aria-label={`View all ${row.title}`}
-                    className="text-[14.5px] font-bold whitespace-nowrap text-red hover:text-red-dark"
-                  >
-                    View all →
-                  </Link>
+                  {row.department ? (
+                    <Link
+                      href={`/range?department=${row.department}`}
+                      aria-label={`View all ${row.title}`}
+                      className="text-[14.5px] font-bold whitespace-nowrap text-red hover:text-red-dark"
+                    >
+                      View all →
+                    </Link>
+                  ) : null}
                 </div>
                 {row.items.length > 0 ? (
                   <ProductRail label={`${row.title} products`}>
@@ -184,7 +173,7 @@ export default function HomePage() {
             delay={140}
             className="grid gap-5 [grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))]"
           >
-            {TOP_DEPARTMENTS.map((department) => (
+            {topDepartments.map((department) => (
               <DepartmentCard key={department.slug} department={department} />
             ))}
           </Reveal>

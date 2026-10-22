@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Pages are prerendered and served from cache; database reads are cached
+  // with tags, and an admin save refreshes just those tags (see
+  // src/lib/catalog-data.ts). Spec: Freshness.
+  cacheComponents: true,
   images: {
     // All catalog, brand and department imagery ships locally in /public,
     // written there by scripts/import-shopify.mjs. No remote patterns: the

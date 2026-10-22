@@ -1,0 +1,122 @@
+import "server-only";
+import { cacheLife, cacheTag } from "next/cache";
+import type { Brand } from "@/data/brands";
+import type { Product } from "@/data/catalog";
+import type { Department } from "@/data/departments";
+import { prisma } from "@/lib/db";
+
+/**
+ * The public site's reads of the catalogue (spec: Freshness).
+ *
+ * Every read is cached indefinitely under one tag, CATALOG_TAG. An admin save
+ * that changes the catalogue calls updateTag(CATALOG_TAG), so the next visitor
+ * sees the change within seconds; nothing is rebuilt. The shapes returned
+ * match what the site used before the database, so pages and the tested
+ * search and filter logic did not change.
+ *
+ * Hidden products never leave this module.
+ */
+export const CATALOG_TAG = "catalog";
+
+function cached() {
+  cacheLife("max");
+  cacheTag(CATALOG_TAG);
+}
+
+const productInclude = {
+  brand: { select: { name: true, isHouseBrand: true } },
+  departments: { select: { slug: true }, orderBy: { slug: "asc" as const } },
+};
+
+type ProductRow = Awaited<ReturnType<typeof prisma.product.findFirstOrThrow<{ include: typeof productInclude }>>>;
+
+function toProduct(row: ProductRow): Product {
+  return {
+    handle: row.handle,
+    title: row.title,
+    rawTitle: row.rawTitle,
+    brand: row.brand.name,
+    isHouseBrand: row.brand.isHouseBrand,
+    departments: row.departments.map((d) => d.slug),
+    size: row.size,
+    unitsPerCarton: row.unitsPerCarton,
+    image: row.imageUrl,
+    description: row.description,
+  };
+}
+
+/**
+ * Every visible product, alphabetical by title. Sorted here rather than by the
+ * database: Postgres collations differ between hosts (one ignores spaces,
+ * putting "Golden" before "Gold Kharek"), and this is the order the site has
+ * always used.
+ */
+export async function getProducts(): Promise<Product[]> {
+  "use cache";
+  cached();
+  const rows = await prisma.product.findMany({ where: { hidden: false }, include: productInclude });
+  return rows
+    .map(toProduct)
+    .sort((a, b) => a.title.localeCompare(b.title) || a.handle.localeCompare(b.handle));
+}
+
+export async function getProduct(handle: string): Promise<Product | null> {
+  "use cache";
+  cached();
+  const row = await prisma.product.findFirst({
+    where: { handle, hidden: false },
+    include: productInclude,
+  });
+  return row ? toProduct(row) : null;
+}
+
+/** Departments in order, each with its count of visible products. */
+export async function getDepartments(): Promise<Department[]> {
+  "use cache";
+  cached();
+  const rows = await prisma.department.findMany({
+    orderBy: { position: "asc" },
+    include: { _count: { select: { products: { where: { hidden: false } } } } },
+  });
+  return rows.map((d) => ({ name: d.name, slug: d.slug, image: d.imageUrl, count: d._count.products }));
+}
+
+/** The client's own brands, in order, for logo tiles and brand cards. */
+export async function getHouseBrands(): Promise<Brand[]> {
+  "use cache";
+  cached();
+  const rows = await prisma.brand.findMany({ where: { isHouseBrand: true }, orderBy: { position: "asc" } });
+  return rows.map((b) => ({ name: b.name, slug: b.slug, logo: b.logoUrl, bg: b.logoBackground, blurb: b.blurb }));
+}
+
+export type SpecialityRow = {
+  title: string;
+  blurb: string;
+  /** Where "View all" goes. */
+  department: string | null;
+  /** In the order staff chose; empty means "coming soon". */
+  items: Product[];
+};
+
+/** The home page's "Our Specialities" rows, with their visible products. */
+export async function getSpecialities(): Promise<SpecialityRow[]> {
+  "use cache";
+  cached();
+  const rows = await prisma.specialityRow.findMany({
+    orderBy: { position: "asc" },
+    include: {
+      department: { select: { slug: true } },
+      items: {
+        where: { product: { hidden: false } },
+        orderBy: { position: "asc" },
+        include: { product: { include: productInclude } },
+      },
+    },
+  });
+  return rows.map((r) => ({
+    title: r.title,
+    blurb: r.blurb,
+    department: r.department?.slug ?? null,
+    items: r.items.map((i) => toProduct(i.product)),
+  }));
+}

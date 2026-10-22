@@ -3,13 +3,16 @@ import Image from "next/image";
 import { DepartmentCard } from "@/components/department-card";
 import { NewsletterForm } from "@/components/forms/newsletter-form";
 import { Button, Eyebrow } from "@/components/ui";
-import { departments, products } from "@/data/catalog";
+import { getDepartments, getProducts } from "@/lib/catalog-data";
 
-export const metadata: Metadata = {
-  title: "All Departments",
-  description: `Browse all ${departments.length} departments we stock, from spices and frozen to kitchenware and puja.`,
-  alternates: { canonical: "/departments" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const departments = await getDepartments();
+  return {
+    title: "All Departments",
+    description: `Browse all ${departments.length} departments we stock, from spices and frozen to kitchenware and puja.`,
+    alternates: { canonical: "/departments" },
+  };
+}
 
 /**
  * This page replaces the source design's Recipes page. That page had no real
@@ -18,9 +21,10 @@ export const metadata: Metadata = {
  * This uses the same layout language driven entirely by imported data.
  * See spec §3.
  */
-const biggest = [...departments].sort((a, b) => b.count - a.count)[0];
+export default async function DepartmentsPage() {
+  const [departments, products] = await Promise.all([getDepartments(), getProducts()]);
+  const biggest = [...departments].sort((a, b) => b.count - a.count)[0];
 
-export default function DepartmentsPage() {
   return (
     <>
       <section className="border-b border-line bg-sand">
