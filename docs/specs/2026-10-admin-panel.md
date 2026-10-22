@@ -135,7 +135,8 @@ client-photo override script are retired.
 - Named accounts with equal rights; no roles. Staff are added and removed by an existing staff member from the admin; there is no public sign-up. The first account is created by a one-off seed command.
 - Password reset by emailed link (Resend).
 - Every admin page and every Server Action checks the session on the server. The admin layout alone is not trusted as the guard.
-- `/admin` is `noindex` and excluded from the sitemap.
+- `/admin` is `noindex`, disallowed in robots.txt and excluded from the sitemap.
+- A proxy (`src/proxy.ts`) redirects signed-out requests for `/admin` to sign-in before anything renders. It only checks a session cookie is present; the real check is `requireStaff()` on the server.
 
 **Photos**
 - Uploaded to Cloudinary (works on any host; resizing built in), as in Aditya Computer.
@@ -155,7 +156,8 @@ client-photo override script are retired.
 - Better Auth's own user, session, account and verification tables.
 
 **Freshness**
-- Public pages read through cached data functions tagged by entity (product, departments, specialities, text, settings…). Each admin save refreshes only the tags it touched, so changes show within seconds without rebuilding the site (Next.js 16 cache tags).
+- Next.js 16 cache components are on. Public pages read through cached functions tagged by entity (the catalogue is one tag, `catalog`; text and settings get their own in milestone 4). Each admin save calls `updateTag` for the tags it touched, so changes show within seconds without rebuilding the site.
+- Anything that depends on the request (the products page's search and filters, the admin's session) renders inside Suspense; everything else is prerendered.
 
 **Prices**
 - Stored in integer cents. One pure module turns a product's two optional prices into what the visitor sees: carton price, unit price, both, or "Enquire for price", in AUD, followed by the site-wide GST note. No GST is calculated.
@@ -171,9 +173,11 @@ client-photo override script are retired.
 - Import is two steps: a pure module compares the uploaded rows with the current products and returns a change list plus row-level errors (unknown handle, malformed price, negative price, unknown department or brand); the admin shows the changes, and nothing is saved unless there are no errors and the staff member confirms.
 
 **Migration**
-- A one-off seed builds database rows from what the site shows today: the Shopify import with the client overrides applied (photos, brand fixes, 23 added products), brands, departments, the specialities rows with their current picks, all site copy, banners, top-bar messages and business details.
-- A pure module turns today's data into seed rows; a script writes them. The seed refuses to run against a non-empty database.
-- After the move, the Shopify importer and the client-photo override script are removed, and the public site reads only from the database.
+- Each part of the site moves into the database in the milestone that makes it editable, so nothing sits in the database without an editor and each move is checked against the live pages on its own. Milestone 1 moved the catalogue (brands, departments, products, speciality rows with their current picks); site copy, banners, top-bar messages and business details move in milestone 4. *(Changed during build, 2026-10-22: originally one move for everything.)*
+- A pure module turns today's data into seed rows; a script writes them. The seed refuses to run against a non-empty database and checks the row counts it reads back. A parity script compares every product, field by field, with the code-based source.
+- Brand names that differ only in capitals are one brand, spelled as most products spell it (Shopify has both "Dabur" and "dabur"). Two different names that would share a URL slug stop the seed.
+- `catalog.json`, the client-photo overrides and the Shopify importer stay until the production database is seeded at launch, because they are the seed's source; they are removed after that. The public site already reads only from the database.
+- Products are sorted in JavaScript, not by the database, so their order does not depend on a host's Postgres collation.
 
 **Email**
 - Resend, for password resets, new-enquiry alerts and the buyer's copy. Without an API key (development), emails are logged instead of sent, as the forms already do.
