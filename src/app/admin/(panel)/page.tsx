@@ -36,8 +36,10 @@ export default async function DashboardPage() {
       </div>
       <Card className="mt-6">
         <p className="text-[15px] text-body">
-          Product editing, photos and prices arrive in the next update. For now you can manage who has access under{" "}
-          <Link href="/admin/staff" className="font-bold text-red hover:text-red-dark">Staff</Link>.
+          Start with{" "}
+          <Link href="/admin/products?filter=no-price" className="font-bold text-red hover:text-red-dark">products without a price</Link>{" "}
+          or{" "}
+          <Link href="/admin/products?filter=no-photo" className="font-bold text-red hover:text-red-dark">products without a photo</Link>.
         </p>
       </Card>
     </>

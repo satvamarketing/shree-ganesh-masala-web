@@ -12,6 +12,7 @@ import { authClient } from "@/lib/auth-client";
  */
 const SECTIONS = [
   { href: "/admin", label: "Dashboard" },
+  { href: "/admin/products", label: "Products" },
   { href: "/admin/staff", label: "Staff" },
 ];
 
