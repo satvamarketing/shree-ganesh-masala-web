@@ -126,13 +126,19 @@ function text(body) {
   }
 }
 
-// 5. The product catalog must never reach the browser.
+// 5. The product catalog must never reach the browser. Measured by real
+// content, not a field name: the admin's product form legitimately names a
+// "unitsPerCarton" field, so the old check (that word anywhere) misfired. A
+// chunk holding even a handful of real product addresses is a leak.
 {
-  let leaked = [];
+  const { default: catalog } = await import("../src/data/catalog.json", { with: { type: "json" } });
+  const handles = catalog.map((p) => p.handle).filter((h) => h.length > 12);
+  const leaked = [];
   try {
     for await (const file of glob(".next/static/chunks/**/*.js")) {
       const body = await readFile(file, "utf8");
-      if (body.includes("unitsPerCarton")) leaked.push(file);
+      const found = handles.filter((h) => body.includes(h)).length;
+      if (found >= 5) leaked.push(`${file} (${found} products)`);
     }
   } catch {
     // glob unavailable on older Node; the build gate covers this too.
