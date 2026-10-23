@@ -28,6 +28,17 @@ model Brand {
   products       Product[]
 }
 
+/// One rotating message in the red bar above the header (spec: top bar).
+model TopBarMessage {
+  id       String @id @default(cuid())
+  label    String
+  /// Where it links: a site page or a department; "" for no link.
+  href     String @default("")
+  /// A name from src/lib/top-bar-icons.ts; "" for no icon.
+  icon     String @default("")
+  position Int    @default(0)
+}
+
 model Department {
   id           String          @id @default(cuid())
   name         String          @unique

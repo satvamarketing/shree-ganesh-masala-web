@@ -16,6 +16,7 @@ const SECTIONS = [
   { href: "/admin/specialities", label: "Specialities" },
   { href: "/admin/departments", label: "Departments" },
   { href: "/admin/brands", label: "Brands" },
+  { href: "/admin/top-bar", label: "Top bar" },
   { href: "/admin/staff", label: "Staff" },
 ];
 

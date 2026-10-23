@@ -1,0 +1,27 @@
+import "server-only";
+import { cacheLife, cacheTag } from "next/cache";
+import { prisma } from "@/lib/db";
+
+/**
+ * The public site's reads of site-wide settings (spec: Freshness): today the
+ * top bar; site text and business details join in milestone 4. Cached under
+ * SITE_TAG, which admin saves update, with the same one-minute backstop as
+ * the catalogue (see cached() in catalog-data.ts for why).
+ */
+export const SITE_TAG = "site";
+
+function cached() {
+  cacheLife({ stale: 60, revalidate: 60, expire: 60 * 60 * 24 * 30 });
+  cacheTag(SITE_TAG);
+}
+
+export type TopBarMessage = { id: string; label: string; href: string; icon: string };
+
+export async function getTopBarMessages(): Promise<TopBarMessage[]> {
+  "use cache";
+  cached();
+  return prisma.topBarMessage.findMany({
+    orderBy: { position: "asc" },
+    select: { id: true, label: true, href: true, icon: true },
+  });
+}
