@@ -4,6 +4,7 @@ import type { Brand } from "@/data/brands";
 import type { Product } from "@/data/catalog";
 import type { Department } from "@/data/departments";
 import { prisma } from "@/lib/db";
+import type { ProductPrices } from "@/lib/prices";
 
 /**
  * The public site's reads of the catalogue (spec: Freshness).
@@ -36,9 +37,12 @@ const productInclude = {
   departments: { select: { slug: true }, orderBy: { slug: "asc" as const } },
 };
 
+/** A product as the public site shows it: the catalogue's fields and its prices. */
+export type ShopProduct = Product & ProductPrices;
+
 type ProductRow = Awaited<ReturnType<typeof prisma.product.findFirstOrThrow<{ include: typeof productInclude }>>>;
 
-function toProduct(row: ProductRow): Product {
+function toProduct(row: ProductRow): ShopProduct {
   return {
     handle: row.handle,
     title: row.title,
@@ -50,6 +54,8 @@ function toProduct(row: ProductRow): Product {
     unitsPerCarton: row.unitsPerCarton,
     image: row.imageUrl,
     description: row.description,
+    unitPriceCents: row.unitPriceCents,
+    cartonPriceCents: row.cartonPriceCents,
   };
 }
 
@@ -59,7 +65,7 @@ function toProduct(row: ProductRow): Product {
  * putting "Golden" before "Gold Kharek"), and this is the order the site has
  * always used.
  */
-export async function getProducts(): Promise<Product[]> {
+export async function getProducts(): Promise<ShopProduct[]> {
   "use cache";
   cached();
   const rows = await prisma.product.findMany({ where: { hidden: false }, include: productInclude });
@@ -68,7 +74,7 @@ export async function getProducts(): Promise<Product[]> {
     .sort((a, b) => a.title.localeCompare(b.title) || a.handle.localeCompare(b.handle));
 }
 
-export async function getProduct(handle: string): Promise<Product | null> {
+export async function getProduct(handle: string): Promise<ShopProduct | null> {
   "use cache";
   cached();
   const row = await prisma.product.findFirst({
@@ -108,7 +114,7 @@ export type SpecialityRow = {
   /** Where "View all" goes. */
   department: string | null;
   /** In the order staff chose; empty means "coming soon". */
-  items: Product[];
+  items: ShopProduct[];
 };
 
 /** The home page's "Our Specialities" rows, with their visible products. */

@@ -1,5 +1,5 @@
-import type { Product } from "@/data/catalog";
 import { site } from "@/data/site";
+import type { ShopProduct } from "@/lib/catalog-data";
 import { absoluteUrl, SITE_URL } from "@/lib/seo";
 
 function JsonLd({ data }: { data: Record<string, unknown> }) {
@@ -77,7 +77,25 @@ export function OrganizationJsonLd() {
   );
 }
 
-export function ProductJsonLd({ product }: { product: Product }) {
+export function ProductJsonLd({ product }: { product: ShopProduct }) {
+  const url = absoluteUrl(`/range/${product.handle}`);
+  // One offer per price the page shows, and none for "Enquire for price":
+  // an invented offer would be a false claim to search engines.
+  const offers = [
+    product.cartonPriceCents !== null
+      ? { price: product.cartonPriceCents, description: "per carton" }
+      : null,
+    product.unitPriceCents !== null ? { price: product.unitPriceCents, description: "each" } : null,
+  ]
+    .filter((o) => o !== null)
+    .map((o) => ({
+      "@type": "Offer",
+      price: (o.price / 100).toFixed(2),
+      priceCurrency: "AUD",
+      description: o.description,
+      url,
+    }));
+
   return (
     <JsonLd
       data={{
@@ -88,10 +106,8 @@ export function ProductJsonLd({ product }: { product: Product }) {
         brand: { "@type": "Brand", name: product.brand },
         ...(product.description ? { description: product.description } : {}),
         ...(product.size ? { size: product.size } : {}),
-        url: absoluteUrl(`/range/${product.handle}`),
-        // No `offers` block: this is a wholesale catalog with no public
-        // pricing, and a fabricated offer would be a false claim to search
-        // engines. See spec §11.
+        url,
+        ...(offers.length > 0 ? { offers } : {}),
       }}
     />
   );

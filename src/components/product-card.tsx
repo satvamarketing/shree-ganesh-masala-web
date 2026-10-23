@@ -2,7 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/data/catalog";
 import { WordmarkFallback } from "@/components/ui";
-import { productEnquiryHref } from "@/data/site";
+import { productEnquiryHref, site } from "@/data/site";
+import type { ShopProduct } from "@/lib/catalog-data";
+import { describePrices } from "@/lib/prices";
 
 /** "100g · carton of 10", or whichever half exists, or "" for neither. */
 export function packLine(product: Product): string {
@@ -16,10 +18,12 @@ export function ProductCard({
   product,
   showBrandTag = true,
 }: {
-  product: Product;
+  product: ShopProduct;
   showBrandTag?: boolean;
 }) {
   const pack = packLine(product);
+  // The GST note sits once beside each list of cards, not on every card.
+  const price = describePrices(product, site.gstNote);
 
   return (
     <div className="flex flex-col overflow-hidden rounded-[20px] border border-line bg-white transition-[transform,box-shadow] duration-[250ms] hover:-translate-y-[5px] hover:shadow-card-lg">
@@ -60,11 +64,20 @@ export function ProductCard({
           {product.title}
         </Link>
         {pack ? <div className="text-[13px] text-muted">{pack}</div> : null}
+        {price.priced ? (
+          <div className="mt-1.5 grid gap-0.5">
+            {price.lines.map((line) => (
+              <div key={line.per} className="text-[13px] text-muted">
+                <span className="text-[16px] font-extrabold text-ink">{line.amount}</span> {line.per}
+              </div>
+            ))}
+          </div>
+        ) : null}
         <Link
           href={productEnquiryHref(product.title)}
           className="mt-auto pt-3 text-[13.5px] font-bold text-red hover:text-red-dark"
         >
-          Enquire →
+          {price.priced ? "Enquire →" : `${price.text} →`}
         </Link>
       </div>
     </div>

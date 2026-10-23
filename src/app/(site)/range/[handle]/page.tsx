@@ -7,6 +7,7 @@ import { ProductCard, packLine } from "@/components/product-card";
 import { Button, WordmarkFallback } from "@/components/ui";
 import { productEnquiryHref, site } from "@/data/site";
 import { getDepartments, getProduct, getProducts } from "@/lib/catalog-data";
+import { describePrices, hasPrice } from "@/lib/prices";
 
 /** Every product page is prerendered; one added later is built on first visit. */
 export async function generateStaticParams() {
@@ -52,6 +53,8 @@ export default async function ProductPage({
       (p) => p.brand === product.brand && p.handle !== product.handle && p.image,
     )
     .slice(0, 4);
+
+  const price = describePrices(product, site.gstNote);
 
   const facts = [
     { label: "Brand", value: product.brand },
@@ -110,6 +113,24 @@ export default async function ProductPage({
               {product.title}
             </h1>
 
+            {price.priced ? (
+              <div className="mb-6">
+                {price.lines.map((line) => (
+                  <p key={line.per} className="flex items-baseline gap-2.5">
+                    <span className="font-serif text-[clamp(28px,2.8vw,36px)] leading-[1.15] text-ink">
+                      {line.amount}
+                    </span>
+                    <span className="text-[16px] font-semibold text-muted">{line.per}</span>
+                  </p>
+                ))}
+                <p className="mt-2 text-[13.5px] text-muted">{price.note}</p>
+              </div>
+            ) : (
+              <p className="mb-6 font-serif text-[clamp(22px,2.2vw,28px)] leading-[1.2] text-ink">
+                {price.text}
+              </p>
+            )}
+
             <dl className="mb-7 grid gap-3 border-y border-line py-6">
               {facts.map((f) => (
                 <div key={f.label} className="flex gap-4 text-[15.5px]">
@@ -153,7 +174,7 @@ export default async function ProductPage({
               Enquire about this product
             </Button>
             <p className="mt-4 text-[13.5px] leading-[1.6] text-muted">
-              Call {site.phone} or send an enquiry for pricing and availability.
+              Call {site.phone} or send an enquiry for {price.priced ? "availability" : "pricing and availability"}.
             </p>
           </div>
         </div>
@@ -164,6 +185,9 @@ export default async function ProductPage({
           <h2 className="mb-8 font-serif text-[clamp(24px,2.6vw,34px)] font-normal text-ink">
             More from {product.brand}
           </h2>
+          {!price.priced && related.some(hasPrice) ? (
+            <p className="-mt-5 mb-8 text-[13.5px] text-muted">{site.gstNote}</p>
+          ) : null}
           <div className="grid gap-5 [grid-template-columns:repeat(auto-fit,minmax(230px,1fr))]">
             {related.map((p) => (
               <ProductCard key={p.handle} product={p} />

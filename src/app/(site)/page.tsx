@@ -16,6 +16,7 @@ import { images } from "@/data/images";
 import { productEnquiryHref, site } from "@/data/site";
 import { benefits, welcome, whyChooseUs } from "@/data/story";
 import { getDepartments, getHouseBrands, getSpecialities } from "@/lib/catalog-data";
+import { hasPrice } from "@/lib/prices";
 
 export const metadata: Metadata = {
   title: "Herbs & Spices Since 1969",
@@ -112,10 +113,11 @@ export default async function HomePage() {
       {/* ------------------------------ Products ----------------------------- */}
       <section className="bg-white">
         <div className="shell py-[clamp(48px,5vw,80px)]">
-          <Reveal>
-            <Display className="mb-[clamp(36px,4vw,56px)] text-ink">
-              Our Specialities
-            </Display>
+          <Reveal className="mb-[clamp(36px,4vw,56px)]">
+            <Display className="text-ink">Our Specialities</Display>
+            {specialities.some((row) => row.items.some(hasPrice)) ? (
+              <p className="mt-3 text-[14px] text-muted">{site.gstNote}</p>
+            ) : null}
           </Reveal>
 
           <div className="grid gap-[clamp(44px,5vw,68px)]">

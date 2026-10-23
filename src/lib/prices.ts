@@ -33,3 +33,28 @@ const AUD = new Intl.NumberFormat("en-AU", { style: "currency", currency: "AUD",
 export function formatCents(cents: number): string {
   return AUD.format(cents / 100);
 }
+
+/** A product's two optional prices, in cents. */
+export type ProductPrices = { unitPriceCents: number | null; cartonPriceCents: number | null };
+
+/** True when the shop has set either price, so the GST note belongs nearby. */
+export function hasPrice(product: ProductPrices): boolean {
+  return product.unitPriceCents !== null || product.cartonPriceCents !== null;
+}
+
+/**
+ * What a visitor sees for a product's price (spec: Prices): the carton price,
+ * the unit price, both, or "Enquire for price". Prices are shown exactly as
+ * staff entered them; the GST note is the shop's own wording, not a sum.
+ */
+export type PriceDisplay =
+  | { priced: false; text: string }
+  | { priced: true; lines: { amount: string; per: string }[]; note: string };
+
+export function describePrices(prices: ProductPrices, gstNote: string): PriceDisplay {
+  const lines: { amount: string; per: string }[] = [];
+  if (prices.cartonPriceCents !== null) lines.push({ amount: formatCents(prices.cartonPriceCents), per: "per carton" });
+  if (prices.unitPriceCents !== null) lines.push({ amount: formatCents(prices.unitPriceCents), per: "each" });
+  if (lines.length === 0) return { priced: false, text: "Enquire for price" };
+  return { priced: true, lines, note: gstNote };
+}

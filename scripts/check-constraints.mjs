@@ -76,10 +76,60 @@ function text(body) {
   report("no placeholder social links", hits.length === 0, hits.join(", "));
 }
 
-// 3. No prices — this is a wholesale catalog with pricing behind approval.
+// 3. Prices (spec: Prices). A priced product's page shows exactly its prices
+// and the GST note; an unpriced one shows "Enquire for price" and no amount.
+// Staff set prices, so which products are priced is read from the database.
+// Only the product's own price block is checked (between its heading and its
+// facts), because the "More from" cards below may be priced either way.
 {
-  const hits = PAGES.filter((p) => /\$\d+\.\d{2}/.test(text(html.get(p))));
-  report("no prices rendered", hits.length === 0, hits.join(", "));
+  const { describePrices } = await import("../src/lib/prices.ts");
+  const { site } = await import("../src/data/site.ts");
+  if (!process.env.DATABASE_URL) {
+    try {
+      process.loadEnvFile(".env.local");
+    } catch {
+      /* reported below */
+    }
+  }
+  if (!process.env.DATABASE_URL) {
+    report("prices checked against the database", false, "DATABASE_URL is not set");
+  } else {
+    const { default: pg } = await import("pg");
+    const db = new pg.Client({ connectionString: process.env.DATABASE_URL });
+    await db.connect();
+    const pick = (priced) =>
+      db.query(
+        `SELECT handle, "unitPriceCents", "cartonPriceCents" FROM "Product"
+         WHERE hidden = false AND ("unitPriceCents" IS NOT NULL OR "cartonPriceCents" IS NOT NULL) = $1
+         ORDER BY handle LIMIT 3`,
+        [priced],
+      );
+    const [{ rows: priced }, { rows: unpriced }] = [await pick(true), await pick(false)];
+    await db.end();
+
+    const priceBlock = async (handle) => {
+      const body = await (await fetch(`${BASE}/range/${handle}`)).text();
+      const start = body.indexOf("</h1>");
+      return text(body.slice(start, body.indexOf("<dl", start)));
+    };
+
+    for (const row of unpriced) {
+      const block = await priceBlock(row.handle);
+      report(
+        `unpriced ${row.handle} shows "Enquire for price"`,
+        block.includes("Enquire for price") && !/\$\d/.test(block),
+        block.trim().slice(0, 80),
+      );
+    }
+    if (priced.length === 0) console.log("  - no priced products yet; the priced half is skipped");
+    for (const row of priced) {
+      const block = await priceBlock(row.handle);
+      const shown = describePrices(row, site.gstNote);
+      const expected = [...shown.lines.map((l) => `${l.amount} ${l.per}`), shown.note];
+      const missing = expected.filter((e) => !block.includes(e));
+      report(`priced ${row.handle} shows its prices`, missing.length === 0, missing.join("; "));
+    }
+  }
 }
 
 // 4. Counts are derived, not v7's stale hardcoded 28.

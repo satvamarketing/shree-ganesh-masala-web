@@ -7,9 +7,10 @@ import { Pagination } from "@/components/catalog/pagination";
 import { SearchBox } from "@/components/catalog/search-box";
 import { ProductCard } from "@/components/product-card";
 import { Button, Eyebrow } from "@/components/ui";
-import { enquireHref } from "@/data/site";
+import { enquireHref, site } from "@/data/site";
 import { getDepartments, getHouseBrands, getProducts } from "@/lib/catalog-data";
 import { brandFilterOptions, IMPORTED, queryProducts } from "@/lib/catalog-query";
+import { hasPrice } from "@/lib/prices";
 
 export async function generateMetadata(): Promise<Metadata> {
   const departments = await getDepartments();
@@ -159,10 +160,13 @@ async function RangeResults({ searchParams }: { searchParams: SearchParams }) {
         <ActiveFilters applied={applied} />
       </div>
 
-      <div className="mt-8 mb-6 text-sm text-muted">
-        {result.total.toLocaleString("en-AU")}{" "}
-        {result.total === 1 ? "product" : "products"}
-        {result.pageCount > 1 ? ` · page ${result.page} of ${result.pageCount}` : ""}
+      <div className="mt-8 mb-6 flex flex-wrap justify-between gap-x-6 gap-y-1 text-sm text-muted">
+        <span>
+          {result.total.toLocaleString("en-AU")}{" "}
+          {result.total === 1 ? "product" : "products"}
+          {result.pageCount > 1 ? ` · page ${result.page} of ${result.pageCount}` : ""}
+        </span>
+        {result.items.some(hasPrice) ? <span>{site.gstNote}</span> : null}
       </div>
 
       {result.total === 0 ? (

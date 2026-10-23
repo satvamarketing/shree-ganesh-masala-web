@@ -19,6 +19,9 @@ export const site = {
   hoursNote: "Closed weekends",
   hoursLong: "Monday to Friday: 10am to 3:30pm. Weekends closed.",
   freeDeliveryThreshold: 500,
+  // Shown with prices. The shop's own wording (no GST is calculated); it moves
+  // into business details in the admin in milestone 4.
+  gstNote: "Prices include GST where applicable.",
   deliveryArea: "Brisbane metro",
   // Empty until the client supplies real handles. The live Shopify site links
   // to facebook.com/shopify, an unreplaced default — see spec §8.4.

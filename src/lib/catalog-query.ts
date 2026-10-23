@@ -12,14 +12,14 @@ export type Query = {
   page?: number;
 };
 
-export type Result = {
-  items: Product[];
+export type Result<P extends Product = Product> = {
+  items: P[];
   total: number;
   page: number;
   pageCount: number;
 };
 
-export function queryProducts(all: Product[], query: Query): Result {
+export function queryProducts<P extends Product>(all: P[], query: Query): Result<P> {
   const q = query.q?.trim().toLowerCase() ?? "";
   const department = query.department?.trim() ?? "";
   const brand = query.brand?.trim() ?? "";
