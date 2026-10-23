@@ -7,6 +7,8 @@ import { ProductCard, packLine } from "@/components/product-card";
 import { Button, WordmarkFallback } from "@/components/ui";
 import { productEnquiryHref, site } from "@/data/site";
 import { getDepartments, getProduct, getProducts } from "@/lib/catalog-data";
+import { AddToListForm } from "@/components/order-list/add-to-list";
+import { defaultUnit } from "@/lib/order-list-input";
 import { describePrices, hasPrice } from "@/lib/prices";
 
 /** Every product page is prerendered; one added later is built on first visit. */
@@ -131,6 +133,12 @@ export default async function ProductPage({
               </p>
             )}
 
+            <AddToListForm
+              handle={product.handle}
+              unitsPerCarton={product.unitsPerCarton}
+              unit={defaultUnit(product)}
+            />
+
             <dl className="mb-7 grid gap-3 border-y border-line py-6">
               {facts.map((f) => (
                 <div key={f.label} className="flex gap-4 text-[15.5px]">
@@ -170,7 +178,7 @@ export default async function ProductPage({
               </p>
             ) : null}
 
-            <Button href={productEnquiryHref(product.title)} variant="red">
+            <Button href={productEnquiryHref(product.title)} variant="outlineDark">
               Enquire about this product
             </Button>
             <p className="mt-4 text-[13.5px] leading-[1.6] text-muted">

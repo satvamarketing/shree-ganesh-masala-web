@@ -1,6 +1,6 @@
 # Spec: Shree Ganesh admin panel
 
-Status: **awaiting review** · Branch: `admin-panel` (built on `client-round-3`) · Written 2026-10-22
+Status: **in progress** (milestones 1 to 3 built) · Branch: `admin-panel` (built on `client-round-3`) · Written 2026-10-22
 
 Decisions come from three grilling sessions with the developer (Vrund) on
 2026-10-22. Hosting is deliberately undecided; nothing in this spec depends on it.
@@ -153,7 +153,7 @@ client-photo override script are retired.
 - Top-bar message: label, link, icon, order. Banner: image URL, alt text, link, order.
 - Site text: one row per editable heading or paragraph that has no better home, keyed by a stable ID (reusing the client's Word content sheet IDs, e.g. `H9`, where one exists), with page, section, label and recommended maximum length. Speciality titles, brand descriptions, top-bar messages and business details are not site text; they live in their own models above.
 - Business details: a single row (phone, email, address, hours, hours note, GST note, free-delivery threshold).
-- Enquiry: type (contact or order list), name, email, phone, optional business, suburb, subject and message/notes, status (new, quoted, completed, cancelled), timestamps. Order lines are a snapshot: product reference (nullable if later deleted), product title, unit or carton, quantity, and the price at the time.
+- Enquiry: a number staff can quote (from #1001), type (contact or order list), name, email, phone, optional business, suburb, subject and message/notes, status (new, quoted, completed, cancelled), timestamps. Order lines are a snapshot: product reference (nullable if later deleted), product title, unit or carton, quantity, and the price at the time.
 - Subscriber: email, date.
 - Better Auth's own user, session, account and verification tables.
 
@@ -165,11 +165,13 @@ client-photo override script are retired.
 **Prices**
 - Stored in integer cents. One pure module turns a product's two optional prices into what the visitor sees: carton price, unit price, both, or "Enquire for price", in AUD, followed by the site-wide GST note. No GST is calculated.
 - The site-rules check that fails if any price renders is reversed into one that checks priced products show prices and unpriced products show "Enquire for price".
+- *(Built in milestone 3.)* The carton price is shown first, then the unit price ("each"). The GST note appears once per list of cards and under a product page's prices, only where something is priced; until milestone 4 it is a constant in `site.ts` ("Prices include GST where applicable."). Priced product pages carry schema.org offers matching what is shown; unpriced ones have none.
 
 **Order list**
 - Kept in the visitor's browser (local storage) until sent; no customer accounts.
 - One pure module computes the estimate: line totals for priced lines in the chosen unit, "price on request" for the rest, and the total of priced lines only, labelled as an estimate.
 - Sending validates required fields on the server, stores the enquiry with snapshot lines, emails the shop and the buyer, and clears the list.
+- *(Built in milestone 3.)* The browser keeps only product, unit and quantity; names and prices are looked up fresh when the list is shown and again by the server when it is sent, so a browser can never set a price. A product and unit make one line (2 cartons and 6 units of one product are two lines). A product hidden or deleted while in a list leaves it with a note. The header shows the list with its line count on every page. Cartons are the default unit unless only a unit price is set.
 
 **Excel import and export**
 - Export: every product with its editable fields and prices, one row per product, keyed by handle.
@@ -184,6 +186,7 @@ client-photo override script are retired.
 
 **Email**
 - Resend, for password resets, new-enquiry alerts and the buyer's copy. Without an API key (development), emails are logged instead of sent, as the forms already do.
+- The enquiry is saved before any email is sent; a failed email is logged and never fails the visitor's submission. The sender's copy repeats what they typed, so one address gets at most three copies an hour (counted in the database): otherwise the forms could relay messages to other people's inboxes from the shop's address.
 
 **Admin interface**
 - Brand red and gold, plain tables and forms with search, usable on a phone at 375px, including the camera upload.

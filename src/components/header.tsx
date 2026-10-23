@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Logo } from "@/components/logo";
 import { MobileNav } from "@/components/mobile-nav";
 import { NavLinks } from "@/components/nav-links";
+import { OrderListLink } from "@/components/order-list/order-list-link";
 import { enquireHref } from "@/data/site";
 
 /**
@@ -15,14 +16,17 @@ export function Header() {
         <Logo height={40} priority />
         <NavLinks />
 
-        <div className="ml-auto flex shrink-0 items-center gap-3.5 lg:hidden">
+        <div className="ml-auto flex shrink-0 items-center gap-3.5 lg:ml-0">
+          <OrderListLink />
           <Link
             href={enquireHref}
-            className="hidden rounded-full bg-white px-5 py-2.5 text-[12px] font-extrabold tracking-[1px] whitespace-nowrap text-red uppercase transition-colors hover:bg-gold hover:text-ink sm:inline-block"
+            className="hidden rounded-full bg-white px-5 py-2.5 text-[12px] font-extrabold tracking-[1px] whitespace-nowrap text-red uppercase transition-colors hover:bg-gold hover:text-ink sm:inline-block lg:hidden"
           >
             Enquire now
           </Link>
-          <MobileNav />
+          <div className="lg:hidden">
+            <MobileNav />
+          </div>
         </div>
       </div>
     </header>

@@ -4,6 +4,8 @@ import type { Product } from "@/data/catalog";
 import { WordmarkFallback } from "@/components/ui";
 import { productEnquiryHref, site } from "@/data/site";
 import type { ShopProduct } from "@/lib/catalog-data";
+import { AddToListButton } from "@/components/order-list/add-to-list";
+import { defaultUnit } from "@/lib/order-list-input";
 import { describePrices } from "@/lib/prices";
 
 /** "100g · carton of 10", or whichever half exists, or "" for neither. */
@@ -72,13 +74,18 @@ export function ProductCard({
               </div>
             ))}
           </div>
-        ) : null}
-        <Link
-          href={productEnquiryHref(product.title)}
-          className="mt-auto pt-3 text-[13.5px] font-bold text-red hover:text-red-dark"
-        >
-          {price.priced ? "Enquire →" : `${price.text} →`}
-        </Link>
+        ) : (
+          <div className="mt-1.5 text-[13px] font-semibold text-muted">{price.text}</div>
+        )}
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pt-4">
+          <AddToListButton handle={product.handle} title={product.title} unit={defaultUnit(product)} />
+          <Link
+            href={productEnquiryHref(product.title)}
+            className="text-[13.5px] font-bold text-red hover:text-red-dark"
+          >
+            Enquire →
+          </Link>
+        </div>
       </div>
     </div>
   );
