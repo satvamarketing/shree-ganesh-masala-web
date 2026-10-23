@@ -126,7 +126,8 @@ client-photo override script are retired.
 
 **Architecture**
 - The admin lives inside the existing Next.js 16 site (App Router), following the developer's Aditya Computer pattern: Postgres via Prisma 7, mutations through Server Actions, data reads through a server-only data layer.
-- **Server Actions are called directly from event handlers, never as form actions** (`<form action>` / `useActionState`), and what the screen shows after a save comes from the component's own state. In Next.js 16.2.10, a form action's transition intermittently never finished after a revalidating action (the save succeeded; the button stayed on "Saving…"), and the re-render an action's response carries does not always reach the page. Where a page must show fresh server data after a change (a delete, a staff change), it reloads with the outcome in its address.
+- **Next.js 16.4.x.** The site started on 16.2.10, where admin navigations intermittently stalled (12 of 72 product-list filter clicks did nothing; 0 of 72 on 16.4.3) and a form action's transition sometimes never finished after a revalidating action (the save succeeded; the button stayed on "Saving…"). Upgraded during milestone 2.
+- **Server Actions are called directly from event handlers, never as form actions** (`<form action>` / `useActionState`), and what the screen shows after a save comes from the component's own state. This was the workaround on 16.2.10 and stays the house pattern: it does not depend on the action's re-render reaching the page. After a change that needs a fresh list (a delete, a staff change), the page opens with the outcome in its address (`?deleted=…`).
 - **Prisma is pinned to the stable 7.10.x line** (npm's `latest` tag currently points at an 8.0 release candidate), with the v7 generator and the `@prisma/adapter-pg` driver adapter.
 - Development uses the developer's local `dev-postgres` container with a new `shree_ganesh` database. Production Postgres is chosen with the host; any standard Postgres works.
 - **Hosting is undecided and nothing may depend on it.** No host-specific storage, cron or edge features.
@@ -158,7 +159,7 @@ client-photo override script are retired.
 
 **Freshness**
 - Next.js 16 cache components are on. Public pages read through cached functions tagged by entity (the catalogue is one tag, `catalog`; text and settings get their own in milestone 4). Each admin save calls `updateTag` for the tags it touched, so changes show within seconds without rebuilding the site.
-- As a backstop, cached public reads also refresh a minute after a visit. Next.js 16.2's page cache stamps a page when it finishes rendering, so a page that started rendering just before a save and finished just after keeps the old content; without the backstop that lasted until the next save (reproduced during milestone 2 with quick row moves). With it, the worst case is about a minute.
+- As a backstop, cached public reads also refresh a minute after a visit. Next.js's page cache (16.2, and still 16.4.3 per its source) stamps a page when it finishes rendering, so a page that started rendering just before a save and finished just after keeps the old content; without the backstop that lasted until the next save (reproduced during milestone 2 with quick row moves). With it, the worst case is about a minute.
 - Anything that depends on the request (the products page's search and filters, the admin's session) renders inside Suspense; everything else is prerendered.
 
 **Prices**

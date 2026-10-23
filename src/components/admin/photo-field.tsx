@@ -54,8 +54,7 @@ async function upload(target: UploadTarget, blob: Blob, filename: string): Promi
  * A photo for a product, a department cover or a brand logo. On a phone,
  * the button offers the camera or the photo library; the photo is live on
  * the website once it saves. The preview follows this component's own state,
- * not a server re-render (those do not always arrive; see the specialities
- * row list).
+ * so it changes the moment the save succeeds.
  */
 export function PhotoField({
   heading,

@@ -1,27 +1,33 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button, Input, Label, Notice } from "@/components/admin/ui";
 import { addStaffAction, removeStaffAction } from "./actions";
 
 /*
- * Both forms call their action directly and then reload the page with the
- * outcome in its address, rather than being form actions: see ProductForm
- * for why (a form action's transition intermittently never finished).
+ * Both forms call their action directly (spec: Architecture) and then open
+ * the staff page with the outcome in its address, which also brings the
+ * list up to date.
  */
 
 export function AddStaffForm() {
+  const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
 
   async function add(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
+    const element = event.currentTarget;
+    const form = new FormData(element);
     setPending(true);
     setError(null);
     const result = await addStaffAction(form);
-    if (result.error) return (setPending(false), setError(result.error));
-    window.location.assign(`/admin/staff?added=${encodeURIComponent(String(form.get("name")).trim())}`);
+    setPending(false);
+    if (result.error) return setError(result.error);
+    // Same page, so this form stays: empty it for the next person.
+    element.reset();
+    router.push(`/admin/staff?added=${encodeURIComponent(String(form.get("name")).trim())}`);
   }
 
   return (
@@ -47,6 +53,7 @@ export function AddStaffForm() {
  * "Remove Asha?", the second does it.
  */
 export function RemoveStaffButton({ userId, name }: { userId: string; name: string }) {
+  const router = useRouter();
   const [confirming, setConfirming] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -69,7 +76,7 @@ export function RemoveStaffButton({ userId, name }: { userId: string; name: stri
           setPending(true);
           const result = await removeStaffAction(userId);
           if (result.error) return (setPending(false), setError(result.error));
-          window.location.assign(`/admin/staff?removed=${encodeURIComponent(name)}`);
+          router.push(`/admin/staff?removed=${encodeURIComponent(name)}`);
         }}
       >
         {pending ? "Removing…" : "Yes, remove"}

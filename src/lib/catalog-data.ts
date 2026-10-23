@@ -20,7 +20,7 @@ export const CATALOG_TAG = "catalog";
 
 /**
  * Cached until staff change something, and refreshed a minute after a visit
- * as a backstop. Next.js 16.2's page cache stamps a page when it finishes
+ * as a backstop. Next.js's page cache (16.2 and 16.4) stamps a page when it finishes
  * rendering, so a page that began rendering just before a save and finished
  * just after it counts as newer than the save and keeps the old content
  * (reproduced: three quick row moves left the home page one move behind

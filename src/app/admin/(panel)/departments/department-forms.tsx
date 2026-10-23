@@ -67,6 +67,7 @@ export function RenameDepartment({ id, initial }: { id: string; initial: string 
 }
 
 export function DeleteDepartment({ id, name }: { id: string; name: string }) {
+  const router = useRouter();
   const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -89,8 +90,7 @@ export function DeleteDepartment({ id, name }: { id: string; name: string }) {
             setBusy(true);
             const result = await deleteDepartmentAction(id);
             if (result.error) return (setBusy(false), setError(result.error));
-            // Not router navigation after the action: see deleteProductAction.
-            window.location.assign(`/admin/departments?deleted=${encodeURIComponent(name)}`);
+            router.push(`/admin/departments?deleted=${encodeURIComponent(name)}`);
           }}
         >
           {busy ? "Deleting…" : "Yes, delete"}

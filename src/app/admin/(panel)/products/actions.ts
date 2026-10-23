@@ -28,12 +28,7 @@ export async function saveProductAction(handle: string | null, form: FormData): 
   return created ? { created } : { saved: true };
 }
 
-/**
- * Deletes and returns; the button then loads the product list itself. Not a
- * redirect() here: with cache components the add page stays mounted in the
- * background, and a redirect queued behind its pending form transition never
- * completed (reproduced: refuse an empty add, add, then delete).
- */
+/** Deletes and returns; the button then opens the product list itself. */
 export async function deleteProductAction(handle: string): Promise<void> {
   await requireStaff();
   await deleteProduct(handle);

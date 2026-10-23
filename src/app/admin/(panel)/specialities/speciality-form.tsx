@@ -119,8 +119,8 @@ export function SpecialityForm({
     setErrors({});
     if (!id) return router.push(`/admin/specialities/${result.id}?created=1`);
     setSaved(true);
-    // The fields are this form's own state; this only brings the page heading
-    // up to date after a rename (an action's re-render does not always land).
+    // The fields are this form's own state; this brings the page heading up
+    // to date after a rename.
     router.refresh();
   }
 
@@ -242,6 +242,7 @@ export function SpecialityForm({
 }
 
 function DeleteRow({ id, title }: { id: string; title: string }) {
+  const router = useRouter();
   const [confirming, setConfirming] = useState(false);
   const [pending, setPending] = useState(false);
   if (!confirming) {
@@ -261,8 +262,7 @@ function DeleteRow({ id, title }: { id: string; title: string }) {
         onClick={async () => {
           setPending(true);
           await deleteSpecialityRowAction(id);
-          // Not a redirect from the action: see deleteProductAction.
-          window.location.assign(`/admin/specialities?deleted=${encodeURIComponent(title)}`);
+          router.push(`/admin/specialities?deleted=${encodeURIComponent(title)}`);
         }}
       >
         {pending ? "Removing…" : "Yes, remove"}

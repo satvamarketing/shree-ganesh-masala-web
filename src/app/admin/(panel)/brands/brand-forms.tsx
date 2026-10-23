@@ -113,6 +113,7 @@ export function BrandForm({
 }
 
 export function DeleteBrand({ id, name }: { id: string; name: string }) {
+  const router = useRouter();
   const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -135,8 +136,7 @@ export function DeleteBrand({ id, name }: { id: string; name: string }) {
             setBusy(true);
             const result = await deleteBrandAction(id);
             if (result.error) return (setBusy(false), setError(result.error));
-            // Not router navigation after the action: see deleteProductAction.
-            window.location.assign(`/admin/brands?deleted=${encodeURIComponent(name)}`);
+            router.push(`/admin/brands?deleted=${encodeURIComponent(name)}`);
           }}
         >
           {busy ? "Deleting…" : "Yes, delete"}

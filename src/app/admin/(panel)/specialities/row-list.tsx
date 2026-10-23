@@ -24,9 +24,8 @@ const SAVE_AFTER_MS = 400;
  * choose is kept here and shown at once, and saved whole shortly after the
  * last press. One save per burst also keeps quick presses from racing the
  * page cache (see cached() in catalog-data). The list does not wait for the
- * server's re-render: in Next.js 16.2.10 the re-render an action's response
- * carries reached this page within ~150 ms in some runs and never in others
- * (watched for 6-30 s).
+ * server's re-render, so a move shows at once (and on Next.js 16.2.10 that
+ * re-render sometimes never arrived).
  *
  * Names and counts always come from the server's rows; only the order is
  * local, and it gives way to the server's when rows are added or removed.

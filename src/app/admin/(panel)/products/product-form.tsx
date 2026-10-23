@@ -34,12 +34,11 @@ function FieldError({ message, id }: { message?: string; id: string }) {
  * Add and edit share this form. `handle` null means a new product. Every
  * problem shows beside its field, with a summary at the top.
  *
- * Submitted by a plain call from onSubmit, not as a form action. As a form
- * action (useActionState) the save is a React transition, and in Next.js
- * 16.2.10 those intermittently never finished after a revalidating action:
- * the product saved but the button stayed on "Saving…" (reproduced with the
- * staff form, about one save in four in some runs). A plain call also means
- * React never resets the form, so what staff typed stays after an error.
+ * Submitted by a plain call from onSubmit, not as a form action (spec:
+ * Architecture). On Next.js 16.2.10 a form action's transition sometimes
+ * never finished after a revalidating action (fixed by 16.4.3, measured);
+ * the plain call stays because it never depends on that, and React never
+ * resets the form, so what staff typed stays after an error.
  */
 export function ProductForm({
   handle,
@@ -190,6 +189,7 @@ export function ProductForm({
 
 /** Two steps, no browser dialog: "Delete" then "Yes, delete for good". */
 function DeleteProduct({ handle, title }: { handle: string; title: string }) {
+  const router = useRouter();
   const [confirming, setConfirming] = useState(false);
   const [pending, setPending] = useState(false);
   if (!confirming) {
@@ -209,7 +209,7 @@ function DeleteProduct({ handle, title }: { handle: string; title: string }) {
         onClick={async () => {
           setPending(true);
           await deleteProductAction(handle);
-          window.location.assign(`/admin/products?deleted=${encodeURIComponent(title)}`);
+          router.push(`/admin/products?deleted=${encodeURIComponent(title)}`);
         }}
       >
         {pending ? "Deleting…" : "Yes, delete for good"}
