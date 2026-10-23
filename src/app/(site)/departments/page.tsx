@@ -23,7 +23,8 @@ export async function generateMetadata(): Promise<Metadata> {
  */
 export default async function DepartmentsPage() {
   const [departments, products] = await Promise.all([getDepartments(), getProducts()]);
-  const biggest = [...departments].sort((a, b) => b.count - a.count)[0];
+  // Featured: the largest department that has a cover photo.
+  const biggest = [...departments].filter((d) => d.image).sort((a, b) => b.count - a.count)[0];
 
   return (
     <>
@@ -49,7 +50,7 @@ export default async function DepartmentsPage() {
           <div className="grid overflow-hidden rounded-[26px] border border-line bg-white [grid-template-columns:repeat(auto-fit,minmax(300px,1fr))]">
             <div className="relative min-h-[320px] bg-sand-deep">
               <Image
-                src={biggest.image}
+                src={biggest.image!}
                 alt={biggest.name}
                 fill
                 sizes="(max-width: 1024px) 100vw, 620px"

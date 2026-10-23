@@ -86,7 +86,11 @@ export async function getDepartments(): Promise<Department[]> {
     orderBy: { position: "asc" },
     include: { _count: { select: { products: { where: { hidden: false } } } } },
   });
-  return rows.map((d) => ({ name: d.name, slug: d.slug, image: d.imageUrl, count: d._count.products }));
+  // A department appears once it has a product visitors can see; a new or
+  // emptied one stays out of the departments page and the range filter.
+  return rows
+    .map((d) => ({ name: d.name, slug: d.slug, image: d.imageUrl, count: d._count.products }))
+    .filter((d) => d.count > 0);
 }
 
 /** The client's own brands, in order, for logo tiles and brand cards. */

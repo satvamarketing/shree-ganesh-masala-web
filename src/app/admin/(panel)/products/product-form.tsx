@@ -1,8 +1,9 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { Button, Card, Input, Label, Notice } from "@/components/admin/ui";
-import { deleteProductAction, type ProductFormState, saveProductAction } from "./actions";
+import { deleteProductAction, saveProductAction } from "./actions";
 
 export type ProductFormValues = {
   title: string;
@@ -32,6 +33,13 @@ function FieldError({ message, id }: { message?: string; id: string }) {
 /**
  * Add and edit share this form. `handle` null means a new product. Every
  * problem shows beside its field, with a summary at the top.
+ *
+ * Submitted by a plain call from onSubmit, not as a form action. As a form
+ * action (useActionState) the save is a React transition, and in Next.js
+ * 16.2.10 those intermittently never finished after a revalidating action:
+ * the product saved but the button stayed on "Saving…" (reproduced with the
+ * staff form, about one save in four in some runs). A plain call also means
+ * React never resets the form, so what staff typed stays after an error.
  */
 export function ProductForm({
   handle,
@@ -42,22 +50,33 @@ export function ProductForm({
   initial: ProductFormValues;
   options: Options;
 }) {
-  const [state, action, pending] = useActionState<ProductFormState, FormData>(
-    saveProductAction.bind(null, handle),
-    null,
-  );
-  const errors = state?.errors ?? {};
-  // After a submit, show what was submitted (see ProductFormState).
-  const values = state?.values ?? initial;
+  const router = useRouter();
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [saved, setSaved] = useState(false);
+  const [pending, setPending] = useState(false);
+  const values = initial;
   const err = (name: string) => (errors[name] ? { "aria-invalid": true, "aria-describedby": `${name}-error` } : {});
 
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setPending(true);
+    setSaved(false);
+    const result = await saveProductAction(handle, new FormData(event.currentTarget));
+    setPending(false);
+    if ("created" in result) return router.push(`/admin/products/${result.created}?created=1`);
+    if ("errors" in result) return setErrors(result.errors);
+    setErrors({});
+    setSaved(true);
+    // Only brings the page heading up to date; the fields already show the change.
+    router.refresh();
+  }
+
   return (
-    // Keyed by the result so the fields re-fill from `values` after each submit.
-    <form key={JSON.stringify(state)} action={action} className="grid gap-5" noValidate>
+    <form onSubmit={submit} className="grid gap-5" noValidate>
       {Object.keys(errors).length > 0 ? (
         <Notice tone="error">Please fix the {Object.keys(errors).length === 1 ? "problem" : "problems"} below, then save again.</Notice>
       ) : null}
-      {state?.saved ? <Notice tone="success">Saved. The website shows the change now.</Notice> : null}
+      {saved ? <Notice tone="success">Saved. The website shows the change now.</Notice> : null}
 
       <Card className="grid gap-5">
         <div>

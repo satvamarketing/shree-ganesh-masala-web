@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
-import { Card, PageTitle } from "@/components/admin/ui";
+import { Card, Notice, PageTitle } from "@/components/admin/ui";
 import { listStaff, requireStaff } from "@/lib/staff";
 import { AddStaffForm, RemoveStaffButton } from "./staff-forms";
 
 export const metadata: Metadata = { title: "Staff" };
 
-export default async function StaffPage() {
+export default async function StaffPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const session = await requireStaff();
-  const staff = await listStaff();
+  const [staff, sp] = await Promise.all([listStaff(), searchParams]);
 
   return (
     <>
@@ -15,6 +19,16 @@ export default async function StaffPage() {
       <p className="mb-5 max-w-[60ch] text-[15px] text-body">
         Everyone here can change the whole website. Remove people who no longer work with you.
       </p>
+      {typeof sp.added === "string" ? (
+        <div className="mb-5">
+          <Notice tone="success">Added {sp.added}. They have been emailed a link to set their password.</Notice>
+        </div>
+      ) : null}
+      {typeof sp.removed === "string" ? (
+        <div className="mb-5">
+          <Notice tone="success">Removed {sp.removed}. They have been signed out everywhere.</Notice>
+        </div>
+      ) : null}
       <Card className="mb-6 p-0 sm:p-0">
         <ul className="divide-y divide-line">
           {staff.map((s) => (

@@ -9,7 +9,8 @@ const MAX_BYTES = 15 * 1024 * 1024;
 
 /**
  * Local photo uploads for development (see lib/uploads.ts). Staff only,
- * refused in production, images only. Stored resized to 1000px WebP.
+ * refused in production, images only. Stored resized to 1000px WebP; brand
+ * logos keep their transparency, everything else is flattened onto white.
  */
 export async function POST(request: Request) {
   if (!localUploadsAllowed()) {
@@ -25,19 +26,18 @@ export async function POST(request: Request) {
   }
   if (file.size > MAX_BYTES) return Response.json({ error: "That photo is over 15 MB." }, { status: 400 });
 
+  const folder = slugify(String(form.get("folder") ?? "products")) || "products";
   let webp: Buffer;
   try {
-    webp = await sharp(Buffer.from(await file.arrayBuffer()))
+    let image = sharp(Buffer.from(await file.arrayBuffer()))
       .rotate()
-      .resize(1000, 1000, { fit: "inside", withoutEnlargement: true })
-      .flatten({ background: "#ffffff" })
-      .webp({ quality: 82 })
-      .toBuffer();
+      .resize(1000, 1000, { fit: "inside", withoutEnlargement: true });
+    if (folder !== "brands") image = image.flatten({ background: "#ffffff" });
+    webp = await image.webp({ quality: 82 }).toBuffer();
   } catch {
     return Response.json({ error: "That photo could not be read. Try a JPEG or PNG." }, { status: 400 });
   }
 
-  const folder = slugify(String(form.get("folder") ?? "products")) || "products";
   const base = slugify(file.name.replace(/\.[^.]+$/, "")) || "photo";
   const name = `${folder}-${base}-${Date.now()}.webp`;
   await mkdir(LOCAL_UPLOAD_DIR, { recursive: true });

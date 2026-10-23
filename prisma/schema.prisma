@@ -31,8 +31,10 @@ model Brand {
 model Department {
   id           String          @id @default(cuid())
   name         String          @unique
+  /// The public address (/range?department=<slug>). Never changes, even on rename.
   slug         String          @unique
-  imageUrl     String
+  /// The cover photo; a new department has none until staff add one.
+  imageUrl     String?
   position     Int             @default(0)
   products     Product[]
   specialities SpecialityRow[]

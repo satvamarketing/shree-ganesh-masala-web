@@ -126,6 +126,7 @@ client-photo override script are retired.
 
 **Architecture**
 - The admin lives inside the existing Next.js 16 site (App Router), following the developer's Aditya Computer pattern: Postgres via Prisma 7, mutations through Server Actions, data reads through a server-only data layer.
+- **Server Actions are called directly from event handlers, never as form actions** (`<form action>` / `useActionState`), and what the screen shows after a save comes from the component's own state. In Next.js 16.2.10, a form action's transition intermittently never finished after a revalidating action (the save succeeded; the button stayed on "Saving…"), and the re-render an action's response carries does not always reach the page. Where a page must show fresh server data after a change (a delete, a staff change), it reloads with the outcome in its address.
 - **Prisma is pinned to the stable 7.10.x line** (npm's `latest` tag currently points at an 8.0 release candidate), with the v7 generator and the `@prisma/adapter-pg` driver adapter.
 - Development uses the developer's local `dev-postgres` container with a new `shree_ganesh` database. Production Postgres is chosen with the host; any standard Postgres works.
 - **Hosting is undecided and nothing may depend on it.** No host-specific storage, cron or edge features.

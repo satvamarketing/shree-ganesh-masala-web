@@ -76,8 +76,10 @@ export async function getProductFormOptions() {
   return { brands, departments };
 }
 
+/** In the supplier's own form ("Khakhra Methi 200gx25"), so the carton code stays searchable. */
 function rawTitleOf(input: ProductInput): string {
-  return input.size ? `${input.title} ${input.size}` : input.title;
+  const pack = `${input.size ?? ""}${input.unitsPerCarton ? `x${input.unitsPerCarton}` : ""}`;
+  return pack ? `${input.title} ${pack}` : input.title;
 }
 
 /**

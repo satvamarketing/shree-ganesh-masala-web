@@ -14,6 +14,8 @@ const SECTIONS = [
   { href: "/admin", label: "Dashboard" },
   { href: "/admin/products", label: "Products" },
   { href: "/admin/specialities", label: "Specialities" },
+  { href: "/admin/departments", label: "Departments" },
+  { href: "/admin/brands", label: "Brands" },
   { href: "/admin/staff", label: "Staff" },
 ];
 
@@ -34,7 +36,8 @@ export function AdminNav({ userName }: { userName: string }) {
           <Image src={images.logo.src} alt="" width={90} height={36} className="h-9 w-auto" />
           <span className="text-[13px] font-extrabold tracking-[1.6px] uppercase">Admin</span>
         </Link>
-        <nav aria-label="Admin sections" className="order-3 -mx-1 flex w-full gap-1 overflow-x-auto sm:order-none sm:w-auto">
+        {/* Wraps rather than scrolls on a phone, so every section stays in sight. */}
+        <nav aria-label="Admin sections" className="order-3 -mx-1 flex w-full flex-wrap gap-1 sm:order-none sm:w-auto">
           {SECTIONS.map((s) => {
             const active = s.href === "/admin" ? pathname === "/admin" : pathname.startsWith(s.href);
             return (
@@ -52,10 +55,11 @@ export function AdminNav({ userName }: { userName: string }) {
           })}
         </nav>
         <div className="ml-auto flex items-center gap-3 text-[14px]">
-          <span className="hidden text-white/85 sm:inline">{userName}</span>
+          {/* The name is on the dashboard ("Hello, …"); here it would push the header onto two lines. */}
           <button
             type="button"
             onClick={signOut}
+            title={`Signed in as ${userName}`}
             className="min-h-10 cursor-pointer rounded-full border border-white/50 px-4 font-bold hover:bg-white hover:text-red"
           >
             Sign out

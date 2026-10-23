@@ -13,6 +13,10 @@ import path from "node:path";
  */
 export type UploadFolder = "products" | "departments" | "brands" | "banners";
 
+/** What staff see when no upload destination is set up (production without Cloudinary keys). */
+export const UPLOADS_NOT_SET_UP =
+  "Photo uploads are not set up yet. The Cloudinary account needs connecting; ask your developer.";
+
 export type UploadTarget =
   | { mode: "cloudinary"; uploadUrl: string; apiKey: string; folder: string; timestamp: number; signature: string }
   | { mode: "local"; uploadUrl: string; folder: UploadFolder };

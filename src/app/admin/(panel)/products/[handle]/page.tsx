@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { Notice, PageTitle } from "@/components/admin/ui";
 import { getAdminProduct, getProductFormOptions } from "@/lib/product-store";
 import { requireStaff } from "@/lib/staff";
-import { PhotoField } from "../photo-field";
+import { PhotoField } from "@/components/admin/photo-field";
+import { productPhotoTargetAction, setProductPhotoAction } from "../actions";
 import { ProductForm } from "../product-form";
 
 export const metadata: Metadata = { title: "Edit product" };
@@ -40,7 +41,14 @@ export default async function EditProductPage({
         {product.title}
       </PageTitle>
       {sp.created ? <div className="mb-5"><Notice tone="success">Added. It is on the website now.</Notice></div> : null}
-      <PhotoField handle={product.handle} imageUrl={product.imageUrl} title={product.title} />
+      <PhotoField
+        heading="Photo"
+        imageUrl={product.imageUrl}
+        alt={product.title}
+        getTarget={productPhotoTargetAction}
+        save={setProductPhotoAction.bind(null, product.handle)}
+        removedText="Photo removed. The website shows the name instead."
+      />
       <ProductForm
         handle={product.handle}
         options={options}

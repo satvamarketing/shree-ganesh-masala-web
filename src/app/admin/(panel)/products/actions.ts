@@ -1,62 +1,31 @@
 "use server";
 
 import { revalidatePath, updateTag } from "next/cache";
-import { redirect } from "next/navigation";
 import { CATALOG_TAG } from "@/lib/catalog-data";
 import { isAllowedImageUrl } from "@/lib/image-url";
 import { readProductForm } from "@/lib/product-input";
 import { createProduct, deleteProduct, setProductImage, updateProduct } from "@/lib/product-store";
 import { requireStaff } from "@/lib/staff";
-import { cloudinaryCloudName, type UploadTarget, uploadTarget } from "@/lib/uploads";
+import { cloudinaryCloudName, UPLOADS_NOT_SET_UP, type UploadTarget, uploadTarget } from "@/lib/uploads";
 
-import type { ProductFormValues } from "./product-form";
+
+export type SaveProductResult = { errors: Record<string, string> } | { saved: true } | { created: string };
 
 /**
- * `values` echoes what was submitted: React 19 resets a form after its action
- * runs, so without it a validation error would wipe everything typed.
+ * Saves the edit form (handle set) or adds a new product (handle null; the
+ * form then opens the new product). Called directly from the form's submit
+ * handler, not as a form action: see ProductForm.
  */
-export type ProductFormState = {
-  errors?: Record<string, string>;
-  saved?: boolean;
-  values: ProductFormValues;
-} | null;
-
-function submitted(form: FormData): ProductFormValues {
-  const text = (name: string) => String(form.get(name) ?? "");
-  return {
-    title: text("title"),
-    brandId: text("brandId"),
-    departmentIds: form.getAll("departmentIds").map(String),
-    size: text("size"),
-    unitsPerCarton: text("unitsPerCarton"),
-    description: text("description"),
-    unitPrice: text("unitPrice"),
-    cartonPrice: text("cartonPrice"),
-    hidden: form.get("hidden") === "on",
-  };
-}
-
-/** Saves the edit form (handle set) or adds a new product (handle null). */
-export async function saveProductAction(
-  handle: string | null,
-  _prev: ProductFormState,
-  form: FormData,
-): Promise<ProductFormState> {
+export async function saveProductAction(handle: string | null, form: FormData): Promise<SaveProductResult> {
   await requireStaff();
-  const values = submitted(form);
   const result = readProductForm(form);
-  if (!result.ok) return { errors: result.errors, values };
+  if (!result.ok) return { errors: result.errors };
 
-  if (handle) {
-    await updateProduct(handle, result.data);
-    updateTag(CATALOG_TAG);
-    revalidatePath("/admin/products");
-    return { saved: true, values };
-  }
-  const created = await createProduct(result.data);
+  const created = handle ? null : await createProduct(result.data);
+  if (handle) await updateProduct(handle, result.data);
   updateTag(CATALOG_TAG);
   revalidatePath("/admin/products");
-  redirect(`/admin/products/${created}?created=1`);
+  return created ? { created } : { saved: true };
 }
 
 /**
@@ -80,9 +49,7 @@ export async function deleteProductAction(handle: string): Promise<void> {
 export async function productPhotoTargetAction(): Promise<UploadTarget | { error: string }> {
   await requireStaff();
   return (
-    uploadTarget("products") ?? {
-      error: "Photo uploads are not set up yet. The Cloudinary account needs connecting; ask your developer.",
-    }
+    uploadTarget("products") ?? { error: UPLOADS_NOT_SET_UP }
   );
 }
 
