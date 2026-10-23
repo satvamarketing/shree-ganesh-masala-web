@@ -2,14 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Card, PageTitle } from "@/components/admin/ui";
 import { prisma } from "@/lib/db";
+import { countNewEnquiries } from "@/lib/enquiry-store";
 import { requireStaff } from "@/lib/staff";
 
 export const metadata: Metadata = { title: "Dashboard" };
 
-/** The admin home: what is missing from the catalogue, at a glance. */
+/** The admin home: new enquiries, and what is missing from the catalogue. */
 export default async function DashboardPage() {
   const session = await requireStaff();
-  const [products, noPhoto, noPrice, hidden] = await Promise.all([
+  const [newEnquiries, products, noPhoto, noPrice, hidden] = await Promise.all([
+    countNewEnquiries(),
     prisma.product.count(),
     prisma.product.count({ where: { imageUrl: null } }),
     prisma.product.count({ where: { unitPriceCents: null, cartonPriceCents: null } }),
@@ -26,6 +28,19 @@ export default async function DashboardPage() {
   return (
     <>
       <PageTitle>Hello, {session.user.name.split(" ")[0]}</PageTitle>
+      <Link
+        href="/admin/enquiries?status=new"
+        className={`mb-6 flex items-center justify-between gap-4 rounded-2xl border px-5 py-4 sm:px-6 ${
+          newEnquiries > 0 ? "border-red bg-red text-white hover:bg-red-dark" : "border-line bg-white text-ink hover:border-ink"
+        }`}
+      >
+        <span className="text-[16px] font-bold">
+          {newEnquiries === 0
+            ? "No new enquiries"
+            : `${newEnquiries} new ${newEnquiries === 1 ? "enquiry" : "enquiries"} to answer`}
+        </span>
+        <span className="text-[14px] font-bold">Open inbox →</span>
+      </Link>
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {stats.map((s) => (
           <Card key={s.label}>

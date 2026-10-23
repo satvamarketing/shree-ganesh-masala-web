@@ -14,12 +14,15 @@ export function makeFormRoute({
   name,
   spec,
   subject,
+  deliver,
   failureMessage,
 }: {
   /** Used for the rate-limit key and server logs. */
   name: string;
   spec: FieldSpec[];
   subject: (values: Record<string, string>) => string;
+  /** What happens to a valid submission; by default it is emailed to the shop. */
+  deliver?: (values: Record<string, string>) => Promise<void>;
   failureMessage: string;
 }) {
   return async function POST(request: Request) {
@@ -40,10 +43,13 @@ export function makeFormRoute({
     }
 
     try {
-      await sendFormEmail({
-        subject: subject(result.values),
-        lines: spec.map((f) => [f.label, result.values[f.key]]),
-      });
+      if (deliver) await deliver(result.values);
+      else {
+        await sendFormEmail({
+          subject: subject(result.values),
+          lines: spec.map((f) => [f.label, result.values[f.key]]),
+        });
+      }
     } catch (err) {
       console.error(`[${name}] send failed`, err);
       return NextResponse.json({ error: failureMessage }, { status: 502 });

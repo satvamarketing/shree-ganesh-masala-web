@@ -1,8 +1,9 @@
 // Shree Ganesh database. See docs/specs/2026-10-admin-panel.md.
 //
 // Milestone 1 holds the catalogue: brands, departments, products and the home
-// page's speciality rows. Site text, business details, banners, the top bar,
-// enquiries and subscribers arrive in later milestones, with their editors.
+// page's speciality rows. Each later milestone adds its own tables with their
+// editors: the top bar (2), enquiries and order lists (3), site text, business
+// details, banners and subscribers (4).
 
 generator client {
   provider = "prisma-client"
@@ -71,6 +72,7 @@ model Product {
   /// Hidden products stay in the database but leave the public site.
   hidden           Boolean          @default(false)
   specialities     SpecialityItem[]
+  orderLines       OrderLine[]
   createdAt        DateTime         @default(now())
   updatedAt        DateTime         @updatedAt
 
@@ -98,6 +100,65 @@ model SpecialityItem {
   position  Int
 
   @@id([rowId, productId])
+}
+
+enum EnquiryType {
+  CONTACT
+  ORDER_LIST
+}
+
+enum EnquiryStatus {
+  NEW
+  QUOTED
+  COMPLETED
+  CANCELLED
+}
+
+/// A contact-form message or an order list from a visitor (spec: Enquiries).
+/// Saved before any email is sent, so nothing depends on an email arriving.
+model Enquiry {
+  id        String        @id @default(cuid())
+  /// A short number staff can quote on the phone ("#1042").
+  number    Int           @unique @default(autoincrement())
+  type      EnquiryType
+  status    EnquiryStatus @default(NEW)
+  name      String
+  email     String
+  phone     String        @default("")
+  business  String        @default("")
+  suburb    String        @default("")
+  subject   String        @default("")
+  /// The contact form's message, or an order list's notes.
+  message   String        @default("")
+  lines     OrderLine[]
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([createdAt])
+  @@index([status])
+}
+
+/// One line of an order list, as it was when sent: later edits to the product
+/// (or deleting it) do not change what the buyer asked for.
+model OrderLine {
+  id             String   @id @default(cuid())
+  enquiryId      String
+  enquiry        Enquiry  @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+  position       Int
+  /// The product while it exists; the snapshot below stays readable after.
+  productId      String?
+  product        Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  handle         String
+  title          String
+  size           String?
+  unitsPerCarton Int?
+  /// "carton" or "unit".
+  unit           String
+  quantity       Int
+  /// The price of one carton or unit when sent; null means price on request.
+  priceCents     Int?
+
+  @@index([enquiryId])
 }
 
 // ---------------------------------------------------------------------------
