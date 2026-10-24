@@ -1,0 +1,16 @@
+{
+  "comment": "The client's product videos (WhatsApp, 23 Oct 2026) and what each becomes. posterAt is a fraction of the video's length: the end card with the pack on the red banner. Built by scripts/build-videos.mjs; shown as listed in src/data/videos.ts.",
+  "videos": [
+    { "file": "WhatsApp Video 2026-10-23 at 11.49.04.mp4", "slug": "sing-bhujia", "posterAt": 0.94 },
+    { "file": "WhatsApp Video 2026-10-23 at 11.49.05 (1).mp4", "slug": "sooji", "posterAt": 0.94 },
+    { "file": "WhatsApp Video 2026-10-23 at 11.49.05 (2).mp4", "slug": "wheat-atta", "posterAt": 0.94 },
+    { "file": "WhatsApp Video 2026-10-23 at 11.49.05.mp4", "slug": "hing", "posterAt": 0.98 },
+    { "file": "WhatsApp Video 2026-10-23 at 11.49.06 (1).mp4", "slug": "chaas-masala", "posterAt": 0.88 },
+    { "file": "WhatsApp Video 2026-10-23 at 11.49.06 (2).mp4", "slug": "turmeric-powder", "posterAt": 0.88 },
+    { "file": "WhatsApp Video 2026-10-23 at 11.49.06 (3).mp4", "slug": "kashmiri-chilli-powder", "posterAt": 0.88 },
+    { "file": "WhatsApp Video 2026-10-23 at 11.49.06.mp4", "slug": "pickle-masala", "posterAt": 0.94 },
+    { "file": "WhatsApp Video 2026-10-23 at 11.49.07 (1).mp4", "slug": "rajwadi-garam-masala", "posterAt": 0.88 },
+    { "file": "WhatsApp Video 2026-10-23 at 11.49.07 (2).mp4", "slug": "tea-masala", "posterAt": 0.94 },
+    { "file": "WhatsApp Video 2026-10-23 at 11.49.07.mp4", "slug": "amdavadi-papad", "posterAt": 0.88 }
+  ]
+}

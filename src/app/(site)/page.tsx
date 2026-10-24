@@ -11,8 +11,10 @@ import { BannerSlider } from "@/components/sections/banner-slider";
 import { CertBadges } from "@/components/sections/cert-badges";
 import { ContactBlock } from "@/components/sections/contact-block";
 import { WhatWeDo } from "@/components/sections/what-we-do";
+import { VideoRow } from "@/components/video-gallery";
 import { Button, Display } from "@/components/ui";
 import { images } from "@/data/images";
+import { toPlayable, videos } from "@/data/videos";
 import { productEnquiryHref, site } from "@/data/site";
 import { getDepartments, getHouseBrands, getSpecialities } from "@/lib/catalog-data";
 import { hasPrice } from "@/lib/prices";
@@ -165,6 +167,21 @@ export default async function HomePage() {
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ------------------------------- Videos ------------------------------ */}
+      {/* Client round 3: the client's product ads, after the products they
+          sell. Dark, so the posters' red and yellow stand out between the
+          white and sand sections either side. */}
+      <section className="bg-ink text-white">
+        <div className="shell py-[clamp(48px,5vw,80px)]">
+          <Reveal>
+            <Display className="mb-[clamp(28px,3.2vw,40px)] text-white">Watch Our Videos</Display>
+          </Reveal>
+          <Reveal className="min-w-0">
+            <VideoRow videos={videos.map(toPlayable)} />
+          </Reveal>
         </div>
       </section>
 

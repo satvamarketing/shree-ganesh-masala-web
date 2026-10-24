@@ -5,7 +5,9 @@ import { notFound } from "next/navigation";
 import { ProductJsonLd } from "@/components/json-ld";
 import { ProductCard, packLine } from "@/components/product-card";
 import { Button, WordmarkFallback } from "@/components/ui";
+import { ProductVideo } from "@/components/video-gallery";
 import { productEnquiryHref } from "@/data/site";
+import { toPlayable, videoForProduct } from "@/data/videos";
 import { getDepartments, getProduct, getProducts } from "@/lib/catalog-data";
 import { AddToListForm } from "@/components/order-list/add-to-list";
 import { defaultUnit } from "@/lib/order-list-input";
@@ -52,6 +54,7 @@ export default async function ProductPage({
   if (!product) notFound();
   const departmentName = (slug: string) =>
     departments.find((d) => d.slug === slug)?.name ?? slug;
+  const video = videoForProduct(product.handle);
 
   const related = products
     .filter(
@@ -187,6 +190,7 @@ export default async function ProductPage({
             <p className="mt-4 text-[13.5px] leading-[1.6] text-muted">
               Call {business.phone} or send an enquiry for {price.priced ? "availability" : "pricing and availability"}.
             </p>
+            {video ? <ProductVideo video={toPlayable(video)} /> : null}
           </div>
         </div>
       </section>
