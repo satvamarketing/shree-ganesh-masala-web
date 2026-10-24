@@ -194,6 +194,7 @@ client-photo override script are retired.
 - Brand red and gold, plain tables and forms with search, usable on a phone at 375px, including the camera upload.
 - *(Built in milestone 4.)* Banners are cropped in the browser to the slider's shape (2400 by 821) before upload, so the preview is what visitors see; the slider shows no arrows or dots for one banner and nothing for none. Newsletter sign-ups are stored once per address (lower case) and no longer emailed to the shop.
 - Navigation: Products, Specialities, Enquiries, Site text, Business details, Banners & top bar, Departments & brands, Newsletter, Staff.
+  *(Built in milestone 4.)* A slim red bar (logo, View site, Sign out) over a grouped sidebar: Dashboard and Enquiries, then Catalogue (Products, Specialities, Departments & brands), Website (Banners & top bar, Site text, Business details) and People (Newsletter, Staff). Below laptop width the same groups sit behind a Menu button. Pages that share an entry have tabs.
 
 **Order of work**, each a usable milestone:
 1. Foundation: database, migration, login, admin shell, public site reading from the database.

@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { AdminNav } from "@/components/admin/admin-nav";
+import { AdminNav, AdminSidebar } from "@/components/admin/admin-nav";
 import { requireStaff } from "@/lib/staff";
 
 /**
@@ -20,7 +20,12 @@ async function Guarded({ children }: { children: React.ReactNode }) {
   return (
     <>
       <AdminNav userName={session.user.name} />
-      <main className="mx-auto w-full max-w-[1100px] flex-1 px-4 py-6 sm:px-6 sm:py-8">{children}</main>
+      <div className="flex flex-1">
+        <AdminSidebar />
+        <main className="min-w-0 flex-1 px-4 py-6 sm:px-6 sm:py-8 xl:px-10">
+          <div className="mx-auto w-full max-w-[1100px]">{children}</div>
+        </main>
+      </div>
     </>
   );
 }
