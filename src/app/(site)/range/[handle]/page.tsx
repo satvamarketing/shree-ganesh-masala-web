@@ -5,11 +5,12 @@ import { notFound } from "next/navigation";
 import { ProductJsonLd } from "@/components/json-ld";
 import { ProductCard, packLine } from "@/components/product-card";
 import { Button, WordmarkFallback } from "@/components/ui";
-import { productEnquiryHref, site } from "@/data/site";
+import { productEnquiryHref } from "@/data/site";
 import { getDepartments, getProduct, getProducts } from "@/lib/catalog-data";
 import { AddToListForm } from "@/components/order-list/add-to-list";
 import { defaultUnit } from "@/lib/order-list-input";
 import { describePrices, hasPrice } from "@/lib/prices";
+import { getBusiness } from "@/lib/site-data";
 
 /** Every product page is prerendered; one added later is built on first visit. */
 export async function generateStaticParams() {
@@ -41,10 +42,11 @@ export default async function ProductPage({
   params: Promise<{ handle: string }>;
 }) {
   const { handle } = await params;
-  const [product, products, departments] = await Promise.all([
+  const [product, products, departments, business] = await Promise.all([
     getProduct(handle),
     getProducts(),
     getDepartments(),
+    getBusiness(),
   ]);
   if (!product) notFound();
   const departmentName = (slug: string) =>
@@ -56,7 +58,7 @@ export default async function ProductPage({
     )
     .slice(0, 4);
 
-  const price = describePrices(product, site.gstNote);
+  const price = describePrices(product, business.gstNote);
 
   const facts = [
     { label: "Brand", value: product.brand },
@@ -125,7 +127,7 @@ export default async function ProductPage({
                     <span className="text-[16px] font-semibold text-muted">{line.per}</span>
                   </p>
                 ))}
-                <p className="mt-2 text-[13.5px] text-muted">{price.note}</p>
+                {price.note ? <p className="mt-2 text-[13.5px] text-muted">{price.note}</p> : null}
               </div>
             ) : (
               <p className="mb-6 font-serif text-[clamp(22px,2.2vw,28px)] leading-[1.2] text-ink">
@@ -182,7 +184,7 @@ export default async function ProductPage({
               Enquire about this product
             </Button>
             <p className="mt-4 text-[13.5px] leading-[1.6] text-muted">
-              Call {site.phone} or send an enquiry for {price.priced ? "availability" : "pricing and availability"}.
+              Call {business.phone} or send an enquiry for {price.priced ? "availability" : "pricing and availability"}.
             </p>
           </div>
         </div>
@@ -193,8 +195,8 @@ export default async function ProductPage({
           <h2 className="mb-8 font-serif text-[clamp(24px,2.6vw,34px)] font-normal text-ink">
             More from {product.brand}
           </h2>
-          {!price.priced && related.some(hasPrice) ? (
-            <p className="-mt-5 mb-8 text-[13.5px] text-muted">{site.gstNote}</p>
+          {business.gstNote && !price.priced && related.some(hasPrice) ? (
+            <p className="-mt-5 mb-8 text-[13.5px] text-muted">{business.gstNote}</p>
           ) : null}
           <div className="grid gap-5 [grid-template-columns:repeat(auto-fit,minmax(230px,1fr))]">
             {related.map((p) => (

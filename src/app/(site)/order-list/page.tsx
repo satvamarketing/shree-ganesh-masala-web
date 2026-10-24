@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Eyebrow } from "@/components/ui";
-import { site } from "@/data/site";
+import { getBusiness } from "@/lib/site-data";
 import { OrderListView } from "./order-list-view";
 
 export const metadata: Metadata = {
@@ -15,7 +15,8 @@ export const metadata: Metadata = {
  * The visitor's order list (spec: Order list). The page itself is static;
  * the list lives in the browser and is drawn by OrderListView.
  */
-export default function OrderListPage() {
+export default async function OrderListPage() {
+  const business = await getBusiness();
   return (
     <>
       <section className="border-b border-line bg-sand">
@@ -32,7 +33,7 @@ export default function OrderListPage() {
       </section>
 
       <section className="shell py-[clamp(32px,4vw,56px)]">
-        <OrderListView gstNote={site.gstNote} phone={site.phone} />
+        <OrderListView gstNote={business.gstNote} phone={business.phone} />
       </section>
     </>
   );

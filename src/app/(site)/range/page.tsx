@@ -7,10 +7,11 @@ import { Pagination } from "@/components/catalog/pagination";
 import { SearchBox } from "@/components/catalog/search-box";
 import { ProductCard } from "@/components/product-card";
 import { Button, Eyebrow } from "@/components/ui";
-import { enquireHref, site } from "@/data/site";
+import { enquireHref } from "@/data/site";
 import { getDepartments, getHouseBrands, getProducts } from "@/lib/catalog-data";
 import { brandFilterOptions, IMPORTED, queryProducts } from "@/lib/catalog-query";
 import { hasPrice } from "@/lib/prices";
+import { getBusiness } from "@/lib/site-data";
 
 export async function generateMetadata(): Promise<Metadata> {
   const departments = await getDepartments();
@@ -94,10 +95,11 @@ export default async function RangePage({
 }
 
 async function RangeResults({ searchParams }: { searchParams: SearchParams }) {
-  const [sp, products, departments] = await Promise.all([
+  const [sp, products, departments, business] = await Promise.all([
     searchParams,
     getProducts(),
     getDepartments(),
+    getBusiness(),
   ]);
   const brandOptions = brandFilterOptions(products);
   const departmentOptions = [
@@ -166,7 +168,7 @@ async function RangeResults({ searchParams }: { searchParams: SearchParams }) {
           {result.total === 1 ? "product" : "products"}
           {result.pageCount > 1 ? ` · page ${result.page} of ${result.pageCount}` : ""}
         </span>
-        {result.items.some(hasPrice) ? <span>{site.gstNote}</span> : null}
+        {business.gstNote && result.items.some(hasPrice) ? <span>{business.gstNote}</span> : null}
       </div>
 
       {result.total === 0 ? (

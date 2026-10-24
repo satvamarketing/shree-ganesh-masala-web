@@ -1,8 +1,6 @@
 import { Resend } from "resend";
 import { site } from "@/data/site";
 
-const TO = process.env.FORM_TO_EMAIL ?? site.email;
-
 export function escapeHtml(value: string): string {
   return value
     .replace(/&/g, "&amp;")
@@ -44,31 +42,4 @@ export async function sendEmail({
     html,
   });
   if (error) throw new Error(error.message);
-}
-
-/** A website form submission, emailed to the shop as a label/value table. */
-export async function sendFormEmail({
-  subject,
-  lines,
-}: {
-  subject: string;
-  lines: [string, string][];
-}): Promise<void> {
-  const text = lines
-    .map(([label, value]) => `${label}: ${value || "not provided"}`)
-    .join("\n");
-
-  const html =
-    `<h2>${escapeHtml(subject)}</h2><table cellpadding="6">` +
-    lines
-      .map(
-        ([label, value]) =>
-          `<tr><td><strong>${escapeHtml(label)}</strong></td>` +
-          `<td>${escapeHtml(value) || "not provided"}</td></tr>`,
-      )
-      .join("") +
-    `</table>`;
-
-  const replyTo = lines.find(([label]) => label === "Email")?.[1];
-  await sendEmail({ to: TO, subject, text, html, replyTo });
 }

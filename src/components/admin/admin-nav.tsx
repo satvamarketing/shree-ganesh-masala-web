@@ -8,16 +8,18 @@ import { authClient } from "@/lib/auth-client";
 
 /**
  * Admin top bar. Sections appear here as their milestones ship; nothing links
- * to a page that does not exist yet.
+ * to a page that does not exist yet. Related pages share one entry (with tabs
+ * on the pages themselves) so the bar stays short enough for a phone.
  */
-const SECTIONS = [
+const SECTIONS: { href: string; label: string; also?: string[] }[] = [
   { href: "/admin", label: "Dashboard" },
   { href: "/admin/enquiries", label: "Enquiries" },
   { href: "/admin/products", label: "Products" },
   { href: "/admin/specialities", label: "Specialities" },
-  { href: "/admin/departments", label: "Departments" },
-  { href: "/admin/brands", label: "Brands" },
+  { href: "/admin/departments", label: "Departments & brands", also: ["/admin/brands"] },
   { href: "/admin/top-bar", label: "Top bar" },
+  { href: "/admin/business", label: "Business details" },
+  { href: "/admin/newsletter", label: "Newsletter" },
   { href: "/admin/staff", label: "Staff" },
 ];
 
@@ -41,7 +43,10 @@ export function AdminNav({ userName }: { userName: string }) {
         {/* Wraps rather than scrolls on a phone, so every section stays in sight. */}
         <nav aria-label="Admin sections" className="order-3 -mx-1 flex w-full flex-wrap gap-1 sm:order-none sm:w-auto">
           {SECTIONS.map((s) => {
-            const active = s.href === "/admin" ? pathname === "/admin" : pathname.startsWith(s.href);
+            const active =
+              s.href === "/admin"
+                ? pathname === "/admin"
+                : [s.href, ...(s.also ?? [])].some((h) => pathname.startsWith(h));
             return (
               <Link
                 key={s.href}

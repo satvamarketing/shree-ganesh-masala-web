@@ -87,3 +87,23 @@ export function Notice({ tone, children }: { tone: "error" | "success" | "info";
     </p>
   );
 }
+
+/** Tabs between pages that share one entry in the admin bar. */
+export function SectionTabs({ tabs, current }: { tabs: { href: string; label: string }[]; current: string }) {
+  return (
+    <nav aria-label="In this section" className="mb-5 flex gap-1 border-b border-line">
+      {tabs.map((t) => (
+        <Link
+          key={t.href}
+          href={t.href}
+          aria-current={t.href === current ? "page" : undefined}
+          className={`-mb-px border-b-2 px-3.5 py-2.5 text-[15px] font-bold ${
+            t.href === current ? "border-red text-red" : "border-transparent text-muted hover:text-ink"
+          }`}
+        >
+          {t.label}
+        </Link>
+      ))}
+    </nav>
+  );
+}

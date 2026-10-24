@@ -1,17 +1,16 @@
-import { formattedAddress } from "@/data/site";
 
 /**
  * The design wants a map screenshot; none exists. An OpenStreetMap embed needs
  * no API key and loads no third-party tracking script, unlike a Google Maps
- * embed. The bounding box frames Success St, Acacia Ridge.
+ * embed. The bounding box frames Success St, Acacia Ridge; it is fixed, so
+ * a move to a new address needs it changed here (the directions link follows
+ * the address staff enter).
  */
 const BBOX = "153.019,-27.596,153.045,-27.578";
 const MARKER = "-27.5874,153.0323";
 
-export function StaticMap() {
-  const directions = `https://www.openstreetmap.org/search?query=${encodeURIComponent(
-    `${formattedAddress()}, Australia`,
-  )}`;
+export function StaticMap({ address }: { address: string }) {
+  const directions = `https://www.openstreetmap.org/search?query=${encodeURIComponent(`${address}, Australia`)}`;
 
   return (
     <div>

@@ -155,7 +155,7 @@ export function OrderListView({ gstNote, phone }: { gstNote: string; phone: stri
           {estimate.totalCents === null
             ? "We will price your list when we reply."
             : estimate.onRequest > 0
-              ? `For the priced products; ${estimate.onRequest} ${estimate.onRequest === 1 ? "line is" : "lines are"} price on request. ${gstNote}`
+              ? `For the priced products; ${estimate.onRequest} ${estimate.onRequest === 1 ? "line is" : "lines are"} price on request. ${gstNote}`.trim()
               : gstNote}
         </p>
 

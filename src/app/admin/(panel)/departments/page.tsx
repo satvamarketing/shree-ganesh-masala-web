@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Card, Notice, PageTitle } from "@/components/admin/ui";
+import { Card, Notice, PageTitle, SectionTabs } from "@/components/admin/ui";
 import { listDepartments } from "@/lib/department-store";
 import { requireStaff } from "@/lib/staff";
 import { AddDepartment } from "./department-forms";
+
+/** Departments and brands share one entry in the admin bar. */
+const TABS = [
+  { href: "/admin/departments", label: "Departments" },
+  { href: "/admin/brands", label: "Brands" },
+];
 
 export const metadata: Metadata = { title: "Departments" };
 
@@ -17,6 +23,7 @@ export default async function DepartmentsPage({
   const [departments, sp] = await Promise.all([listDepartments(), searchParams]);
   return (
     <>
+      <SectionTabs tabs={TABS} current="/admin/departments" />
       <PageTitle>Departments</PageTitle>
       <p className="mb-5 max-w-[640px] text-[15px] text-body">
         A department shows on the website once it has a product visitors can see. Put products in a department from

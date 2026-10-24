@@ -4,12 +4,14 @@ import { MobileNav } from "@/components/mobile-nav";
 import { NavLinks } from "@/components/nav-links";
 import { OrderListLink } from "@/components/order-list/order-list-link";
 import { enquireHref } from "@/data/site";
+import { getBusiness } from "@/lib/site-data";
 
 /**
  * Header: brand red, sticky, 66px. Teal was removed on client feedback.
  * (reference lines 28-40).
  */
-export function Header() {
+export async function Header() {
+  const business = await getBusiness();
   return (
     <header className="sticky top-0 z-50 border-b border-white/15 bg-red">
       <div className="shell flex h-[66px] min-w-0 items-center gap-[clamp(18px,3vw,40px)]">
@@ -24,9 +26,14 @@ export function Header() {
           >
             Enquire now
           </Link>
-          <div className="lg:hidden">
-            <MobileNav />
-          </div>
+          <MobileNav
+            contact={{
+              phone: business.phone,
+              phoneHref: business.phoneHref,
+              email: business.email,
+              hours: business.hours.short,
+            }}
+          />
         </div>
       </div>
     </header>

@@ -1,12 +1,12 @@
 "use server";
 
 import { headers } from "next/headers";
-import { site } from "@/data/site";
 import { getProducts } from "@/lib/catalog-data";
 import { sendEnquiryEmails } from "@/lib/enquiry-email";
 import { OrderListError, saveOrderList } from "@/lib/enquiry-store";
 import { MAX_LINES, readSentLines } from "@/lib/order-list-input";
 import { rateLimit } from "@/lib/rate-limit";
+import { getBusiness } from "@/lib/site-data";
 import { validate, type FieldSpec } from "@/lib/validate";
 
 /** What the order list page shows for a product, read fresh on every visit. */
@@ -54,9 +54,10 @@ const ORDER_FIELDS: FieldSpec[] = [
  * the buyer. Called directly from the page, which clears the list on success.
  */
 export async function sendOrderListAction(input: unknown): Promise<{ number: number } | { error: string }> {
+  const { phone } = await getBusiness();
   const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
   if (!rateLimit(`order-list:${ip}`)) {
-    return { error: `Too many order lists from here just now. Please try again shortly, or call us on ${site.phone}.` };
+    return { error: `Too many order lists from here just now. Please try again shortly, or call us on ${phone}.` };
   }
 
   const result = validate(input, ORDER_FIELDS);
@@ -77,6 +78,6 @@ export async function sendOrderListAction(input: unknown): Promise<{ number: num
   } catch (error) {
     if (error instanceof OrderListError) return { error: error.message };
     console.error("[order-list] save failed", error);
-    return { error: `We could not send your list just then. Please try again, or call us on ${site.phone}.` };
+    return { error: `We could not send your list just then. Please try again, or call us on ${phone}.` };
   }
 }

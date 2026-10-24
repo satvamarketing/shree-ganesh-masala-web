@@ -6,7 +6,7 @@ import { Menu, X, Phone, Mail } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Logo } from "@/components/logo";
-import { enquireHref, nav, site } from "@/data/site";
+import { enquireHref, nav } from "@/data/site";
 
 /**
  * Mobile navigation drawer. An addition to the source design, which has no
@@ -19,7 +19,9 @@ import { enquireHref, nav, site } from "@/data/site";
  * header positions against the header, not the viewport, and collapses to an
  * ~80px sliver clipped under it.
  */
-export function MobileNav() {
+export type DrawerContact = { phone: string; phoneHref: string; email: string; hours: string };
+
+export function MobileNav({ contact }: { contact: DrawerContact }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const panelRef = useRef<HTMLDivElement>(null);
@@ -188,20 +190,20 @@ export function MobileNav() {
 
                 <div className="mt-auto border-t border-white/20 px-5 py-6 text-[15px]">
                   <a
-                    href={site.phoneHref}
+                    href={contact.phoneHref}
                     className="flex items-center gap-2.5 py-1.5 font-semibold text-white"
                   >
                     <Phone size={16} className="text-gold" aria-hidden="true" />
-                    {site.phone}
+                    {contact.phone}
                   </a>
                   <a
-                    href={`mailto:${site.email}`}
+                    href={`mailto:${contact.email}`}
                     className="flex items-center gap-2.5 py-1.5 font-semibold break-all text-white"
                   >
                     <Mail size={16} className="text-gold" aria-hidden="true" />
-                    {site.email}
+                    {contact.email}
                   </a>
-                  <p className="mt-2 text-[14px] text-white/75">{site.hours}</p>
+                  <p className="mt-2 text-[14px] text-white/75">{contact.hours}</p>
                 </div>
               </div>
             </div>,

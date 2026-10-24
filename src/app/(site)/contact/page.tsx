@@ -6,13 +6,16 @@ import {
 } from "@/components/forms/contact-form";
 import { StaticMap } from "@/components/static-map";
 import { Eyebrow } from "@/components/ui";
-import { site } from "@/data/site";
+import { getBusiness } from "@/lib/site-data";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: `Talk to Shree Ganesh. ${site.address.street}, ${site.address.suburb} ${site.address.state} ${site.address.postcode}. Phone ${site.phone}, ${site.hours}.`,
-  alternates: { canonical: "/contact" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const business = await getBusiness();
+  return {
+    title: "Contact",
+    description: `Talk to Shree Ganesh. ${business.address}. Phone ${business.phone}, ${business.hours.short}.`,
+    alternates: { canonical: "/contact" },
+  };
+}
 
 function InfoCard({
   label,
@@ -33,7 +36,8 @@ function InfoCard({
   );
 }
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const business = await getBusiness();
   return (
     <>
       <section className="border-b border-line bg-sand">
@@ -52,32 +56,36 @@ export default function ContactPage() {
         <div className="grid items-start gap-[clamp(28px,3.4vw,46px)] lg:grid-cols-2">
           <div className="grid gap-3.5">
             <InfoCard label="Address">
-              {site.address.street},
+              {business.street},
               <br />
-              {site.address.suburb} {site.address.state} {site.address.postcode}
+              {business.suburb} {business.state} {business.postcode}
             </InfoCard>
 
             <InfoCard label="Phone">
-              <a href={site.phoneHref} className="text-ink hover:text-red">
-                {site.phone}
+              <a href={business.phoneHref} className="text-ink hover:text-red">
+                {business.phone}
               </a>
             </InfoCard>
 
             <InfoCard label="Email">
-              <a href={`mailto:${site.email}`} className="text-ink hover:text-red">
-                {site.email}
+              <a href={`mailto:${business.email}`} className="text-ink hover:text-red">
+                {business.email}
               </a>
             </InfoCard>
 
             <InfoCard label="Hours">
-              {site.hours}
-              <br />
-              <span className="text-[15px] font-medium text-muted">
-                {site.hoursNote}
-              </span>
+              {business.hours.short}
+              {business.hours.note ? (
+                <>
+                  <br />
+                  <span className="text-[15px] font-medium text-muted">
+                    {business.hours.note}
+                  </span>
+                </>
+              ) : null}
             </InfoCard>
 
-            <StaticMap />
+            <StaticMap address={business.address} />
           </div>
 
           <div className="rounded-[26px] border border-line bg-white p-[clamp(28px,3.5vw,44px)]">

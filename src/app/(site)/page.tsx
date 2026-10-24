@@ -17,6 +17,7 @@ import { productEnquiryHref, site } from "@/data/site";
 import { benefits, welcome, whyChooseUs } from "@/data/story";
 import { getDepartments, getHouseBrands, getSpecialities } from "@/lib/catalog-data";
 import { hasPrice } from "@/lib/prices";
+import { getBusiness } from "@/lib/site-data";
 
 export const metadata: Metadata = {
   title: "Herbs & Spices Since 1969",
@@ -35,10 +36,11 @@ const BENEFIT_ICONS = [Truck, BadgeCheck, Tag] as const;
  */
 export default async function HomePage() {
   const photo = images.spiceSpoons;
-  const [departments, brands, specialities] = await Promise.all([
+  const [departments, brands, specialities, business] = await Promise.all([
     getDepartments(),
     getHouseBrands(),
     getSpecialities(),
+    getBusiness(),
   ]);
   /** The eight biggest aisles, for the "shop by department" grid. */
   const topDepartments = [...departments].sort((a, b) => b.count - a.count).slice(0, 8);
@@ -115,8 +117,8 @@ export default async function HomePage() {
         <div className="shell py-[clamp(48px,5vw,80px)]">
           <Reveal className="mb-[clamp(36px,4vw,56px)]">
             <Display className="text-ink">Our Specialities</Display>
-            {specialities.some((row) => row.items.some(hasPrice)) ? (
-              <p className="mt-3 text-[14px] text-muted">{site.gstNote}</p>
+            {business.gstNote && specialities.some((row) => row.items.some(hasPrice)) ? (
+              <p className="mt-3 text-[14px] text-muted">{business.gstNote}</p>
             ) : null}
           </Reveal>
 

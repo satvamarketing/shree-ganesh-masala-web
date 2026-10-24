@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/data/catalog";
 import { WordmarkFallback } from "@/components/ui";
-import { productEnquiryHref, site } from "@/data/site";
+import { productEnquiryHref } from "@/data/site";
 import type { ShopProduct } from "@/lib/catalog-data";
 import { AddToListButton } from "@/components/order-list/add-to-list";
 import { defaultUnit } from "@/lib/order-list-input";
@@ -24,8 +24,9 @@ export function ProductCard({
   showBrandTag?: boolean;
 }) {
   const pack = packLine(product);
-  // The GST note sits once beside each list of cards, not on every card.
-  const price = describePrices(product, site.gstNote);
+  // The GST note sits once beside each list of cards, never on a card, so
+  // the card asks for none.
+  const price = describePrices(product, "");
 
   return (
     <div className="flex flex-col overflow-hidden rounded-[20px] border border-line bg-white transition-[transform,box-shadow] duration-[250ms] hover:-translate-y-[5px] hover:shadow-card-lg">

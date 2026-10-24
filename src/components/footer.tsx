@@ -4,6 +4,7 @@ import { Logo } from "@/components/logo";
 import { cacheLife } from "next/cache";
 import { getHouseBrands } from "@/lib/catalog-data";
 import { site } from "@/data/site";
+import { getBusiness } from "@/lib/site-data";
 
 const COMPANY = [
   { label: "Home", href: "/" },
@@ -35,12 +36,12 @@ async function currentYear(): Promise<number> {
 }
 
 export async function Footer() {
-  const [brands, year] = await Promise.all([getHouseBrands(), currentYear()]);
+  const [brands, year, business] = await Promise.all([getHouseBrands(), currentYear(), getBusiness()]);
   // Only render a social icon when a real handle exists. The live site links
   // to facebook.com/shopify, an unreplaced default — see spec §8.4.
   const socials = [
-    { href: site.social.facebook, label: "Facebook", Icon: FacebookIcon },
-    { href: site.social.instagram, label: "Instagram", Icon: InstagramIcon },
+    { href: business.facebook, label: "Facebook", Icon: FacebookIcon },
+    { href: business.instagram, label: "Instagram", Icon: InstagramIcon },
   ].filter((s) => s.href !== "");
 
   const brandList = brands
@@ -96,27 +97,30 @@ export async function Footer() {
             <ColumnHeading>Contact</ColumnHeading>
             <div className="grid gap-2.5 text-[14.5px] leading-relaxed">
               <span>
-                {site.address.street},
+                {business.street},
                 <br />
-                {site.address.suburb} {site.address.state}{" "}
-                {site.address.postcode}
+                {business.suburb} {business.state} {business.postcode}
               </span>
               <a
-                href={site.phoneHref}
+                href={business.phoneHref}
                 className="text-footer-text hover:text-white"
               >
-                {site.phone}
+                {business.phone}
               </a>
               <a
-                href={`mailto:${site.email}`}
+                href={`mailto:${business.email}`}
                 className="text-footer-text hover:text-white"
               >
-                {site.email}
+                {business.email}
               </a>
               <span>
-                {site.hours}
-                <br />
-                {site.hoursNote}
+                {business.hours.short}
+                {business.hours.note ? (
+                  <>
+                    <br />
+                    {business.hours.note}
+                  </>
+                ) : null}
               </span>
             </div>
           </div>
@@ -125,7 +129,7 @@ export async function Footer() {
         <div className="flex flex-wrap items-center justify-between gap-5 pt-6 text-[13px]">
           <span>
             © {year} {site.legalName}. All rights reserved.
-            {site.abn ? ` ABN ${site.abn}.` : ""}
+            {business.abn ? ` ABN ${business.abn}.` : ""}
           </span>
           <div className="flex items-center gap-4">
             {socials.map(({ href, label, Icon }) => (

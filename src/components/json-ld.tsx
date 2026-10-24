@@ -1,5 +1,7 @@
 import { site } from "@/data/site";
+import { DAYS } from "@/lib/business";
 import type { ShopProduct } from "@/lib/catalog-data";
+import { getBusiness } from "@/lib/site-data";
 import { absoluteUrl, SITE_URL } from "@/lib/seo";
 
 function JsonLd({ data }: { data: Record<string, unknown> }) {
@@ -11,17 +13,18 @@ function JsonLd({ data }: { data: Record<string, unknown> }) {
   );
 }
 
-export function OrganizationJsonLd() {
+export async function OrganizationJsonLd() {
+  const business = await getBusiness();
   const address = {
     "@type": "PostalAddress",
-    streetAddress: site.address.street,
-    addressLocality: site.address.suburb,
-    addressRegion: site.address.state,
-    postalCode: site.address.postcode,
-    addressCountry: site.address.country,
+    streetAddress: business.street,
+    addressLocality: business.suburb,
+    addressRegion: business.state,
+    postalCode: business.postcode,
+    addressCountry: "AU",
   };
 
-  const sameAs = [site.social.facebook, site.social.instagram].filter(
+  const sameAs = [business.facebook, business.instagram].filter(
     (u) => u !== "",
   );
 
@@ -37,8 +40,8 @@ export function OrganizationJsonLd() {
             alternateName: site.name,
             url: SITE_URL,
             logo: absoluteUrl("/logo/shree-ganesh.webp"),
-            email: site.email,
-            telephone: site.phone,
+            email: business.email,
+            telephone: business.phone,
             foundingDate: String(site.foundedYear),
             description: site.description,
             address,
@@ -52,22 +55,17 @@ export function OrganizationJsonLd() {
             name: site.legalName,
             url: SITE_URL,
             image: absoluteUrl("/logo/shree-ganesh.webp"),
-            email: site.email,
-            telephone: site.phone,
+            email: business.email,
+            telephone: business.phone,
             address,
             parentOrganization: { "@id": `${SITE_URL}/#organization` },
             openingHoursSpecification: [
               {
                 "@type": "OpeningHoursSpecification",
-                dayOfWeek: [
-                  "Monday",
-                  "Tuesday",
-                  "Wednesday",
-                  "Thursday",
-                  "Friday",
-                ],
-                opens: "10:00",
-                closes: "15:30",
+                // The same days and times as the hours shown on the page.
+                dayOfWeek: DAYS.filter((d) => business.hours.days.includes(d.key)).map((d) => d.schema),
+                opens: business.opensAt,
+                closes: business.closesAt,
               },
             ],
           },

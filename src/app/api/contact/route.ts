@@ -13,7 +13,6 @@ export const CONTACT_FIELDS: FieldSpec[] = [
 export const POST = makeFormRoute({
   name: "contact",
   spec: CONTACT_FIELDS,
-  subject: (v) => `Website enquiry: ${v.subject}`,
   // Saved to the admin's inbox first; the emails follow and may fail alone.
   deliver: async (v) => {
     const enquiry = await saveContactEnquiry({

@@ -1,32 +1,34 @@
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { Button, Display } from "@/components/ui";
-import { enquireHref, formattedAddress, site } from "@/data/site";
+import { enquireHref } from "@/data/site";
+import { getBusiness } from "@/lib/site-data";
 
 /**
  * The closing contact band, after Sagoon Group: phone, email, location and
  * trading hours side by side, then the one call to action. It replaces v7's
  * trade-account apply band, which client round 2 removed with the service.
  */
-export function ContactBlock() {
+export async function ContactBlock() {
+  const business = await getBusiness();
   const items = [
     {
       Icon: Phone,
       label: "Phone",
-      value: site.phone,
-      href: site.phoneHref,
+      value: business.phone,
+      href: business.phoneHref,
     },
     {
       Icon: Mail,
       label: "Email",
-      value: site.email,
-      href: `mailto:${site.email}`,
+      value: business.email,
+      href: `mailto:${business.email}`,
     },
-    { Icon: MapPin, label: "Address", value: formattedAddress() },
+    { Icon: MapPin, label: "Address", value: business.address },
     {
       Icon: Clock,
       label: "Trading hours",
-      value: site.hoursLong,
+      value: business.hours.long,
     },
   ];
 

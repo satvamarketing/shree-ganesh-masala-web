@@ -1,10 +1,11 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
+import { type Business, toBusiness } from "@/lib/business";
 import { prisma } from "@/lib/db";
 
 /**
- * The public site's reads of site-wide settings (spec: Freshness): today the
- * top bar; site text and business details join in milestone 4. Cached under
+ * The public site's reads of site-wide settings (spec: Freshness): the top
+ * bar, business details, and (later in milestone 4) site text. Cached under
  * SITE_TAG, which admin saves update, with the same one-minute backstop as
  * the catalogue (see cached() in catalog-data.ts for why).
  */
@@ -24,4 +25,11 @@ export async function getTopBarMessages(): Promise<TopBarMessage[]> {
     orderBy: { position: "asc" },
     select: { id: true, label: true, href: true, icon: true },
   });
+}
+
+/** The shop's details; the row is created by the migration that added it. */
+export async function getBusiness(): Promise<Business> {
+  "use cache";
+  cached();
+  return toBusiness(await prisma.businessDetails.findUniqueOrThrow({ where: { id: 1 } }));
 }

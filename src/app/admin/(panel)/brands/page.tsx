@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Card, Notice, PageTitle } from "@/components/admin/ui";
+import { Card, Notice, PageTitle, SectionTabs } from "@/components/admin/ui";
 import { listBrands } from "@/lib/brand-store";
 import { requireStaff } from "@/lib/staff";
 import { AddBrand } from "./brand-forms";
+
+/** Departments and brands share one entry in the admin bar. */
+const TABS = [
+  { href: "/admin/departments", label: "Departments" },
+  { href: "/admin/brands", label: "Brands" },
+];
 
 export const metadata: Metadata = { title: "Brands" };
 
@@ -43,6 +49,7 @@ export default async function BrandsPage({
   const [{ own, others }, sp] = await Promise.all([listBrands(), searchParams]);
   return (
     <>
+      <SectionTabs tabs={TABS} current="/admin/brands" />
       <PageTitle>Brands</PageTitle>
       {typeof sp.deleted === "string" ? (
         <div className="mb-5"><Notice tone="success">Deleted the brand &ldquo;{sp.deleted}&rdquo;.</Notice></div>
