@@ -43,6 +43,17 @@ for (const p of products) await check(p.image, `product "${p.handle}"`);
 for (const [handle, src] of Object.entries(clientOverrides.images))
   await check(src, `client photo for "${handle}"`);
 for (const a of clientOverrides.added) await check(a.image, `added product "${a.title}"`);
+// Product videos (src/data/videos.ts): both files exist, and every product a
+// video is shown on is a real product.
+const { videos } = await import("../src/data/videos.ts");
+const { applyCatalogOverrides } = await import("../src/lib/catalog-overrides.ts");
+const shown = applyCatalogOverrides(products, { ...clientOverrides, houseBrands: brands.map((b) => b.name) });
+const handles = new Set(shown.map((p) => p.handle));
+for (const v of videos) {
+  await check(`/videos/${v.slug}.mp4`, `video "${v.slug}"`);
+  await check(`/videos/${v.slug}.webp`, `video poster "${v.slug}"`);
+  for (const h of v.handles) if (!handles.has(h)) problems.push(`video "${v.slug}": no product "${h}"`);
+}
 
 if (problems.length > 0) {
   console.error(`✗ ${problems.length} missing asset(s):`);
@@ -59,7 +70,7 @@ const noLogo = brands.filter((b) => !b.logo).map((b) => b.slug);
 
 console.log(
   `✓ all assets resolve — ${products.length} imported + ${clientOverrides.added.length} added products, ` +
-    `${departments.length} departments, ${brands.length} brands.`,
+    `${departments.length} departments, ${brands.length} brands, ${videos.length} videos.`,
 );
 console.log(`  ${needsReal.length} image slot(s) awaiting a real asset: ${needsReal.join(", ")}`);
 if (noLogo.length > 0)

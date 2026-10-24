@@ -14,13 +14,23 @@ import type { ReactNode } from "react";
  * trackpad and shift-wheel all work with no gesture code; the arrows only
  * scroll it, and disable themselves at either end.
  */
+/** Product cards: four across on a laptop, one and a bit on a phone. */
+const CARD_WIDTHS =
+  "w-[78%] sm:w-[calc((100%-20px)/2)] md:w-[calc((100%-40px)/3)] lg:w-[calc((100%-60px)/4)]";
+
 export function ProductRail({
   label,
   children,
+  itemWidths = CARD_WIDTHS,
+  arrowTop = "top-[100px]",
 }: {
   /** What the row holds, for screen readers and the arrow labels. */
   label: string;
   children: ReactNode;
+  /** Tailwind widths for each item, when the items are not product cards. */
+  itemWidths?: string;
+  /** Where the arrows sit: level with the middle of the items' pictures. */
+  arrowTop?: string;
 }) {
   const id = useId();
   const listRef = useRef<HTMLUListElement>(null);
@@ -58,7 +68,7 @@ export function ProductRail({
   };
 
   const arrow =
-    "absolute top-[100px] z-10 hidden h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-line bg-white text-ink shadow-card transition-[color,background-color,opacity] hover:bg-red hover:text-white disabled:pointer-events-none disabled:opacity-0 md:flex";
+    `absolute ${arrowTop} z-10 hidden h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-line bg-white text-ink shadow-card transition-[color,background-color,opacity] hover:bg-red hover:text-white disabled:pointer-events-none disabled:opacity-0 md:flex`;
 
   return (
     <div className="relative">
@@ -69,7 +79,7 @@ export function ProductRail({
         className="-mx-1 flex snap-x snap-mandatory scroll-px-1 gap-5 overflow-x-auto overscroll-x-contain px-1 pt-2 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {Children.map(children, (child) => (
-          <li className="flex w-[78%] shrink-0 snap-start flex-col sm:w-[calc((100%-20px)/2)] md:w-[calc((100%-40px)/3)] lg:w-[calc((100%-60px)/4)] [&>*]:flex-1">
+          <li className={`flex shrink-0 snap-start flex-col ${itemWidths} [&>*]:flex-1`}>
             {child}
           </li>
         ))}

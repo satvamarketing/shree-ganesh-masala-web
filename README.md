@@ -37,6 +37,15 @@ house, the dabba, trade school, the rhythm, the aisle) are gone.
   the packs, added products), which `src/data/catalog.ts` applies. An override
   for a product that no longer exists fails the build. Department counts are
   computed from the final list, not taken from the import.
+- The client's 11 product videos (Oct 2026) play from a "Watch Our Videos"
+  row on the home page and, for the seven products on the site, on each pack
+  size's product page. Build them with
+  `node scripts/build-videos.mjs "<their folder>"`: the mapping in
+  `assets-src/videos-2026-10.json` gives each file a slug and poster frame,
+  and the script writes `public/videos/<slug>.mp4` (H.264, CRF 20, full
+  1080x1920, audio copied untouched) and `<slug>.webp` posters, scoring every
+  encode with VMAF and failing below 95. Titles, order and product links are
+  in `src/data/videos.ts`; `npm run check:assets` checks the files and links.
 
 Built from `Shree Ganesh Trade v7`
 (`design/shree-ganesh-trade-v7.reference.html`), with the catalog and imagery

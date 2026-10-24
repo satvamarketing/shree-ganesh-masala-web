@@ -5,8 +5,10 @@ import { notFound } from "next/navigation";
 import { ProductJsonLd } from "@/components/json-ld";
 import { ProductCard, packLine } from "@/components/product-card";
 import { Button, WordmarkFallback } from "@/components/ui";
+import { ProductVideo } from "@/components/video-gallery";
 import { departments, products, productByHandle } from "@/data/catalog";
 import { productEnquiryHref, site } from "@/data/site";
+import { toPlayable, videoForProduct } from "@/data/videos";
 
 export function generateStaticParams() {
   return products.map((p) => ({ handle: p.handle }));
@@ -43,6 +45,7 @@ export default async function ProductPage({
   const { handle } = await params;
   const product = productByHandle(handle);
   if (!product) notFound();
+  const video = videoForProduct(product.handle);
 
   const related = products
     .filter(
@@ -152,6 +155,7 @@ export default async function ProductPage({
             <p className="mt-4 text-[13.5px] leading-[1.6] text-muted">
               Call {site.phone} or send an enquiry for pricing and availability.
             </p>
+            {video ? <ProductVideo video={toPlayable(video)} /> : null}
           </div>
         </div>
       </section>
