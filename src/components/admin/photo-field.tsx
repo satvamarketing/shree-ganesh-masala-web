@@ -7,21 +7,32 @@ import type { UploadTarget } from "@/lib/uploads";
 
 /** The longest side sent from the phone; Cloudinary or the server shrink further. */
 const MAX_SIDE = 2000;
+/** Banners fill the page width, so they keep more pixels: 2400 by 821. */
+const BANNER = { width: 2400, height: Math.round((2400 * 479) / 1400) };
 
 /**
  * Shrinks a phone photo before upload so it goes quickly over mobile data:
- * JPEG for photos, PNG for logos so their transparency survives. If the
- * browser cannot read the format, the original is sent unchanged.
+ * JPEG for photos, PNG for logos so their transparency survives. A banner is
+ * also cropped (from the middle) to the slider's shape, so the preview shows
+ * exactly what the website will. If the browser cannot read the format, the
+ * original is sent unchanged.
  */
-async function shrink(file: File, transparent: boolean): Promise<Blob> {
+async function shrink(file: File, transparent: boolean, banner: boolean): Promise<Blob> {
   try {
     const bitmap = await createImageBitmap(file);
-    const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height));
-    if (scale === 1 && file.size < 2_000_000) return file;
+    // The part of the picture kept: all of it, or the banner-shaped middle.
+    let [sx, sy, sw, sh] = [0, 0, bitmap.width, bitmap.height];
+    if (banner) {
+      const ratio = BANNER.width / BANNER.height;
+      if (sw / sh > ratio) [sx, sw] = [(sw - sh * ratio) / 2, sh * ratio];
+      else [sy, sh] = [(sh - sw / ratio) / 2, sw / ratio];
+    }
+    const scale = banner ? Math.min(1, BANNER.width / sw) : Math.min(1, MAX_SIDE / Math.max(sw, sh));
+    if (!banner && scale === 1 && file.size < 2_000_000) return file;
     const canvas = document.createElement("canvas");
-    canvas.width = Math.round(bitmap.width * scale);
-    canvas.height = Math.round(bitmap.height * scale);
-    canvas.getContext("2d")!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    canvas.width = Math.round(sw * scale);
+    canvas.height = Math.round(sh * scale);
+    canvas.getContext("2d")!.drawImage(bitmap, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
     return await new Promise<Blob>((resolve, reject) =>
       canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("toBlob"))), transparent ? "image/png" : "image/jpeg", 0.9),
     );
@@ -66,6 +77,9 @@ export function PhotoField({
   transparent = false,
   emptyText = "No photo yet",
   removedText = "Photo removed.",
+  savedText = "Saved. The website shows it now.",
+  shape = "square",
+  bare = false,
 }: {
   heading: string;
   imageUrl: string | null;
@@ -79,6 +93,12 @@ export function PhotoField({
   transparent?: boolean;
   emptyText?: string;
   removedText?: string;
+  /** Shown after an upload; an editor that saves later says so. */
+  savedText?: string;
+  /** "banner": cropped to the home slider's shape, with a wide preview. */
+  shape?: "square" | "banner";
+  /** Without its own card and heading, inside an editor's card. */
+  bare?: boolean;
 }) {
   const input = useRef<HTMLInputElement>(null);
   const [current, setCurrent] = useState(imageUrl);
@@ -94,12 +114,16 @@ export function PhotoField({
       const target = await getTarget();
       if ("error" in target) throw new Error(target.error);
       const extension = transparent ? ".png" : ".jpg";
-      const url = await upload(target, await shrink(file, transparent), file.name.replace(/\.[^.]+$/, "") + extension);
+      const url = await upload(
+        target,
+        await shrink(file, transparent, shape === "banner"),
+        file.name.replace(/\.[^.]+$/, "") + extension,
+      );
       setStatus("saving");
       const result = await save(url);
       if (result.error) throw new Error(result.error);
       setCurrent(url);
-      setMessage({ tone: "success", text: "Saved. The website shows it now." });
+      setMessage({ tone: "success", text: savedText });
     } catch (error) {
       setMessage({ tone: "error", text: error instanceof Error ? error.message : "The upload failed." });
     } finally {
@@ -119,13 +143,24 @@ export function PhotoField({
   }
 
   const inputId = `photo-input-${heading.toLowerCase().replace(/\s+/g, "-")}`;
-  return (
-    <Card className="mb-5">
-      <h2 className="mb-4 text-[17px] font-bold text-ink">{heading}</h2>
+  const banner = shape === "banner";
+  const body = (
+    <>
+      {bare ? null : <h2 className="mb-4 text-[17px] font-bold text-ink">{heading}</h2>}
       <div className="flex flex-wrap items-center gap-5">
-        <div className="relative h-36 w-36 shrink-0 overflow-hidden rounded-xl border border-line bg-sand">
+        <div
+          className={`relative shrink-0 overflow-hidden rounded-xl border border-line bg-sand ${
+            banner ? "aspect-[1400/479] w-full max-w-[520px]" : "h-36 w-36"
+          }`}
+        >
           {current ? (
-            <Image src={current} alt={alt} fill sizes="144px" className={transparent ? "object-contain p-3" : "object-contain p-2"} />
+            <Image
+              src={current}
+              alt={alt}
+              fill
+              sizes={banner ? "520px" : "144px"}
+              className={banner ? "object-cover" : transparent ? "object-contain p-3" : "object-contain p-2"}
+            />
           ) : (
             <span className="flex h-full items-center justify-center px-2 text-center text-[13px] font-bold text-muted">{emptyText}</span>
           )}
@@ -151,6 +186,7 @@ export function PhotoField({
         </div>
       </div>
       {message ? <div className="mt-4"><Notice tone={message.tone}>{message.text}</Notice></div> : null}
-    </Card>
+    </>
   );
+  return bare ? <div>{body}</div> : <Card className="mb-5">{body}</Card>;
 }

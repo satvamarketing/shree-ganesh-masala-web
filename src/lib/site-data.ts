@@ -33,3 +33,12 @@ export async function getBusiness(): Promise<Business> {
   cached();
   return toBusiness(await prisma.businessDetails.findUniqueOrThrow({ where: { id: 1 } }));
 }
+
+export type Banner = { id: string; imageUrl: string; alt: string; href: string };
+
+/** The home page's banner slides, in order. */
+export async function getBanners(): Promise<Banner[]> {
+  "use cache";
+  cached();
+  return prisma.banner.findMany({ orderBy: { position: "asc" }, select: { id: true, imageUrl: true, alt: true, href: true } });
+}

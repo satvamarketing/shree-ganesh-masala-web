@@ -5,7 +5,7 @@ import { Button, Card, Input, Label, Notice } from "@/components/admin/ui";
 import { TopBarRotator } from "@/components/top-bar-rotator";
 import { TOP_BAR_ICONS } from "@/lib/top-bar-icons";
 import { TOP_BAR_LABEL_MAX, TOP_BAR_MAX_MESSAGES } from "@/lib/top-bar-input";
-import type { LinkOption } from "@/lib/top-bar-store";
+import type { LinkOptions } from "@/lib/link-options";
 import { saveTopBarAction } from "./actions";
 
 type Row = { key: string; label: string; href: string; icon: string };
@@ -34,7 +34,7 @@ export function TopBarEditor({
   links,
 }: {
   initial: { id: string; label: string; href: string; icon: string }[];
-  links: { pages: LinkOption[]; departments: LinkOption[] };
+  links: LinkOptions;
 }) {
   const [rows, setRows] = useState<Row[]>(initial.map((m) => ({ key: m.id, label: m.label, href: m.href, icon: m.icon })));
   const [errors, setErrors] = useState<Record<string, string>>({});

@@ -161,6 +161,17 @@ model OrderLine {
   @@index([enquiryId])
 }
 
+/// One slide of the home page's opening banner slider (spec: banners).
+model Banner {
+  id       String @id @default(cuid())
+  imageUrl String
+  /// What the picture shows, for screen readers and search engines.
+  alt      String
+  /// Where it links: a site page or a department; "" for no link.
+  href     String @default("")
+  position Int    @default(0)
+}
+
 /// The shop's contact details, hours and GST note: one row, id 1 (spec:
 /// Business details). The hours text on the site is worked out from the open
 /// days and times (src/lib/business.ts), so it always matches Google's.

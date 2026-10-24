@@ -9,8 +9,9 @@ const MAX_BYTES = 15 * 1024 * 1024;
 
 /**
  * Local photo uploads for development (see lib/uploads.ts). Staff only,
- * refused in production, images only. Stored resized to 1000px WebP; brand
- * logos keep their transparency, everything else is flattened onto white.
+ * refused in production, images only. Stored as WebP, resized to 1000px
+ * (banners, which fill the page width, to 2400px); brand logos keep their
+ * transparency, everything else is flattened onto white.
  */
 export async function POST(request: Request) {
   if (!localUploadsAllowed()) {
@@ -29,9 +30,10 @@ export async function POST(request: Request) {
   const folder = slugify(String(form.get("folder") ?? "products")) || "products";
   let webp: Buffer;
   try {
+    const side = folder === "banners" ? 2400 : 1000;
     let image = sharp(Buffer.from(await file.arrayBuffer()))
       .rotate()
-      .resize(1000, 1000, { fit: "inside", withoutEnlargement: true });
+      .resize(side, side, { fit: "inside", withoutEnlargement: true });
     if (folder !== "brands") image = image.flatten({ background: "#ffffff" });
     webp = await image.webp({ quality: 82 }).toBuffer();
   } catch {

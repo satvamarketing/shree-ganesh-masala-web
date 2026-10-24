@@ -17,7 +17,7 @@ import { productEnquiryHref, site } from "@/data/site";
 import { benefits, welcome, whyChooseUs } from "@/data/story";
 import { getDepartments, getHouseBrands, getSpecialities } from "@/lib/catalog-data";
 import { hasPrice } from "@/lib/prices";
-import { getBusiness } from "@/lib/site-data";
+import { getBanners, getBusiness } from "@/lib/site-data";
 
 export const metadata: Metadata = {
   title: "Herbs & Spices Since 1969",
@@ -36,11 +36,12 @@ const BENEFIT_ICONS = [Truck, BadgeCheck, Tag] as const;
  */
 export default async function HomePage() {
   const photo = images.spiceSpoons;
-  const [departments, brands, specialities, business] = await Promise.all([
+  const [departments, brands, specialities, business, banners] = await Promise.all([
     getDepartments(),
     getHouseBrands(),
     getSpecialities(),
     getBusiness(),
+    getBanners(),
   ]);
   /** The eight biggest aisles, for the "shop by department" grid. */
   const topDepartments = [...departments].sort((a, b) => b.count - a.count).slice(0, 8);
@@ -52,7 +53,7 @@ export default async function HomePage() {
         {site.foundedYear}
       </h1>
 
-      <BannerSlider />
+      <BannerSlider slides={banners} />
 
       {/* ------------------------------ Benefits ----------------------------- */}
       <section className="border-b border-line bg-white">
