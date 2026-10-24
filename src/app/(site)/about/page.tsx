@@ -7,15 +7,16 @@ import { ContactBlock } from "@/components/sections/contact-block";
 import { WhatWeDo } from "@/components/sections/what-we-do";
 import { Display, Eyebrow } from "@/components/ui";
 import { images } from "@/data/images";
-import { aboutFounder, vision, whyChooseUs } from "@/data/story";
 import { getHouseBrands } from "@/lib/catalog-data";
+import { getSiteText } from "@/lib/site-data";
 
-export const metadata: Metadata = {
-  title: "About Us",
-  description:
-    'Founded by Shri Vrajlal Manilal Shah, who introduced "Shree Ganesh Masala" in 1969. Quality has been our guiding force ever since.',
-  alternates: { canonical: "/about" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    title: "About Us",
+    description: (await getSiteText()).A10,
+    alternates: { canonical: "/about" },
+  };
+}
 
 /**
  * About, restructured in client round 2 after Sagoon Group's About page: page
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
  * vision, why choose us and the brands. Copy is the original site's, tightened.
  */
 export default async function AboutPage() {
-  const brands = await getHouseBrands();
+  const [brands, t] = await Promise.all([getHouseBrands(), getSiteText()]);
   // The founder portrait when the client supplies it; the spice photograph
   // until then, never an empty panel.
   const photo = images.founder.src ? images.founder : images.spiceSpoons;
@@ -32,9 +33,9 @@ export default async function AboutPage() {
     <>
       <section className="border-b border-line bg-sand">
         <div className="shell py-[clamp(40px,4.5vw,64px)]">
-          <Eyebrow className="mb-3.5">About us</Eyebrow>
+          <Eyebrow className="mb-3.5">{t.A1}</Eyebrow>
           <h1 className="font-serif text-[clamp(38px,4.6vw,62px)] leading-[1.06] font-normal text-ink">
-            Welcome to Shree Ganesh
+            {t.A2}
           </h1>
         </div>
       </section>
@@ -55,22 +56,22 @@ export default async function AboutPage() {
           <div>
             <Reveal delay={140}>
               <p className="text-[clamp(16px,1.1vw,17.5px)] leading-[1.8] text-ink-deep">
-                {aboutFounder[0]}
+                {t.A3}
               </p>
             </Reveal>
 
             <Reveal delay={210}>
               <blockquote className="my-[clamp(26px,3vw,36px)] border-l-[3px] border-gold pl-[clamp(20px,2.6vw,30px)]">
                 <p className="font-serif text-[clamp(26px,3vw,38px)] leading-[1.25] text-ink">
-                  Health Is Wealth.
+                  {t.A4}
                 </p>
                 <cite className="mt-3 block text-[13px] font-bold tracking-[1.6px] text-faint uppercase not-italic">
-                  Our golden words
+                  {t.A5}
                 </cite>
               </blockquote>
             </Reveal>
 
-            {aboutFounder.slice(1).map((para, i) => (
+            {[t.A6, t.A7].map((para, i) => (
               <Reveal key={i} delay={280 + i * 70} className={i > 0 ? "mt-6" : ""}>
                 <p className="text-[clamp(16px,1.1vw,17.5px)] leading-[1.8] text-ink-deep">
                   {para}
@@ -82,9 +83,9 @@ export default async function AboutPage() {
               delay={420}
               className="mt-[clamp(28px,3.2vw,40px)] rounded-[22px] border border-line bg-sand p-[clamp(24px,3vw,36px)]"
             >
-              <Eyebrow className="mb-3.5">Our Vision</Eyebrow>
+              <Eyebrow className="mb-3.5">{t.A8}</Eyebrow>
               <p className="text-[clamp(15.5px,1vw,17px)] leading-[1.78] text-body">
-                {vision}
+                {t.A9}
               </p>
             </Reveal>
           </div>
@@ -97,16 +98,16 @@ export default async function AboutPage() {
         <div className="shell py-[clamp(48px,5vw,76px)]">
           <Reveal>
             <Display className="mb-[clamp(24px,3vw,36px)] text-ink">
-              Why Choose Us
+              {t.H32}
             </Display>
           </Reveal>
           <Reveal
             delay={140}
             className="grid gap-[clamp(20px,2.5vw,30px)] [grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))]"
           >
-            {whyChooseUs.map((para) => (
+            {[t.H33, t.H34].map((para, i) => (
               <p
-                key={para.slice(0, 24)}
+                key={i}
                 className="text-[16.5px] leading-[1.8] text-ink-deep"
               >
                 {para}
@@ -120,7 +121,7 @@ export default async function AboutPage() {
         <div className="shell py-[clamp(44px,5vw,68px)]">
           <Reveal>
             <Display className="mb-[clamp(28px,3.2vw,40px)] text-ink">
-              Our Brands
+              {t.H31}
             </Display>
           </Reveal>
           <Reveal

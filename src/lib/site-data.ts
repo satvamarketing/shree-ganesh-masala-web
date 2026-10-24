@@ -2,10 +2,11 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { type Business, toBusiness } from "@/lib/business";
 import { prisma } from "@/lib/db";
+import { resolveSiteText, type SiteText } from "@/lib/site-text";
 
 /**
  * The public site's reads of site-wide settings (spec: Freshness): the top
- * bar, business details, and (later in milestone 4) site text. Cached under
+ * bar, business details, banners and site text. Cached under
  * SITE_TAG, which admin saves update, with the same one-minute backstop as
  * the catalogue (see cached() in catalog-data.ts for why).
  */
@@ -41,4 +42,12 @@ export async function getBanners(): Promise<Banner[]> {
   "use cache";
   cached();
   return prisma.banner.findMany({ orderBy: { position: "asc" }, select: { id: true, imageUrl: true, alt: true, href: true } });
+}
+
+/** Every editable heading and paragraph, as the site shows it today. */
+export async function getSiteText(): Promise<SiteText> {
+  "use cache";
+  cached();
+  const rows = await prisma.siteText.findMany({ select: { id: true, text: true } });
+  return resolveSiteText(new Map(rows.map((r) => [r.id, r.text])));
 }

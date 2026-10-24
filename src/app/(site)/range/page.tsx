@@ -11,7 +11,7 @@ import { enquireHref } from "@/data/site";
 import { getDepartments, getHouseBrands, getProducts } from "@/lib/catalog-data";
 import { brandFilterOptions, IMPORTED, queryProducts } from "@/lib/catalog-query";
 import { hasPrice } from "@/lib/prices";
-import { getBusiness } from "@/lib/site-data";
+import { getBusiness, getSiteText } from "@/lib/site-data";
 
 export async function generateMetadata(): Promise<Metadata> {
   const departments = await getDepartments();
@@ -35,10 +35,11 @@ export default async function RangePage({
 }: {
   searchParams: SearchParams;
 }) {
-  const [products, departments, brands] = await Promise.all([
+  const [products, departments, brands, t] = await Promise.all([
     getProducts(),
     getDepartments(),
     getHouseBrands(),
+    getSiteText(),
   ]);
 
   return (
@@ -50,11 +51,11 @@ export default async function RangePage({
             className="mb-4.5 max-w-[720px] font-serif text-[clamp(38px,4.6vw,62px)] leading-[1.06] font-normal text-ink"
             style={{ textWrap: "pretty" }}
           >
-            Our Products
+            {t.P1}
           </h1>
           <p className="max-w-[560px] text-[clamp(15.5px,1vw,17px)] leading-[1.65] text-body">
-            Our brands and more, across {departments.length} departments.
-            Wholesale pricing for everyone.
+            Our brands and more, across {departments.length} departments.{" "}
+            {t.P2}
           </p>
         </div>
       </section>
@@ -77,10 +78,10 @@ export default async function RangePage({
         <div className="grid items-center gap-8 rounded-[26px] bg-red p-[clamp(32px,4vw,52px)] [grid-template-columns:repeat(auto-fit,minmax(260px,1fr))]">
           <div>
             <h2 className="mb-3 font-serif text-[clamp(26px,2.8vw,36px)] leading-[1.15] font-normal text-white">
-              Wholesale pricing for everyone
+              {t.P3}
             </h2>
             <p className="text-base leading-[1.65] text-white/85">
-              Fast, free local delivery on all orders over $500.
+              {t.P4}
             </p>
           </div>
           <div className="justify-self-start">

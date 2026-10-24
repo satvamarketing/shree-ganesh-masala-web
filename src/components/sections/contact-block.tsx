@@ -2,7 +2,7 @@ import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { Button, Display } from "@/components/ui";
 import { enquireHref } from "@/data/site";
-import { getBusiness } from "@/lib/site-data";
+import { getBusiness, getSiteText } from "@/lib/site-data";
 
 /**
  * The closing contact band, after Sagoon Group: phone, email, location and
@@ -10,7 +10,7 @@ import { getBusiness } from "@/lib/site-data";
  * trade-account apply band, which client round 2 removed with the service.
  */
 export async function ContactBlock() {
-  const business = await getBusiness();
+  const [business, t] = await Promise.all([getBusiness(), getSiteText()]);
   const items = [
     {
       Icon: Phone,
@@ -37,7 +37,7 @@ export async function ContactBlock() {
       <div className="shell py-[clamp(48px,5vw,76px)]">
         <div className="mb-[clamp(30px,3.4vw,44px)] flex flex-wrap items-end justify-between gap-6">
           <Reveal>
-            <Display>Contact Us</Display>
+            <Display>{t.H39}</Display>
           </Reveal>
           <Reveal delay={70}>
             <Button href={enquireHref} variant="gold">

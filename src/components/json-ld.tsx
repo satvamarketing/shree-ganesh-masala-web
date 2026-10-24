@@ -1,7 +1,7 @@
 import { site } from "@/data/site";
 import { DAYS } from "@/lib/business";
 import type { ShopProduct } from "@/lib/catalog-data";
-import { getBusiness } from "@/lib/site-data";
+import { getBusiness, getSiteText } from "@/lib/site-data";
 import { absoluteUrl, SITE_URL } from "@/lib/seo";
 
 function JsonLd({ data }: { data: Record<string, unknown> }) {
@@ -14,7 +14,7 @@ function JsonLd({ data }: { data: Record<string, unknown> }) {
 }
 
 export async function OrganizationJsonLd() {
-  const business = await getBusiness();
+  const [business, t] = await Promise.all([getBusiness(), getSiteText()]);
   const address = {
     "@type": "PostalAddress",
     streetAddress: business.street,
@@ -43,7 +43,7 @@ export async function OrganizationJsonLd() {
             email: business.email,
             telephone: business.phone,
             foundingDate: String(site.foundedYear),
-            description: site.description,
+            description: t.G1,
             address,
             // Omitted entirely while no real profiles are known — the live
             // site's only social link is an unreplaced Shopify default.

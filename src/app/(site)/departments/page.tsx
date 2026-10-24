@@ -4,6 +4,7 @@ import { DepartmentCard } from "@/components/department-card";
 import { NewsletterForm } from "@/components/forms/newsletter-form";
 import { Button, Eyebrow } from "@/components/ui";
 import { getDepartments, getProducts } from "@/lib/catalog-data";
+import { getSiteText } from "@/lib/site-data";
 
 export async function generateMetadata(): Promise<Metadata> {
   const departments = await getDepartments();
@@ -22,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * See spec §3.
  */
 export default async function DepartmentsPage() {
-  const [departments, products] = await Promise.all([getDepartments(), getProducts()]);
+  const [departments, products, t] = await Promise.all([getDepartments(), getProducts(), getSiteText()]);
   // Featured: the largest department that has a cover photo.
   const biggest = [...departments].filter((d) => d.image).sort((a, b) => b.count - a.count)[0];
 
@@ -35,12 +36,11 @@ export default async function DepartmentsPage() {
             className="mb-4.5 max-w-[720px] font-serif text-[clamp(38px,4.6vw,62px)] leading-[1.06] font-normal text-ink"
             style={{ textWrap: "pretty" }}
           >
-            All Departments
+            {t.D1}
           </h1>
           <p className="max-w-[600px] text-[clamp(15.5px,1vw,17px)] leading-[1.65] text-body">
             {departments.length} departments and{" "}
-            {products.length.toLocaleString("en-AU")} products, from spices and
-            frozen to kitchenware and religious items.
+            {products.length.toLocaleString("en-AU")} products, {t.D2}
           </p>
         </div>
       </section>
@@ -92,10 +92,10 @@ export default async function DepartmentsPage() {
       <section className="bg-sand">
         <div className="mx-auto max-w-[780px] px-[clamp(20px,4vw,40px)] py-[clamp(44px,5vw,68px)] text-center">
           <h2 className="mb-3.5 font-serif text-[clamp(30px,3.4vw,44px)] leading-[1.1] font-normal text-ink">
-            Newsletter
+            {t.D3}
           </h2>
           <p className="mb-7.5 text-[16px] leading-[1.65] text-body">
-            Subscribe to hear about new products. Unsubscribe any time.
+            {t.D4}
           </p>
           <NewsletterForm />
         </div>

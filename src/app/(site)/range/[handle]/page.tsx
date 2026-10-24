@@ -10,7 +10,7 @@ import { getDepartments, getProduct, getProducts } from "@/lib/catalog-data";
 import { AddToListForm } from "@/components/order-list/add-to-list";
 import { defaultUnit } from "@/lib/order-list-input";
 import { describePrices, hasPrice } from "@/lib/prices";
-import { getBusiness } from "@/lib/site-data";
+import { getBusiness, getSiteText } from "@/lib/site-data";
 
 /** Every product page is prerendered; one added later is built on first visit. */
 export async function generateStaticParams() {
@@ -42,11 +42,12 @@ export default async function ProductPage({
   params: Promise<{ handle: string }>;
 }) {
   const { handle } = await params;
-  const [product, products, departments, business] = await Promise.all([
+  const [product, products, departments, business, t] = await Promise.all([
     getProduct(handle),
     getProducts(),
     getDepartments(),
     getBusiness(),
+    getSiteText(),
   ]);
   if (!product) notFound();
   const departmentName = (slug: string) =>
@@ -181,7 +182,7 @@ export default async function ProductPage({
             ) : null}
 
             <Button href={productEnquiryHref(product.title)} variant="outlineDark">
-              Enquire about this product
+              {t.P11}
             </Button>
             <p className="mt-4 text-[13.5px] leading-[1.6] text-muted">
               Call {business.phone} or send an enquiry for {price.priced ? "availability" : "pricing and availability"}.

@@ -18,6 +18,7 @@ const SECTIONS: { href: string; label: string; also?: string[] }[] = [
   { href: "/admin/specialities", label: "Specialities" },
   { href: "/admin/departments", label: "Departments & brands", also: ["/admin/brands"] },
   { href: "/admin/banners", label: "Banners & top bar", also: ["/admin/top-bar"] },
+  { href: "/admin/site-text", label: "Site text" },
   { href: "/admin/business", label: "Business details" },
   { href: "/admin/newsletter", label: "Newsletter" },
   { href: "/admin/staff", label: "Staff" },

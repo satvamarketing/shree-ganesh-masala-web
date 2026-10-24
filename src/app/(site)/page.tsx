@@ -14,16 +14,17 @@ import { WhatWeDo } from "@/components/sections/what-we-do";
 import { Button, Display } from "@/components/ui";
 import { images } from "@/data/images";
 import { productEnquiryHref, site } from "@/data/site";
-import { benefits, welcome, whyChooseUs } from "@/data/story";
 import { getDepartments, getHouseBrands, getSpecialities } from "@/lib/catalog-data";
 import { hasPrice } from "@/lib/prices";
-import { getBanners, getBusiness } from "@/lib/site-data";
+import { getBanners, getBusiness, getSiteText } from "@/lib/site-data";
 
-export const metadata: Metadata = {
-  title: "Herbs & Spices Since 1969",
-  description: site.description,
-  alternates: { canonical: "/" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    title: "Herbs & Spices Since 1969",
+    description: (await getSiteText()).G1,
+    alternates: { canonical: "/" },
+  };
+}
 
 const BENEFIT_ICONS = [Truck, BadgeCheck, Tag] as const;
 
@@ -36,13 +37,19 @@ const BENEFIT_ICONS = [Truck, BadgeCheck, Tag] as const;
  */
 export default async function HomePage() {
   const photo = images.spiceSpoons;
-  const [departments, brands, specialities, business, banners] = await Promise.all([
+  const [departments, brands, specialities, business, banners, t] = await Promise.all([
     getDepartments(),
     getHouseBrands(),
     getSpecialities(),
     getBusiness(),
     getBanners(),
+    getSiteText(),
   ]);
+  const benefits = [
+    { title: t.H2, body: t.H3 },
+    { title: t.H4, body: t.H5 },
+    { title: t.H6, body: t.H7 },
+  ];
   /** The eight biggest aisles, for the "shop by department" grid. */
   const topDepartments = [...departments].sort((a, b) => b.count - a.count).slice(0, 8);
 
@@ -61,7 +68,7 @@ export default async function HomePage() {
           {benefits.map((b, i) => {
             const Icon = BENEFIT_ICONS[i];
             return (
-              <li key={b.title} className="flex items-center gap-4">
+              <li key={i} className="flex items-center gap-4">
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-sand text-red">
                   <Icon size={22} aria-hidden="true" />
                 </span>
@@ -92,10 +99,10 @@ export default async function HomePage() {
           <div>
             <Reveal>
               <Display className="mb-[clamp(20px,2.4vw,28px)] max-w-[18ch] text-ink">
-                Welcome to Shree Ganesh
+                {t.H8}
               </Display>
             </Reveal>
-            {welcome.map((para, i) => (
+            {[t.H9, t.H10].map((para, i) => (
               <Reveal key={i} delay={140 + i * 70}>
                 <p className="mb-5 max-w-[58ch] text-[clamp(15.5px,1vw,17px)] leading-[1.75] text-body">
                   {para}
@@ -104,7 +111,7 @@ export default async function HomePage() {
             ))}
             <Reveal delay={280} className="mt-3">
               <Button href="/about" variant="outlineDark">
-                About us
+                {t.H11}
               </Button>
             </Reveal>
           </div>
@@ -117,7 +124,7 @@ export default async function HomePage() {
       <section className="bg-white">
         <div className="shell py-[clamp(48px,5vw,80px)]">
           <Reveal className="mb-[clamp(36px,4vw,56px)]">
-            <Display className="text-ink">Our Specialities</Display>
+            <Display className="text-ink">{t.H19}</Display>
             {business.gstNote && specialities.some((row) => row.items.some(hasPrice)) ? (
               <p className="mt-3 text-[14px] text-muted">{business.gstNote}</p>
             ) : null}
@@ -166,7 +173,7 @@ export default async function HomePage() {
         <div className="shell py-[clamp(48px,5vw,76px)]">
           <div className="mb-[clamp(28px,3.2vw,40px)] flex flex-wrap items-end justify-between gap-6">
             <Reveal>
-              <Display className="text-ink">All Departments</Display>
+              <Display className="text-ink">{t.H30}</Display>
             </Reveal>
             <Reveal delay={70}>
               <Button href="/departments" variant="outlineDark">
@@ -190,7 +197,7 @@ export default async function HomePage() {
         <div className="shell py-[clamp(48px,5vw,76px)]">
           <Reveal>
             <Display className="mb-[clamp(28px,3.2vw,40px)] text-ink">
-              Our Brands
+              {t.H31}
             </Display>
           </Reveal>
           <Reveal
@@ -216,16 +223,16 @@ export default async function HomePage() {
         <div className="shell py-[clamp(48px,5vw,76px)]">
           <Reveal>
             <Display className="mb-[clamp(24px,3vw,36px)] text-ink">
-              Why Choose Us
+              {t.H32}
             </Display>
           </Reveal>
           <Reveal
             delay={140}
             className="grid gap-[clamp(20px,2.5vw,30px)] [grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))]"
           >
-            {whyChooseUs.map((para) => (
+            {[t.H33, t.H34].map((para, i) => (
               <p
-                key={para.slice(0, 24)}
+                key={i}
                 className="text-[16.5px] leading-[1.8] text-ink-deep"
               >
                 {para}

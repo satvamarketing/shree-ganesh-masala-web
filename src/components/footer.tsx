@@ -4,7 +4,7 @@ import { Logo } from "@/components/logo";
 import { cacheLife } from "next/cache";
 import { getHouseBrands } from "@/lib/catalog-data";
 import { site } from "@/data/site";
-import { getBusiness } from "@/lib/site-data";
+import { getBusiness, getSiteText } from "@/lib/site-data";
 
 const COMPANY = [
   { label: "Home", href: "/" },
@@ -36,7 +36,12 @@ async function currentYear(): Promise<number> {
 }
 
 export async function Footer() {
-  const [brands, year, business] = await Promise.all([getHouseBrands(), currentYear(), getBusiness()]);
+  const [brands, year, business, t] = await Promise.all([
+    getHouseBrands(),
+    currentYear(),
+    getBusiness(),
+    getSiteText(),
+  ]);
   // Only render a social icon when a real handle exists. The live site links
   // to facebook.com/shopify, an unreplaced default — see spec §8.4.
   const socials = [
@@ -58,8 +63,7 @@ export async function Footer() {
               <Logo height={44} />
             </div>
             <p className="max-w-[300px] text-sm leading-relaxed">
-              Herbs &amp; spices since {site.foundedYear}. Our brands:{" "}
-              {brandList}.
+              {t.F1} Our brands: {brandList}.
             </p>
           </div>
 

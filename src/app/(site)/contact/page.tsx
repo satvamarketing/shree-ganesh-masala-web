@@ -6,7 +6,7 @@ import {
 } from "@/components/forms/contact-form";
 import { StaticMap } from "@/components/static-map";
 import { Eyebrow } from "@/components/ui";
-import { getBusiness } from "@/lib/site-data";
+import { getBusiness, getSiteText } from "@/lib/site-data";
 
 export async function generateMetadata(): Promise<Metadata> {
   const business = await getBusiness();
@@ -37,17 +37,18 @@ function InfoCard({
 }
 
 export default async function ContactPage() {
-  const business = await getBusiness();
+  const [business, t] = await Promise.all([getBusiness(), getSiteText()]);
+  const formText = { heading: t.C3, sentHeading: t.C4, sentText: t.C5 };
   return (
     <>
       <section className="border-b border-line bg-sand">
         <div className="shell py-[clamp(40px,4.5vw,64px)]">
           <Eyebrow className="mb-3.5">Contact</Eyebrow>
           <h1 className="mb-4.5 font-serif text-[clamp(38px,4.6vw,62px)] leading-[1.06] font-normal text-ink">
-            Customer Support
+            {t.C1}
           </h1>
           <p className="max-w-[520px] text-[clamp(15.5px,1vw,17px)] leading-[1.65] text-body">
-            Call, email or send us a message.
+            {t.C2}
           </p>
         </div>
       </section>
@@ -89,8 +90,8 @@ export default async function ContactPage() {
           </div>
 
           <div className="rounded-[26px] border border-line bg-white p-[clamp(28px,3.5vw,44px)]">
-            <Suspense fallback={<ContactForm />}>
-              <PrefilledContactForm />
+            <Suspense fallback={<ContactForm text={formText} />}>
+              <PrefilledContactForm text={formText} />
             </Suspense>
           </div>
         </div>

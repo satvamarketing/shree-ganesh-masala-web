@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Reveal } from "@/components/reveal";
 import { Display } from "@/components/ui";
 import { images } from "@/data/images";
+import { getSiteText } from "@/lib/site-data";
 
 /**
  * The trust strip. Client round 3 removed the two licensed certification marks
@@ -9,19 +10,17 @@ import { images } from "@/data/images";
  * Operated" badge, which needs no licence. The heading names what it shows,
  * since "Certifications" over a single badge read thin.
  */
-const BADGES = [
-  { slot: images.badgeAustralianOwnedOperated, caption: "Owned & operated" },
-] as const;
-
-export function CertBadges() {
-  const visible = BADGES.filter((b) => b.slot.src !== "");
+export async function CertBadges() {
+  const t = await getSiteText();
+  const badges = [{ slot: images.badgeAustralianOwnedOperated, caption: t.H36 }];
+  const visible = badges.filter((b) => b.slot.src !== "");
 
   return (
     <section className="border-y border-line bg-white">
       <div className="shell grid items-center gap-[clamp(24px,4vw,48px)] py-[clamp(44px,5.5vw,68px)] lg:grid-cols-2">
         <Reveal>
           <Display size="section" className="text-ink">
-            Australian Owned &amp; Operated
+            {t.H35}
           </Display>
         </Reveal>
 

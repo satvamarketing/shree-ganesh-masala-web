@@ -161,6 +161,16 @@ model OrderLine {
   @@index([enquiryId])
 }
 
+/// A heading or paragraph staff have changed (spec: Site text). Only changed
+/// text is stored: what each ID means, and its original wording, live in
+/// src/lib/site-text.ts, so a missing row shows the original.
+model SiteText {
+  /// The content sheet's ID, e.g. "H9".
+  id        String   @id
+  text      String
+  updatedAt DateTime @updatedAt
+}
+
 /// One slide of the home page's opening banner slider (spec: banners).
 model Banner {
   id       String @id @default(cuid())

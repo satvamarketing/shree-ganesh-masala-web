@@ -1,6 +1,6 @@
 # Spec: Shree Ganesh admin panel
 
-Status: **in progress** (milestones 1 to 3 built) · Branch: `admin-panel` (built on `client-round-3`) · Written 2026-10-22
+Status: **in progress** (milestones 1 to 4 built) · Branch: `admin-panel` (built on `client-round-3`) · Written 2026-10-22
 
 Decisions come from three grilling sessions with the developer (Vrund) on
 2026-10-22. Hosting is deliberately undecided; nothing in this spec depends on it.
@@ -151,8 +151,10 @@ client-photo override script are retired.
 - Department: name, slug, cover image URL, order.
 - Speciality row: title, subtitle, optional "view all" department, order; its products as an ordered list.
 - Top-bar message: label, link, icon, order. Banner: image URL, alt text, link, order.
-- Site text: one row per editable heading or paragraph that has no better home, keyed by a stable ID (reusing the client's Word content sheet IDs, e.g. `H9`, where one exists), with page, section, label and recommended maximum length. Speciality titles, brand descriptions, top-bar messages and business details are not site text; they live in their own models above.
+- Site text: one row per editable heading or paragraph that has no better home, keyed by a stable ID (reusing the client's Word content sheet IDs, e.g. `H9`, where one exists), with page, section, label and recommended maximum length.
+  *(Changed during build, milestone 4.)* The list of editable texts (ID, page, section, label, recommended length and the original wording) lives in code, `src/lib/site-text.ts`, beside the pages that render it; the database stores only text staff have changed. Until someone edits, the site reads exactly as before, and every field can be put back to its original. Text up to half again over the recommended length is accepted with a warning; beyond that it is refused, as is empty text. Sentences next to worked-out values (counts, the brand list) are edited without those values. Speciality titles, brand descriptions, top-bar messages and business details are not site text; they live in their own models above.
 - Business details: a single row (phone, email, address, hours, hours note, GST note, free-delivery threshold).
+  *(Built in milestone 4.)* Hours are stored as open days plus one opening and closing time; the site's wording ("Mon–Fri 10am – 3:30pm", "Closed weekends") and Google's opening hours are both worked out from them, so they cannot disagree. The row also holds an optional ABN and Facebook and Instagram pages. The free-delivery threshold is not a field: "$500" appears only inside sentences staff edit as site text. The map on the Contact page is fixed to Success St; a move needs it changed in code.
 - Enquiry: a number staff can quote (from #1001), type (contact or order list), name, email, phone, optional business, suburb, subject and message/notes, status (new, quoted, completed, cancelled), timestamps. Order lines are a snapshot: product reference (nullable if later deleted), product title, unit or carton, quantity, and the price at the time.
 - Subscriber: email, date.
 - Better Auth's own user, session, account and verification tables.
@@ -190,6 +192,7 @@ client-photo override script are retired.
 
 **Admin interface**
 - Brand red and gold, plain tables and forms with search, usable on a phone at 375px, including the camera upload.
+- *(Built in milestone 4.)* Banners are cropped in the browser to the slider's shape (2400 by 821) before upload, so the preview is what visitors see; the slider shows no arrows or dots for one banner and nothing for none. Newsletter sign-ups are stored once per address (lower case) and no longer emailed to the shop.
 - Navigation: Products, Specialities, Enquiries, Site text, Business details, Banners & top bar, Departments & brands, Newsletter, Staff.
 
 **Order of work**, each a usable milestone:

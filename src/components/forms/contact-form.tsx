@@ -4,19 +4,22 @@ import { useSearchParams } from "next/navigation";
 import { Field, Honeypot } from "@/components/forms/field";
 import { useFormPost } from "@/lib/use-form-post";
 
+/** The form's own wording, edited as site text (C3 to C5). */
+export type ContactFormText = { heading: string; sentHeading: string; sentText: string };
+
 /**
  * The contact form with its subject taken from `?subject=`, which the product
  * pages' "Enquire" links set. Reading search params opts out of static
  * rendering, so the page wraps this in Suspense with the plain form as the
  * fallback: the static HTML still carries a working form.
  */
-export function PrefilledContactForm() {
+export function PrefilledContactForm({ text }: { text: ContactFormText }) {
   const subject = useSearchParams().get("subject")?.slice(0, 200) ?? "";
   // Keyed so a new product enquiry remounts with its own subject.
-  return <ContactForm key={subject} subject={subject} />;
+  return <ContactForm key={subject} subject={subject} text={text} />;
 }
 
-export function ContactForm({ subject = "" }: { subject?: string }) {
+export function ContactForm({ subject = "", text }: { subject?: string; text: ContactFormText }) {
   const { state, error, submit, reset } = useFormPost("/api/contact");
 
   if (state === "sent") {
@@ -26,10 +29,10 @@ export function ContactForm({ subject = "" }: { subject?: string }) {
           ✓
         </div>
         <h2 className="mb-3 font-serif text-[30px] font-normal text-ink">
-          Message sent
+          {text.sentHeading}
         </h2>
         <p className="mb-6 text-base leading-[1.65] text-body">
-          Thanks, we&apos;ll get back to you soon.
+          {text.sentText}
         </p>
         <button
           type="button"
@@ -45,7 +48,7 @@ export function ContactForm({ subject = "" }: { subject?: string }) {
   return (
     <div>
       <h2 className="mb-5.5 font-serif text-[clamp(26px,3vw,34px)] font-normal text-ink">
-        Send us a message
+        {text.heading}
       </h2>
 
       <form

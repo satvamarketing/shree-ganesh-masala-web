@@ -1,8 +1,7 @@
 export const site = {
   name: "Shree Ganesh",
   legalName: "Shree Ganesh Australia",
-  description:
-    "Shree Ganesh: herbs and spices, all types of flours, snacks, sweets, pickles, ghee and cold pressed oil, since 1969. Wholesale pricing for everyone, with fast, free local delivery on orders over $500. Acacia Ridge, Brisbane.",
+  // The search description is site text (G1), edited in the admin.
   foundedYear: 1969,
   // Phone, email, address, hours, GST note, ABN and social links are
   // business details, edited in the admin (lib/site-data.ts getBusiness()).

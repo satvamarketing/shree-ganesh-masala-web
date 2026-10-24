@@ -1,7 +1,7 @@
 import { BadgeCheck, Factory, Timer } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { Display } from "@/components/ui";
-import { whatWeDo } from "@/data/story";
+import { getSiteText } from "@/lib/site-data";
 
 const ICONS = [Factory, Timer, BadgeCheck] as const;
 
@@ -9,13 +9,19 @@ const ICONS = [Factory, Timer, BadgeCheck] as const;
  * "What We Do", after Sagoon Group's About page: three short pillars, each one
  * fact from the original About Us page. Shared by the home and About pages.
  */
-export function WhatWeDo() {
+export async function WhatWeDo() {
+  const t = await getSiteText();
+  const whatWeDo = [
+    { title: t.H13, body: t.H14 },
+    { title: t.H15, body: t.H16 },
+    { title: t.H17, body: t.H18 },
+  ];
   return (
     <section className="bg-sand">
       <div className="shell py-[clamp(48px,5vw,76px)]">
         <Reveal>
           <Display className="mb-[clamp(30px,3.4vw,44px)] text-ink">
-            What We Do
+            {t.H12}
           </Display>
         </Reveal>
         <Reveal
@@ -26,7 +32,7 @@ export function WhatWeDo() {
             const Icon = ICONS[i];
             return (
               <div
-                key={pillar.title}
+                key={i}
                 className="rounded-[20px] border border-line bg-white p-[clamp(26px,3vw,36px)]"
               >
                 <Icon size={28} className="mb-4 text-red" aria-hidden="true" />
