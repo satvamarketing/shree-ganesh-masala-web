@@ -85,7 +85,7 @@ export default async function EnquiryPage({ params }: { params: Promise<{ id: st
         )}
 
         {estimate ? (
-          <Card className="p-0 sm:p-0">
+          <Card flush>
             <div className="flex flex-wrap items-baseline justify-between gap-2 px-4 pt-4 sm:px-6 sm:pt-5">
               <h2 className="text-[16px] font-bold text-ink">
                 {enquiry.lines.length} {enquiry.lines.length === 1 ? "line" : "lines"}

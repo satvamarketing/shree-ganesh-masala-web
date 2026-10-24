@@ -93,7 +93,7 @@ export default async function EnquiriesPage({ searchParams }: { searchParams: Se
           </p>
         </Card>
       ) : (
-        <Card className="p-0 sm:p-0">
+        <Card flush>
           <ul className="divide-y divide-line">
             {result.rows.map((e) => {
               let summary = e.subject;

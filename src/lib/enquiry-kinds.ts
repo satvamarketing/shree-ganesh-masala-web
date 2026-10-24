@@ -48,3 +48,15 @@ const WHEN = new Intl.DateTimeFormat("en-AU", {
 
 /** "24 Oct 2026, 3:05 pm", in the shop's time. */
 export const formatWhen = (date: Date) => WHEN.format(date);
+
+const AGO = new Intl.RelativeTimeFormat("en-AU", { numeric: "auto" });
+
+/** "5 minutes ago", "yesterday"; older than a week, the date. */
+export function timeAgo(date: Date, now: Date): string {
+  const seconds = Math.round((date.getTime() - now.getTime()) / 1000);
+  if (seconds > -60) return "just now";
+  if (seconds > -3600) return AGO.format(Math.round(seconds / 60), "minute");
+  if (seconds > -86400) return AGO.format(Math.round(seconds / 3600), "hour");
+  if (seconds > -7 * 86400) return AGO.format(Math.round(seconds / 86400), "day");
+  return formatWhen(date);
+}

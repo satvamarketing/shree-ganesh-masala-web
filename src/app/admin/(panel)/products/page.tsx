@@ -101,7 +101,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Sea
       {result.rows.length === 0 ? (
         <Card><p className="text-[15px] text-body">No products match. Try a different search.</p></Card>
       ) : (
-        <Card className="p-0 sm:p-0">
+        <Card flush>
           <ul className="divide-y divide-line">
             {result.rows.map((p) => (
               <li key={p.id}>

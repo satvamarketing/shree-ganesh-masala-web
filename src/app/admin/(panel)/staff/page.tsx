@@ -29,7 +29,7 @@ export default async function StaffPage({
           <Notice tone="success">Removed {sp.removed}. They have been signed out everywhere.</Notice>
         </div>
       ) : null}
-      <Card className="mb-6 p-0 sm:p-0">
+      <Card flush className="mb-6">
         <ul className="divide-y divide-line">
           {staff.map((s) => (
             <li key={s.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">

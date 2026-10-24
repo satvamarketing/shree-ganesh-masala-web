@@ -16,8 +16,9 @@ export function PageTitle({ children, action }: { children: ReactNode; action?: 
   );
 }
 
-export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`rounded-2xl border border-line bg-white p-5 sm:p-6 ${className}`}>{children}</div>;
+/** A white panel. `flush` drops the padding, for lists whose rows pad themselves. */
+export function Card({ children, className = "", flush = false }: { children: ReactNode; className?: string; flush?: boolean }) {
+  return <div className={`rounded-2xl border border-line bg-white ${flush ? "overflow-hidden" : "p-5 sm:p-6"} ${className}`}>{children}</div>;
 }
 
 export function Label({ htmlFor, children, hint }: { htmlFor: string; children: ReactNode; hint?: ReactNode }) {

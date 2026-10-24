@@ -163,7 +163,3 @@ export async function getEnquiry(id: string): Promise<EnquiryWithLines | null> {
 export async function setEnquiryStatus(id: string, status: EnquiryStatus): Promise<void> {
   await prisma.enquiry.update({ where: { id }, data: { status } });
 }
-
-export async function countNewEnquiries(): Promise<number> {
-  return prisma.enquiry.count({ where: { status: "NEW" } });
-}
