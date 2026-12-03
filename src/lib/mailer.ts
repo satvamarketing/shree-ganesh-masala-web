@@ -13,7 +13,8 @@ const FROM = `${site.name} website <website@shreeganesh.com.au>`;
 
 /**
  * Sends one email. With RESEND_API_KEY unset the message is logged and the
- * call succeeds, so the site runs locally and in preview without secrets.
+ * call succeeds, so the site runs locally, in preview, and in production
+ * before email is set up. Resolves true only when the email was really sent.
  */
 export async function sendEmail({
   to,
@@ -27,11 +28,11 @@ export async function sendEmail({
   text: string;
   html: string;
   replyTo?: string;
-}): Promise<void> {
+}): Promise<boolean> {
   const key = process.env.RESEND_API_KEY;
   if (!key) {
     console.info(`[email to ${to}] ${subject}\n${text}`);
-    return;
+    return false;
   }
   const { error } = await new Resend(key).emails.send({
     from: FROM,
@@ -42,4 +43,5 @@ export async function sendEmail({
     html,
   });
   if (error) throw new Error(error.message);
+  return true;
 }

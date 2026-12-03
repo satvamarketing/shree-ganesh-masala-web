@@ -117,7 +117,8 @@ export function senderCopy(enquiry: EnquiryWithLines, business: Business): Email
 }
 
 /** Sends both emails; never throws. */
-export async function sendEnquiryEmails(enquiry: EnquiryWithLines): Promise<void> {
+/** Resolves whether the sender's copy really went out, so the page never claims one that did not. */
+export async function sendEnquiryEmails(enquiry: EnquiryWithLines): Promise<{ copySent: boolean }> {
   const business = await getBusiness();
   // Alerts go to the shop's email in business details; FORM_TO_EMAIL, when
   // set on the server, overrides it (for testing, or a separate inbox).
@@ -131,10 +132,11 @@ export async function sendEnquiryEmails(enquiry: EnquiryWithLines): Promise<void
     // Counts this enquiry too, so the fourth within the hour gets no copy.
     if ((await recentCopies(enquiry.email)) > COPIES_PER_HOUR) {
       console.warn(`[enquiry #${enquiry.number}] copy skipped: over ${COPIES_PER_HOUR} an hour to this address`);
-      return;
+      return { copySent: false };
     }
-    await sendEmail({ to: enquiry.email, replyTo: business.email, ...senderCopy(enquiry, business) });
+    return { copySent: await sendEmail({ to: enquiry.email, replyTo: business.email, ...senderCopy(enquiry, business) }) };
   } catch (err) {
     console.error(`[enquiry #${enquiry.number}] sender copy failed`, err);
+    return { copySent: false };
   }
 }

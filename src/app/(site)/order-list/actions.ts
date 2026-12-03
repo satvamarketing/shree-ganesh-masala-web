@@ -53,7 +53,7 @@ const ORDER_FIELDS: FieldSpec[] = [
  * lines, saves it with today's names and prices, then emails the shop and
  * the buyer. Called directly from the page, which clears the list on success.
  */
-export async function sendOrderListAction(input: unknown): Promise<{ number: number } | { error: string }> {
+export async function sendOrderListAction(input: unknown): Promise<{ number: number; copySent: boolean } | { error: string }> {
   const { phone } = await getBusiness();
   const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
   if (!rateLimit(`order-list:${ip}`)) {
@@ -73,8 +73,8 @@ export async function sendOrderListAction(input: unknown): Promise<{ number: num
       { name: v.name, phone: v.phone, email: v.email, business: v.business, suburb: v.suburb, notes: v.notes },
       lines,
     );
-    await sendEnquiryEmails(enquiry);
-    return { number: enquiry.number };
+    const { copySent } = await sendEnquiryEmails(enquiry);
+    return { number: enquiry.number, copySent };
   } catch (error) {
     if (error instanceof OrderListError) return { error: error.message };
     console.error("[order-list] save failed", error);

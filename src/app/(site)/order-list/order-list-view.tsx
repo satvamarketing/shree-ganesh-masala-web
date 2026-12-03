@@ -10,7 +10,7 @@ import { orderList, useListReady, useOrderList } from "@/lib/order-list-store";
 import { formatCents } from "@/lib/prices";
 import { lookupOrderProducts, sendOrderListAction, type ListProduct } from "./actions";
 
-type Sent = { number: number; name: string; email: string };
+type Sent = { number: number; name: string; email: string; copySent: boolean };
 
 export function OrderListView({ gstNote, phone }: { gstNote: string; phone: string }) {
   const ready = useListReady();
@@ -59,7 +59,7 @@ export function OrderListView({ gstNote, phone }: { gstNote: string; phone: stri
       if ("error" in result) {
         setError(result.error);
       } else {
-        setSent({ number: result.number, name: details.name, email: details.email });
+        setSent({ number: result.number, name: details.name, email: details.email, copySent: result.copySent });
         orderList.clear();
         window.scrollTo({ top: 0 });
       }
@@ -78,7 +78,9 @@ export function OrderListView({ gstNote, phone }: { gstNote: string; phone: stri
         </div>
         <h2 className="mb-3 font-serif text-[30px] font-normal text-ink">Order list #{sent.number} sent</h2>
         <p className="mb-7 text-[16px] leading-[1.65] text-body">
-          Thanks, {sent.name.split(/\s+/)[0]}. We have emailed a copy to {sent.email} and will be in touch with a quote.
+          Thanks, {sent.name.split(/\s+/)[0]}.{" "}
+          {sent.copySent ? `We have emailed a copy to ${sent.email} and will` : "We have your list and will"} be in
+          touch with a quote.
         </p>
         <Link
           href="/range"
