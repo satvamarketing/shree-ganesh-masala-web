@@ -4,71 +4,71 @@ import type { CatalogOverrides } from "@/lib/catalog-overrides";
 
 export const clientOverrides: Omit<CatalogOverrides, "houseBrands"> = {
   "images": {
-    "almond-cookies-300gx12": "/catalog-client/almond-cookies-300gx12.webp",
-    "amdavadi-calcutti-pan-mukhvas-200gx24": "/catalog-client/amdavadi-calcutti-pan-mukhvas-200gx24.webp",
-    "amdavadi-digestive-200gx24": "/catalog-client/amdavadi-digestive-200gx24.webp",
-    "amdavadi-farali-chevda-200gx24": "/catalog-client/amdavadi-farali-chevda-200gx24.webp",
-    "amdavadi-ginger-stick-200gx24": "/catalog-client/amdavadi-ginger-stick-200gx24.webp",
-    "amdavadi-jaipuri-mukhvas200gx24": "/catalog-client/amdavadi-jaipuri-mukhvas200gx24.webp",
-    "amdavadi-khatta-mitha-mix-200gx24": "/catalog-client/amdavadi-khatta-mitha-mix-200gx24.webp",
-    "amdavadi-nadiyadi-mix-200gx24": "/catalog-client/amdavadi-nadiyadi-mix-200gx24.webp",
-    "amdavadi-nylon-ratlami-sev-200gmx24": "/catalog-client/amdavadi-nylon-ratlami-sev-200gmx24.webp",
-    "amdavadi-nylon-sev-200gmx24": "/catalog-client/amdavadi-nylon-sev-200gmx24.webp",
-    "amdavadi-sing-bhujia-200g-x24": "/catalog-client/amdavadi-sing-bhujia-200g-x24.webp",
-    "amdavadi-surti-mix-200gx24": "/catalog-client/amdavadi-surti-mix-200gx24.webp",
-    "amdavadi-usal-gathia-200gmx24": "/catalog-client/amdavadi-usal-gathia-200gmx24.webp",
-    "aritha-powder-100g": "/catalog-client/aritha-powder-100g.webp",
-    "basmati-mamra-400g-x20": "/catalog-client/basmati-mamra-400g-x20.webp",
-    "besan-1-816kgx5": "/catalog-client/besan-1-816kgx5.webp",
-    "besan-4-54kgx4": "/catalog-client/besan-1-816kgx5.webp",
-    "besan-908gx10": "/catalog-client/besan-1-816kgx5.webp",
-    "bhakhri-jeera-180gx36": "/catalog-client/bhakhri-jeera-180gx36.webp",
-    "bhakhri-mari-180gx36": "/catalog-client/bhakhri-mari-180gx36.webp",
-    "bhakhri-masala-180gx36": "/catalog-client/bhakhri-masala-180gx36.webp",
-    "bhakhri-methi-180gx36": "/catalog-client/bhakhri-methi-180gx36.webp",
-    "bhakhri-panipuri-200gx30": "/catalog-client/bhakhri-panipuri-200gx30.webp",
-    "cashew-cookies-300gx12": "/catalog-client/cashew-cookies-300gx12.webp",
-    "chilli-powder-kashmiri-200g-x20": "/catalog-client/chilli-powder-kashmiri-200g-x20.webp",
-    "chilli-powder-kashmiri-454g-x20": "/catalog-client/chilli-powder-kashmiri-200g-x20.webp",
-    "chilli-powder-kashmiri-908g-x10": "/catalog-client/chilli-powder-kashmiri-200g-x20.webp",
-    "choco-vanila-cookies-300gx12": "/catalog-client/choco-vanila-cookies-300gx12.webp",
-    "cumin-seeds-200gx20": "/catalog-client/cumin-seeds-908g-x10.webp",
-    "cumin-seeds-454gx20": "/catalog-client/cumin-seeds-908g-x10.webp",
-    "cumin-seeds-908g-x10": "/catalog-client/cumin-seeds-908g-x10.webp",
-    "fada-908gx10": "/catalog-client/fada-908gx10.webp",
-    "gan-gulab-jamun-mix-400gx40": "/catalog-client/gan-gulab-jamun-mix-400gx40.webp",
-    "ganesh-bhajiya-mix-400g": "/catalog-client/ganesh-bhajiya-mix-400g.webp",
-    "ganesh-dahiwada-mix-400gx40": "/catalog-client/ganesh-dahiwada-mix-400gx40.webp",
-    "ganesh-dalwada-mix-400gx40": "/catalog-client/ganesh-dalwada-mix-400gx40.webp",
-    "ganesh-dhokla-mix-400gx40": "/catalog-client/ganesh-dhokla-mix-400gx40.webp",
-    "ganesh-dosa-mix-400gx40": "/catalog-client/ganesh-dosa-mix-400gx40.webp",
-    "ganesh-handva-mix-400gx40": "/catalog-client/ganesh-handva-mix-400gx40.webp",
-    "ganesh-idli-mix-400gx40": "/catalog-client/ganesh-idli-mix-400gx40.webp",
-    "ganesh-khaman-mix-400gx40": "/catalog-client/ganesh-khaman-mix-400gx40.webp",
-    "ganesh-rava-dosa-mix-400g-x-40": "/catalog-client/ganesh-rava-dosa-mix-400g-x-40.webp",
-    "ganesh-rava-idli-mix-400gmx40": "/catalog-client/ganesh-rava-idli-mix-400gmx40.webp",
-    "ganesh-sharbati-gold-atta-10kgx2": "/catalog-client/ganesh-sharbati-gold-atta-10kgx2.webp",
-    "harde-powder-200gmx48": "/catalog-client/harde-powder-200gmx48.webp",
-    "hing-100g": "/catalog-client/hing-100g.webp",
-    "hing-50g": "/catalog-client/hing-100g.webp",
-    "kasoori-methi-box-500gx12": "/catalog-client/kasoori-methi-box-500gx12.webp",
-    "khakhra-panipuri-200gx25": "/catalog-client/khakhra-panipuri-200gx25.webp",
-    "khakhra-plain-200gx25": "/catalog-client/khakhra-plain-200gx25.webp",
-    "khari-biscuit-methi-200gx36": "/catalog-client/khari-biscuit-methi-200gx36.webp",
-    "khari-biscuits-jeera-200gx36": "/catalog-client/khari-biscuits-jeera-200gx36.webp",
-    "khari-biscuits-masala-200gx36": "/catalog-client/khari-biscuits-masala-200gx36.webp",
-    "khari-biscuits-plain-200gx36": "/catalog-client/khari-biscuits-plain-200gx36.webp",
-    "mango-pulp-alphanso-850gx6": "/catalog-client/mango-pulp-alphanso-850gx6.webp",
-    "mango-pulp-kesar-850gx6": "/catalog-client/mango-pulp-kesar-850gx6.webp",
-    "semolina-fine-908gx10": "/catalog-client/semolina-fine-908gx10.webp",
-    "shikakai-powder-100gx20": "/catalog-client/shikakai-powder-100gx20.webp",
-    "toast-butter-200gx40": "/catalog-client/toast-butter-200gx40.webp",
-    "toast-fruity-200gx40": "/catalog-client/toast-fruity-200gx40.webp",
-    "toast-milk-200gx40": "/catalog-client/toast-milk-200gx40.webp",
-    "toast-sooji-200gx40": "/catalog-client/toast-sooji-200gx40.webp",
-    "turmeric-powder-200g-x20": "/catalog-client/turmeric-powder-200g-x20.webp",
-    "turmeric-powder-454gx20": "/catalog-client/turmeric-powder-200g-x20.webp",
-    "turmeric-powder-908gx10": "/catalog-client/turmeric-powder-200g-x20.webp"
+    "almond-cookies-300gx12": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405267/shree-ganesh/products/client/almond-cookies-300gx12.webp",
+    "amdavadi-calcutti-pan-mukhvas-200gx24": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405268/shree-ganesh/products/client/amdavadi-calcutti-pan-mukhvas-200gx24.webp",
+    "amdavadi-digestive-200gx24": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405268/shree-ganesh/products/client/amdavadi-digestive-200gx24.webp",
+    "amdavadi-farali-chevda-200gx24": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405268/shree-ganesh/products/client/amdavadi-farali-chevda-200gx24.webp",
+    "amdavadi-ginger-stick-200gx24": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405268/shree-ganesh/products/client/amdavadi-ginger-stick-200gx24.webp",
+    "amdavadi-jaipuri-mukhvas200gx24": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405268/shree-ganesh/products/client/amdavadi-jaipuri-mukhvas200gx24.webp",
+    "amdavadi-khatta-mitha-mix-200gx24": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405268/shree-ganesh/products/client/amdavadi-khatta-mitha-mix-200gx24.webp",
+    "amdavadi-nadiyadi-mix-200gx24": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405268/shree-ganesh/products/client/amdavadi-nadiyadi-mix-200gx24.webp",
+    "amdavadi-nylon-ratlami-sev-200gmx24": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405268/shree-ganesh/products/client/amdavadi-nylon-ratlami-sev-200gmx24.webp",
+    "amdavadi-nylon-sev-200gmx24": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405268/shree-ganesh/products/client/amdavadi-nylon-sev-200gmx24.webp",
+    "amdavadi-sing-bhujia-200g-x24": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405269/shree-ganesh/products/client/amdavadi-sing-bhujia-200g-x24.webp",
+    "amdavadi-surti-mix-200gx24": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405269/shree-ganesh/products/client/amdavadi-surti-mix-200gx24.webp",
+    "amdavadi-usal-gathia-200gmx24": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405269/shree-ganesh/products/client/amdavadi-usal-gathia-200gmx24.webp",
+    "aritha-powder-100g": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405269/shree-ganesh/products/client/aritha-powder-100g.webp",
+    "basmati-mamra-400g-x20": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405269/shree-ganesh/products/client/basmati-mamra-400g-x20.webp",
+    "besan-1-816kgx5": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405269/shree-ganesh/products/client/besan-1-816kgx5.webp",
+    "besan-4-54kgx4": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405269/shree-ganesh/products/client/besan-1-816kgx5.webp",
+    "besan-908gx10": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405269/shree-ganesh/products/client/besan-1-816kgx5.webp",
+    "bhakhri-jeera-180gx36": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405270/shree-ganesh/products/client/bhakhri-jeera-180gx36.webp",
+    "bhakhri-mari-180gx36": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405270/shree-ganesh/products/client/bhakhri-mari-180gx36.webp",
+    "bhakhri-masala-180gx36": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405270/shree-ganesh/products/client/bhakhri-masala-180gx36.webp",
+    "bhakhri-methi-180gx36": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405270/shree-ganesh/products/client/bhakhri-methi-180gx36.webp",
+    "bhakhri-panipuri-200gx30": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405270/shree-ganesh/products/client/bhakhri-panipuri-200gx30.webp",
+    "cashew-cookies-300gx12": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405271/shree-ganesh/products/client/cashew-cookies-300gx12.webp",
+    "chilli-powder-kashmiri-200g-x20": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405271/shree-ganesh/products/client/chilli-powder-kashmiri-200g-x20.webp",
+    "chilli-powder-kashmiri-454g-x20": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405271/shree-ganesh/products/client/chilli-powder-kashmiri-200g-x20.webp",
+    "chilli-powder-kashmiri-908g-x10": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405271/shree-ganesh/products/client/chilli-powder-kashmiri-200g-x20.webp",
+    "choco-vanila-cookies-300gx12": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405271/shree-ganesh/products/client/choco-vanila-cookies-300gx12.webp",
+    "cumin-seeds-200gx20": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405271/shree-ganesh/products/client/cumin-seeds-908g-x10.webp",
+    "cumin-seeds-454gx20": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405271/shree-ganesh/products/client/cumin-seeds-908g-x10.webp",
+    "cumin-seeds-908g-x10": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405271/shree-ganesh/products/client/cumin-seeds-908g-x10.webp",
+    "fada-908gx10": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405271/shree-ganesh/products/client/fada-908gx10.webp",
+    "gan-gulab-jamun-mix-400gx40": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405271/shree-ganesh/products/client/gan-gulab-jamun-mix-400gx40.webp",
+    "ganesh-bhajiya-mix-400g": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405272/shree-ganesh/products/client/ganesh-bhajiya-mix-400g.webp",
+    "ganesh-dahiwada-mix-400gx40": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405272/shree-ganesh/products/client/ganesh-dahiwada-mix-400gx40.webp",
+    "ganesh-dalwada-mix-400gx40": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405272/shree-ganesh/products/client/ganesh-dalwada-mix-400gx40.webp",
+    "ganesh-dhokla-mix-400gx40": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405272/shree-ganesh/products/client/ganesh-dhokla-mix-400gx40.webp",
+    "ganesh-dosa-mix-400gx40": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405272/shree-ganesh/products/client/ganesh-dosa-mix-400gx40.webp",
+    "ganesh-handva-mix-400gx40": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405272/shree-ganesh/products/client/ganesh-handva-mix-400gx40.webp",
+    "ganesh-idli-mix-400gx40": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405272/shree-ganesh/products/client/ganesh-idli-mix-400gx40.webp",
+    "ganesh-khaman-mix-400gx40": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405272/shree-ganesh/products/client/ganesh-khaman-mix-400gx40.webp",
+    "ganesh-rava-dosa-mix-400g-x-40": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405273/shree-ganesh/products/client/ganesh-rava-dosa-mix-400g-x-40.webp",
+    "ganesh-rava-idli-mix-400gmx40": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405273/shree-ganesh/products/client/ganesh-rava-idli-mix-400gmx40.webp",
+    "ganesh-sharbati-gold-atta-10kgx2": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405273/shree-ganesh/products/client/ganesh-sharbati-gold-atta-10kgx2.webp",
+    "harde-powder-200gmx48": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405273/shree-ganesh/products/client/harde-powder-200gmx48.webp",
+    "hing-100g": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405273/shree-ganesh/products/client/hing-100g.webp",
+    "hing-50g": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405273/shree-ganesh/products/client/hing-100g.webp",
+    "kasoori-methi-box-500gx12": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405274/shree-ganesh/products/client/kasoori-methi-box-500gx12.webp",
+    "khakhra-panipuri-200gx25": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405274/shree-ganesh/products/client/khakhra-panipuri-200gx25.webp",
+    "khakhra-plain-200gx25": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405274/shree-ganesh/products/client/khakhra-plain-200gx25.webp",
+    "khari-biscuit-methi-200gx36": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405274/shree-ganesh/products/client/khari-biscuit-methi-200gx36.webp",
+    "khari-biscuits-jeera-200gx36": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405274/shree-ganesh/products/client/khari-biscuits-jeera-200gx36.webp",
+    "khari-biscuits-masala-200gx36": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405274/shree-ganesh/products/client/khari-biscuits-masala-200gx36.webp",
+    "khari-biscuits-plain-200gx36": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405274/shree-ganesh/products/client/khari-biscuits-plain-200gx36.webp",
+    "mango-pulp-alphanso-850gx6": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405274/shree-ganesh/products/client/mango-pulp-alphanso-850gx6.webp",
+    "mango-pulp-kesar-850gx6": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405274/shree-ganesh/products/client/mango-pulp-kesar-850gx6.webp",
+    "semolina-fine-908gx10": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405275/shree-ganesh/products/client/semolina-fine-908gx10.webp",
+    "shikakai-powder-100gx20": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405275/shree-ganesh/products/client/shikakai-powder-100gx20.webp",
+    "toast-butter-200gx40": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405275/shree-ganesh/products/client/toast-butter-200gx40.webp",
+    "toast-fruity-200gx40": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405275/shree-ganesh/products/client/toast-fruity-200gx40.webp",
+    "toast-milk-200gx40": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405275/shree-ganesh/products/client/toast-milk-200gx40.webp",
+    "toast-sooji-200gx40": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405276/shree-ganesh/products/client/toast-sooji-200gx40.webp",
+    "turmeric-powder-200g-x20": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405276/shree-ganesh/products/client/turmeric-powder-200g-x20.webp",
+    "turmeric-powder-454gx20": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405276/shree-ganesh/products/client/turmeric-powder-200g-x20.webp",
+    "turmeric-powder-908gx10": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405276/shree-ganesh/products/client/turmeric-powder-200g-x20.webp"
   },
   "brands": {
     "almond-cookies-300gx12": "Amdavadi",
@@ -98,7 +98,7 @@ export const clientOverrides: Omit<CatalogOverrides, "houseBrands"> = {
       "departments": [
         "snacks"
       ],
-      "image": "/catalog-client/bhakhri-ginger-garlic.webp"
+      "image": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405269/shree-ganesh/products/client/bhakhri-ginger-garlic.webp"
     },
     {
       "title": "Bhakhri Jav",
@@ -106,7 +106,7 @@ export const clientOverrides: Omit<CatalogOverrides, "houseBrands"> = {
       "departments": [
         "snacks"
       ],
-      "image": "/catalog-client/bhakhri-jav.webp"
+      "image": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405270/shree-ganesh/products/client/bhakhri-jav.webp"
     },
     {
       "title": "Bhakhri Koki Bites",
@@ -114,7 +114,7 @@ export const clientOverrides: Omit<CatalogOverrides, "houseBrands"> = {
       "departments": [
         "snacks"
       ],
-      "image": "/catalog-client/bhakhri-koki-bites.webp"
+      "image": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405270/shree-ganesh/products/client/bhakhri-koki-bites.webp"
     },
     {
       "title": "Bhakhri Plain",
@@ -122,7 +122,7 @@ export const clientOverrides: Omit<CatalogOverrides, "houseBrands"> = {
       "departments": [
         "snacks"
       ],
-      "image": "/catalog-client/bhakhri-plain.webp"
+      "image": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405270/shree-ganesh/products/client/bhakhri-plain.webp"
     },
     {
       "title": "Bhakhri Ragi",
@@ -130,7 +130,7 @@ export const clientOverrides: Omit<CatalogOverrides, "houseBrands"> = {
       "departments": [
         "snacks"
       ],
-      "image": "/catalog-client/bhakhri-ragi.webp"
+      "image": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405271/shree-ganesh/products/client/bhakhri-ragi.webp"
     },
     {
       "title": "Bhakhri Farali",
@@ -138,7 +138,7 @@ export const clientOverrides: Omit<CatalogOverrides, "houseBrands"> = {
       "departments": [
         "snacks"
       ],
-      "image": "/catalog-client/bhakhri-farali.webp"
+      "image": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405269/shree-ganesh/products/client/bhakhri-farali.webp"
     },
     {
       "title": "Bhakhri Pizza",
@@ -146,7 +146,7 @@ export const clientOverrides: Omit<CatalogOverrides, "houseBrands"> = {
       "departments": [
         "snacks"
       ],
-      "image": "/catalog-client/bhakhri-pizza.webp"
+      "image": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405270/shree-ganesh/products/client/bhakhri-pizza.webp"
     },
     {
       "title": "Toast Rusk",
@@ -155,7 +155,7 @@ export const clientOverrides: Omit<CatalogOverrides, "houseBrands"> = {
       "departments": [
         "bakery-and-biscuits"
       ],
-      "image": "/catalog-client/toast-rusk-300g.webp"
+      "image": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405276/shree-ganesh/products/client/toast-rusk-300g.webp"
     },
     {
       "title": "Butter Rusk",
@@ -163,7 +163,7 @@ export const clientOverrides: Omit<CatalogOverrides, "houseBrands"> = {
       "departments": [
         "bakery-and-biscuits"
       ],
-      "image": "/catalog-client/butter-rusk.webp"
+      "image": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405271/shree-ganesh/products/client/butter-rusk.webp"
     },
     {
       "title": "Jira Rusk",
@@ -171,7 +171,7 @@ export const clientOverrides: Omit<CatalogOverrides, "houseBrands"> = {
       "departments": [
         "bakery-and-biscuits"
       ],
-      "image": "/catalog-client/jira-rusk.webp"
+      "image": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405273/shree-ganesh/products/client/jira-rusk.webp"
     },
     {
       "title": "Brahmi Powder",
@@ -179,7 +179,7 @@ export const clientOverrides: Omit<CatalogOverrides, "houseBrands"> = {
       "departments": [
         "health-and-hygiene"
       ],
-      "image": "/catalog-client/brahmi-powder.webp"
+      "image": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405271/shree-ganesh/products/client/brahmi-powder.webp"
     },
     {
       "title": "Jambubij Powder",
@@ -187,7 +187,7 @@ export const clientOverrides: Omit<CatalogOverrides, "houseBrands"> = {
       "departments": [
         "health-and-hygiene"
       ],
-      "image": "/catalog-client/jambubij-powder.webp"
+      "image": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405273/shree-ganesh/products/client/jambubij-powder.webp"
     },
     {
       "title": "Mint Powder",
@@ -195,7 +195,7 @@ export const clientOverrides: Omit<CatalogOverrides, "houseBrands"> = {
       "departments": [
         "health-and-hygiene"
       ],
-      "image": "/catalog-client/mint-powder.webp"
+      "image": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405275/shree-ganesh/products/client/mint-powder.webp"
     },
     {
       "title": "Shatavari Powder",
@@ -203,7 +203,7 @@ export const clientOverrides: Omit<CatalogOverrides, "houseBrands"> = {
       "departments": [
         "health-and-hygiene"
       ],
-      "image": "/catalog-client/shatavari-powder.webp"
+      "image": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405275/shree-ganesh/products/client/shatavari-powder.webp"
     },
     {
       "title": "Shiva Himej Powder",
@@ -211,7 +211,7 @@ export const clientOverrides: Omit<CatalogOverrides, "houseBrands"> = {
       "departments": [
         "health-and-hygiene"
       ],
-      "image": "/catalog-client/shiva-himej-powder.webp"
+      "image": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405275/shree-ganesh/products/client/shiva-himej-powder.webp"
     },
     {
       "title": "Ganesh Meduvada Mix",
@@ -219,7 +219,7 @@ export const clientOverrides: Omit<CatalogOverrides, "houseBrands"> = {
       "departments": [
         "instant-food"
       ],
-      "image": "/catalog-client/ganesh-meduvada-mix.webp"
+      "image": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405272/shree-ganesh/products/client/ganesh-meduvada-mix.webp"
     },
     {
       "title": "Ganesh Rabadi Mix",
@@ -227,7 +227,7 @@ export const clientOverrides: Omit<CatalogOverrides, "houseBrands"> = {
       "departments": [
         "instant-food"
       ],
-      "image": "/catalog-client/ganesh-rabadi-mix.webp"
+      "image": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405273/shree-ganesh/products/client/ganesh-rabadi-mix.webp"
     },
     {
       "title": "Ganesh Moong Bhajiya Mix",
@@ -236,7 +236,7 @@ export const clientOverrides: Omit<CatalogOverrides, "houseBrands"> = {
       "departments": [
         "instant-food"
       ],
-      "image": "/catalog-client/ganesh-moong-bhajiya-mix-1kg.webp"
+      "image": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405272/shree-ganesh/products/client/ganesh-moong-bhajiya-mix-1kg.webp"
     },
     {
       "title": "Amdavadi African Chevda",
@@ -244,7 +244,7 @@ export const clientOverrides: Omit<CatalogOverrides, "houseBrands"> = {
       "departments": [
         "snacks"
       ],
-      "image": "/catalog-client/amdavadi-african-chevda.webp"
+      "image": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405268/shree-ganesh/products/client/amdavadi-african-chevda.webp"
     },
     {
       "title": "Premium Chilli Powder",
@@ -253,7 +253,7 @@ export const clientOverrides: Omit<CatalogOverrides, "houseBrands"> = {
       "departments": [
         "herbs-and-spices"
       ],
-      "image": "/catalog-client/premium-chilli-powder-500g.webp"
+      "image": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405275/shree-ganesh/products/client/premium-chilli-powder-500g.webp"
     },
     {
       "title": "Amdavadi Sharbati Gold Atta",
@@ -262,7 +262,7 @@ export const clientOverrides: Omit<CatalogOverrides, "houseBrands"> = {
       "departments": [
         "flours"
       ],
-      "image": "/catalog-client/amdavadi-sharbati-gold-atta-5kg.webp"
+      "image": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405269/shree-ganesh/products/client/amdavadi-sharbati-gold-atta-5kg.webp"
     },
     {
       "title": "Agmark Chilli Powder",
@@ -271,7 +271,7 @@ export const clientOverrides: Omit<CatalogOverrides, "houseBrands"> = {
       "departments": [
         "herbs-and-spices"
       ],
-      "image": "/catalog-client/agmark-chilli-powder-500g.webp"
+      "image": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405267/shree-ganesh/products/client/agmark-chilli-powder-500g.webp"
     },
     {
       "title": "Agmark Turmeric Powder",
@@ -280,7 +280,7 @@ export const clientOverrides: Omit<CatalogOverrides, "houseBrands"> = {
       "departments": [
         "herbs-and-spices"
       ],
-      "image": "/catalog-client/agmark-turmeric-powder-500g.webp"
+      "image": "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405267/shree-ganesh/products/client/agmark-turmeric-powder-500g.webp"
     }
   ]
 };

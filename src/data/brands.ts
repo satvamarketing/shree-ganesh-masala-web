@@ -20,7 +20,7 @@ export const brands: Brand[] = [
   {
     name: "Shree Ganesh",
     slug: "shree-ganesh",
-    logo: "/brands/shree-ganesh.webp",
+    logo: "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405267/shree-ganesh/brands/shree-ganesh.webp",
     bg: "#FFF8EE",
     blurb:
       "Spices, flours, pickles, khakhra, sweets and instant mixes.",
@@ -28,7 +28,7 @@ export const brands: Brand[] = [
   {
     name: "Amdavadi",
     slug: "amdavadi",
-    logo: "/brands/amdavadi.25ab697e.webp",
+    logo: "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405266/shree-ganesh/brands/amdavadi.25ab697e.webp",
     bg: "#FFF8EE",
     blurb:
       "Farsan, chevda, gathia, sev and mukhvas.",
@@ -36,21 +36,21 @@ export const brands: Brand[] = [
   {
     name: "Herbs & Spices",
     slug: "herbs-and-spices",
-    logo: "/brands/herbs-and-spices.webp",
+    logo: "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405267/shree-ganesh/brands/herbs-and-spices.webp",
     bg: "#FFF8EE",
     blurb: "Herbal powders: amla, ashwagandha, neem, shikakai, triphala and more.",
   },
   {
     name: "Vipul Dudhiya",
     slug: "vipul-dudhiya",
-    logo: "/brands/vipul-dudhiya.636be747.webp",
+    logo: "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405267/shree-ganesh/brands/vipul-dudhiya.636be747.webp",
     bg: "#FFF8EE",
     blurb: "Frozen sweets: kaju katli, gajar halva, ghari, milk cake and more.",
   },
   {
     name: "Henaa",
     slug: "henaa",
-    logo: "/brands/henaa.6b2b9239.webp",
+    logo: "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405266/shree-ganesh/brands/henaa.6b2b9239.webp",
     bg: "#FBF3E4",
     blurb: "Incense sticks and basmati rice.",
   },

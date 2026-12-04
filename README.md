@@ -28,15 +28,14 @@ house, the dabba, trade school, the rhythm, the aisle) are gone.
 - The Australian Owned and HACCP badges are removed; the strip keeps the
   unlicensed "100% Australian Owned & Operated" badge.
 - Address is Shed 3/32 Success St; hours are 10am to 3:30pm, weekends closed.
-- The client's own product photos (Oct 2026) are applied over the Shopify
-  import, never written into it: run
-  `node scripts/build-client-photos.mjs "<their folder>"`. The mapping in
-  `assets-src/client-photos-2026-10.json` says what each file is (a photo,
-  a new product, or unused); the script writes `public/catalog-client/` and
-  the generated `src/data/catalog-overrides.ts` (photos, brand fixes read off
-  the packs, added products), which `src/data/catalog.ts` applies. An override
-  for a product that no longer exists fails the build. Department counts are
-  computed from the final list, not taken from the import.
+- The client's own product photos (Oct 2026) were applied over the Shopify
+  import through `src/data/catalog-overrides.ts` (photos, brand fixes read off
+  the packs, added products), which `src/data/catalog.ts` applies. Department
+  counts are computed from the final list, not taken from the import.
+- **Images live on Cloudinary** (since launch, December 2026): every product,
+  department, brand and banner image, under `shree-ganesh/` in the client's
+  Cloudinary account, and new photos are uploaded from the admin. Only the
+  logo, badge, about-page photo and videos still ship in `public/`.
 - The client's 11 product videos (Oct 2026) play from a "Watch Our Videos"
   row on the home page and, for the seven products on the site, on each pack
   size's product page. Build them with
@@ -77,10 +76,8 @@ npm run dev          # http://localhost:3000
 | `npm run build` / `npm start` | Production build and serve |
 | `npm test` | Unit tests (pack parser, catalog query, showcase picker, form validation) |
 | `npm run lint` | ESLint |
-| `npm run check:assets` | Asserts every image path in data resolves on disk |
+| `npm run check:assets` | Asserts every image in data is on disk or on Cloudinary, and videos resolve |
 | `npm run check:constraints` | Asserts the project-wide rules against a running server |
-| `npm run import:catalog` | Re-imports the catalog from Shopify |
-| `npm run build:covers` | Rebuilds the overridden department cover images |
 
 ### Environment
 
@@ -113,23 +110,15 @@ process if product data ever leaks into a client chunk.
 
 ## The catalog
 
-`src/data/catalog.json` (1174 products) and `src/data/departments.ts` (30
-departments) are **generated and committed**, along with their images under
-`public/catalog/` and `public/departments/`. The built site therefore has no
-runtime dependency on Shopify and keeps working after that store is retired.
+Since launch the catalogue lives in the database and is edited in the admin.
+`src/data/catalog.json` (the 1174 products imported from the old Shopify
+store), `src/data/departments.ts` and the overrides are frozen: they are the
+seed's source (`npm run db:seed` on an empty database), with their image paths
+pointing at the Cloudinary copies, so a fresh database can still be built from
+the code. The Shopify importer was retired in December 2026, when the store
+closed; it is in git history.
 
-To refresh:
-
-```bash
-npm run import:catalog     # skips images already on disk
-npm run check:assets
-# commit the changed data files and images
-```
-
-Delete `public/catalog/` and `public/departments/` first to force a true
-re-pull.
-
-Two things the importer handles that are worth knowing about:
+Two things the importer handled that are worth knowing about:
 
 - **`vendor` is not a brand.** On this store it holds the seller
   (`Shree Ganesh`) or the manufacturer (`Harihar Foods`), so using it as a
@@ -165,8 +154,8 @@ The two worth flagging here:
   same palette and linked from the nav.
 - **Two department covers are overridden.** `src/data/department-overrides.ts`
   replaces the imported Shopify stock photos for Instant Food and Health &
-  Hygiene with composites of real packshots from those departments, built by
-  `npm run build:covers`.
+  Hygiene with composites of real packshots from those departments (built by a
+  script retired at launch; the images are on Cloudinary).
 
 ## Outstanding client content
 

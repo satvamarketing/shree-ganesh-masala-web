@@ -18,11 +18,11 @@ export const images: Record<string, ImageSlot> = {
   // Real banners from the live site. The home page's banner slider shows these
   // two plus the snack and sweets banners; see banner-slider.tsx.
   masalaFeature: {
-    src: "/banners/masala-lineup.webp",
+    src: "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405266/shree-ganesh/banners/masala-lineup.webp",
     alt: "Shree Ganesh spice packets with whole spices and ground spice bowls",
   },
   pickleFeature: {
-    src: "/banners/pickle-range.webp",
+    src: "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405266/shree-ganesh/banners/pickle-range.webp",
     alt: "The Shree Ganesh pickle range: mixed, green chilli, gorkeri, mango, kerda and thokku mango",
   },
 

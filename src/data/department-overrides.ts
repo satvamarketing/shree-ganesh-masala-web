@@ -20,13 +20,13 @@ export type DepartmentImageOverride = {
 export const departmentImageOverrides: Record<string, DepartmentImageOverride> =
   {
     "instant-food": {
-      image: "/departments/instant-food-trio.webp",
+      image: "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405377/shree-ganesh/departments/instant-food-trio.webp",
       fit: "cover",
       reason:
         "Client feedback: the stock tomato-soup photo was wrong for Indian instant food and they asked for idli, dosa or dhokla. This is the Shree Ganesh Dhokla Mix and Dosa Mix packs, both of which show the dish.",
     },
     "health-and-hygiene": {
-      image: "/departments/health-and-hygiene-trio.webp",
+      image: "https://res.cloudinary.com/mcb1gut8/image/upload/v1796405376/shree-ganesh/departments/health-and-hygiene-trio.webp",
       fit: "cover",
       reason:
         "Client feedback: replace the generic stock bathroom photo. These are three real lines from the department.",

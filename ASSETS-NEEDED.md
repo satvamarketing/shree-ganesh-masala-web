@@ -7,8 +7,9 @@ is complete and shippable as-is — these are quality upgrades, not blockers.
 Replacing an image means editing a single entry in `src/data/images.ts` (or
 `src/data/brands.ts` for a brand logo). No component changes.
 
-After dropping files into `public/`, run `npm run check:assets` to confirm
-every path resolves.
+Since launch (December 2026), product, department, brand and banner images are
+uploaded from the admin and stored on Cloudinary. Run `npm run check:assets` to
+confirm every image in the data files resolves.
 
 ---
 
@@ -25,8 +26,8 @@ The same cap also truncated `uploads/badge-australian-owned.png` and all four
 
 **Backgrounds cut out of three more logos.** Amdavadi, Vipul Dudhiya and Henaa
 arrived with an opaque panel behind the mark, which showed as a box against the
-cream brand tile. All three are now cut out by `npm run build:logos`, which reads
-the client's originals from `assets-src/brands/`. Every detail survives: Amdavadi's
+cream brand tile. All three were cut out by a build script (retired at launch; the results are
+on Cloudinary). Every detail survives: Amdavadi's
 white wordmark and monument (they are knocked out of the red shield, so a plain
 colour key would have deleted them), its ™, Vipul's arched tagline, tick, swoosh
 and both lines of small copy, and Henaa's motif.
@@ -85,14 +86,6 @@ catalogue import.
 
 ## Catalog refresh
 
-The 1174-product catalog and its images are imported from the live Shopify
-store and committed. To refresh:
-
-```bash
-rm -rf public/catalog public/departments   # only for a true re-pull
-npm run import:catalog
-npm run check:assets
-```
-
-Image downloads skip files already on disk, so re-running without deleting is
-fast and only picks up new products.
+The 1174-product catalog was imported from the Shopify store, which closed in
+December 2026. Its images are on Cloudinary, and products are now added and
+edited in the admin, so there is nothing to refresh from code.

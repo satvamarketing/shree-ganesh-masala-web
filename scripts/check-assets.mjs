@@ -1,19 +1,23 @@
-// Asserts every image path referenced in data actually exists on disk.
+// Asserts every image referenced in data is either a file on disk or an
+// upload on Cloudinary, and that product videos and their links resolve.
 // Run: npm run check:assets
 //
-// This guards the failure mode of a silently broken image frame after an
-// import re-run. See spec §12.4.
+// Since launch (December 2026) product, department, brand and banner images
+// live on Cloudinary and are managed in the admin; only the logo, badge,
+// about-page photo and video files still ship in public/.
 import { access } from "node:fs/promises";
 import path from "node:path";
 
 const problems = [];
+const CLOUDINARY = /^https:\/\/res\.cloudinary\.com\/[a-z0-9-]+\/image\/upload\/\S+$/;
 
 async function check(src, where) {
   // An empty src is an intentionally unfilled slot; the UI renders a designed
   // panel for those. Only a non-empty path that does not resolve is a problem.
   if (!src) return;
+  if (CLOUDINARY.test(src)) return;
   if (!src.startsWith("/")) {
-    problems.push(`${where}: "${src}" is not root-relative`);
+    problems.push(`${where}: "${src}" is neither root-relative nor a Cloudinary upload`);
     return;
   }
   try {

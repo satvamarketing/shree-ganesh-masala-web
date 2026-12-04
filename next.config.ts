@@ -19,9 +19,9 @@ const nextConfig: NextConfig = {
     // Admin photo uploads (lib/uploads.ts). The only remote host allowed;
     // check:constraints fails if any other appears.
     remotePatterns: [{ protocol: "https", hostname: "res.cloudinary.com", pathname: "/**" }],
-    // All catalog, brand and department imagery ships locally in /public,
-    // written there by scripts/import-shopify.mjs. No remote patterns: the
-    // site must keep working after the Shopify store is retired.
+    // Product, department, brand and banner images live on Cloudinary
+    // (moved there from /public at launch, December 2026). The logo, badge,
+    // about-page photo and video posters still ship in /public.
     formats: ["image/webp"],
   },
   async redirects() {
