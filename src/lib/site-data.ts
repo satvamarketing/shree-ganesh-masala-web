@@ -1,19 +1,20 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { type Business, toBusiness } from "@/lib/business";
+import { PUBLIC_CACHE_LIFE } from "@/lib/catalog-data";
 import { prisma } from "@/lib/db";
 import { resolveSiteText, type SiteText } from "@/lib/site-text";
 
 /**
  * The public site's reads of site-wide settings (spec: Freshness): the top
  * bar, business details, banners and site text. Cached under
- * SITE_TAG, which admin saves update, with the same one-minute backstop as
+ * SITE_TAG, which admin saves update, with the same once-a-day backstop as
  * the catalogue (see cached() in catalog-data.ts for why).
  */
 export const SITE_TAG = "site";
 
 function cached() {
-  cacheLife({ stale: 60, revalidate: 60, expire: 60 * 60 * 24 * 30 });
+  cacheLife(PUBLIC_CACHE_LIFE);
   cacheTag(SITE_TAG);
 }
 

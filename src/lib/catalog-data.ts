@@ -20,15 +20,22 @@ import type { ProductPrices } from "@/lib/prices";
 export const CATALOG_TAG = "catalog";
 
 /**
- * Cached until staff change something, and refreshed a minute after a visit
- * as a backstop. Next.js's page cache (16.2 and 16.4) stamps a page when it finishes
- * rendering, so a page that began rendering just before a save and finished
- * just after it counts as newer than the save and keeps the old content
- * (reproduced: three quick row moves left the home page one move behind
- * until the next save). The backstop bounds that to about a minute.
+ * Cached until staff change something (admin saves call updateTag, so edits
+ * show within seconds), with a once-a-day refresh as a backstop. Next.js's
+ * page cache (16.2 and 16.4) stamps a page when it finishes rendering, so a
+ * page that began rendering just before a save and finished just after it
+ * counts as newer than the save and keeps the old content (reproduced: three
+ * quick row moves left the home page one move behind until the next save).
+ * The backstop bounds that rare case to a day; saving again fixes it at once.
+ *
+ * It was one minute until 2026-12-04. With crawlers walking ~1,200 product
+ * pages, every page re-read the database (the whole catalogue, ~0.6-1 MB)
+ * once a minute and exhausted the free Postgres plan's quota within a day.
  */
+export const PUBLIC_CACHE_LIFE = { stale: 60, revalidate: 60 * 60 * 24, expire: 60 * 60 * 24 * 30 };
+
 function cached() {
-  cacheLife({ stale: 60, revalidate: 60, expire: 60 * 60 * 24 * 30 });
+  cacheLife(PUBLIC_CACHE_LIFE);
   cacheTag(CATALOG_TAG);
 }
 
